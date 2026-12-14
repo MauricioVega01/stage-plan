@@ -43,7 +43,7 @@
 /* Utilidades para inputs de consola de alta precisión */
 @layer components {
   .cockpit-input {
-    @apply h-8 bg-[#131622] border border-zinc-600 rounded-lg px-2.5 text-xs text-white placeholder:text-zinc-400 font-mono transition-all duration-150;
+    @apply h-10 sm:h-8 bg-[#131622] border border-zinc-600 rounded-lg px-3 sm:px-2.5 text-base sm:text-xs text-white placeholder:text-zinc-400 font-mono transition-all duration-150;
   }
 
   .cockpit-input:focus {
@@ -51,7 +51,7 @@
   }
 
   .cockpit-label {
-    @apply block text-[10.5px] font-sans font-bold uppercase tracking-wider text-zinc-200 mb-1 select-none;
+    @apply block text-[11px] sm:text-[10.5px] font-sans font-bold uppercase tracking-wider text-zinc-200 mb-1 select-none;
   }
 
   .cockpit-card {
