@@ -45,8 +45,24 @@
       </button>
     </nav>
 
-    <!-- Credencial de Operador y Control de Sesión -->
+    <!-- Credencial de Operador, Estado API y Nuevo Evento -->
     <div class="flex items-center gap-2">
+      <span
+        class="hidden md:inline-flex items-center gap-1 px-2 py-1 rounded-md border text-[10px] font-mono font-bold"
+        :class="isApiOnline ? 'bg-emerald-950/60 border-emerald-700/60 text-emerald-300' : 'bg-zinc-900 border-zinc-700 text-zinc-400'"
+        title="Estado de conexión con Backend Express"
+      >
+        <span>{{ isApiOnline ? '🟢 API Online' : '🔴 Modo Local' }}</span>
+      </span>
+      <button
+        v-if="currentStep > 0"
+        type="button"
+        @click="resetNewEvent"
+        class="px-2 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 hover:text-white text-[10px] font-mono font-bold transition cursor-pointer"
+        title="Limpiar datos del evento actual y comenzar uno nuevo"
+      >
+        🗑️ Nuevo Evento
+      </button>
       <div
         v-if="operator.isLogged && currentStep > 0"
         class="flex items-center gap-2 bg-[#10131d] border border-zinc-700/60 px-2.5 py-1 rounded-md text-[11px] font-mono"
@@ -76,7 +92,24 @@
 </template>
 
 <script setup lang="ts">
+import { ref, onMounted } from 'vue';
 import { useStagePlanState } from '../../composables/useStagePlanState';
+
+const isApiOnline = ref(false);
+
+onMounted(async () => {
+  try {
+    const res = await fetch('http://localhost:3000/health');
+    isApiOnline.value = res.ok;
+  } catch {
+    isApiOnline.value = false;
+  }
+});
+
+const resetNewEvent = () => {
+  localStorage.clear();
+  window.location.href = '/recinto';
+};
 
 const {
   wizardSteps,

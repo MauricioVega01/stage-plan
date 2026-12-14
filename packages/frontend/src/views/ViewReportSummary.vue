@@ -242,8 +242,12 @@
         <div class="space-y-2.5">
           <div class="flex items-center gap-1.5 pb-1.5 border-b border-zinc-800">
             <span class="text-base">📋</span>
-            <h3 class="font-bold text-white uppercase tracking-wider text-[11px] font-mono">
+            <h3 class="font-bold text-white uppercase tracking-wider text-[11px] font-mono flex items-center">
               Checklist & Despacho Oficial
+              <InfoBadge
+                title="Checklist & Despacho"
+                simpleExplanation="Lista automática de cables, zapatillas y accesorios calculados según tus equipos para no olvidar nada al cargar la camioneta."
+              />
             </h3>
           </div>
 
@@ -337,6 +341,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import LayoutSvg2D from '../components/LayoutSvg2D.vue';
+import InfoBadge from '../components/InfoBadge.vue';
 import { useStagePlanState } from '../composables/useStagePlanState';
 
 const {
