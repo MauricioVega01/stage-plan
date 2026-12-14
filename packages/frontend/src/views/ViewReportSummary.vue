@@ -278,17 +278,6 @@
             <span>{{ whatsappCopied ? '✓ ¡Copiado al Portapapeles!' : 'Copiar Resumen WhatsApp' }}</span>
           </button>
         </div>
-
-        <!-- Botón Finalizar Flujo (abre vista final con confeti y descargas) -->
-        <div class="pt-2">
-          <button
-            type="button"
-            @click="showSuccessCelebration = true"
-            class="w-full py-2.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-black uppercase tracking-wider transition flex items-center justify-center gap-1.5 cursor-pointer shadow-lg shadow-emerald-950/70 text-[11px]"
-          >
-            <span>✅ Finalizar Flujo</span>
-          </button>
-        </div>
       </div>
     </div>
     </div>
@@ -347,13 +336,11 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
-import { ref } from 'vue';
 import LayoutSvg2D from '../components/LayoutSvg2D.vue';
 import { useStagePlanState } from '../composables/useStagePlanState';
 
-const showSuccessCelebration = ref(false);
-
 const {
+  showSuccessCelebration,
   venue,
   powerFeasibility,
   powerSource,

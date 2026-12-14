@@ -62,13 +62,14 @@
         <span>→</span>
       </button>
 
-      <span
+      <button
         v-else-if="currentStep === 4"
-        class="px-2.5 py-1 rounded-md bg-emerald-950/80 border border-emerald-700/70 text-emerald-300 text-[10px] font-mono font-bold flex items-center gap-1"
+        type="button"
+        @click="showSuccessCelebration = true"
+        class="px-3.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-mono font-black uppercase tracking-wider transition shadow-md shadow-emerald-950/80 flex items-center gap-1 cursor-pointer"
       >
-        <span>✓</span>
-        <span class="hidden sm:inline">Memoria Verificada</span>
-      </span>
+        <span>✅ Finalizar Flujo</span>
+      </button>
     </div>
   </footer>
 </template>
@@ -78,6 +79,7 @@ import { useStagePlanState } from '../../composables/useStagePlanState';
 
 const {
   currentStep,
+  showSuccessCelebration,
   nextStep,
   prevStep,
   powerFeasibility,
