@@ -1,0 +1,16 @@
+FROM node:22-alpine AS base
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+COPY packages/shared/package.json ./packages/shared/
+COPY packages/backend/package.json ./packages/backend/
+
+RUN npm ci --workspace=@stageplan/shared --workspace=@stageplan/backend
+
+COPY packages/shared ./packages/shared
+COPY packages/backend ./packages/backend
+
+RUN npx --workspace=@stageplan/backend prisma generate
+
+EXPOSE 3000
+CMD ["npx", "--workspace=@stageplan/backend", "tsx", "src/server.ts"]

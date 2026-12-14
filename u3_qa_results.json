@@ -1,0 +1,106 @@
+{
+  "timestamp": "2026-12-08T18:47:08.002Z",
+  "totalTests": 10,
+  "passed": 10,
+  "failed": 0,
+  "stressMetrics": {
+    "concurrency": 40,
+    "avgMs": 349.99,
+    "p95Ms": 568.45,
+    "minMs": 134.6,
+    "maxMs": 611.25,
+    "totalMs": 621.92
+  },
+  "results": [
+    {
+      "id": "PI-01",
+      "category": "FUNCIONAL",
+      "name": "Healthcheck API",
+      "expected": "HTTP 200",
+      "actual": "HTTP 200",
+      "passed": true,
+      "durationMs": 6.148500000000013
+    },
+    {
+      "id": "PI-02",
+      "category": "FUNCIONAL",
+      "name": "Registro de usuario sin exponer passwordHash",
+      "expected": "HTTP 201 sin passwordHash",
+      "actual": "HTTP 201",
+      "passed": true,
+      "durationMs": 516.1584
+    },
+    {
+      "id": "PI-03",
+      "category": "FUNCIONAL",
+      "name": "Login y emision de JWT",
+      "expected": "HTTP 200 + token",
+      "actual": "HTTP 200",
+      "passed": true,
+      "durationMs": 369.6047000000001
+    },
+    {
+      "id": "PS-01",
+      "category": "SEGURIDAD_OWASP",
+      "name": "Acceso /auth/me sin token JWT",
+      "expected": "HTTP 401",
+      "actual": "HTTP 401",
+      "passed": true,
+      "durationMs": 3.800799999999981
+    },
+    {
+      "id": "PI-04",
+      "category": "FUNCIONAL",
+      "name": "Creacion de recinto en BD",
+      "expected": "HTTP 201 + id",
+      "actual": "HTTP 201",
+      "passed": true,
+      "durationMs": 21.852300000000014
+    },
+    {
+      "id": "PI-05",
+      "category": "FUNCIONAL",
+      "name": "Calculo acustico/electrico y persistencia Prisma",
+      "expected": "HTTP 201",
+      "actual": "HTTP 201",
+      "passed": true,
+      "durationMs": 31.36779999999999
+    },
+    {
+      "id": "PB-01",
+      "category": "BORDE",
+      "name": "Validacion Zod con dimensiones negativas/cero",
+      "expected": "HTTP 400",
+      "actual": "HTTP 400",
+      "passed": true,
+      "durationMs": 5.279899999999998
+    },
+    {
+      "id": "PS-02",
+      "category": "SEGURIDAD_OWASP",
+      "name": "Proteccion Anti-IDOR entre usuarios",
+      "expected": "HTTP 404",
+      "actual": "HTTP 404",
+      "passed": true,
+      "durationMs": 4.3016999999999825
+    },
+    {
+      "id": "PS-03",
+      "category": "SEGURIDAD_OWASP",
+      "name": "Bloqueo fuerza bruta y Rate Limit (11 intentos)",
+      "expected": "HTTP 423/429",
+      "actual": "Statuses: [401,401,401,401,423,423,423,423,429,429,429]",
+      "passed": true,
+      "durationMs": 1974.8251
+    },
+    {
+      "id": "PE-01",
+      "category": "ESTRES",
+      "name": "Prueba de estres (40 peticiones concurrentes /calculate)",
+      "expected": "40/40 HTTP 201",
+      "actual": "40/40 OK | avg=350.0ms, p95=568.4ms, total=621.9ms",
+      "passed": true,
+      "durationMs": 621.9157000000005
+    }
+  ]
+}
