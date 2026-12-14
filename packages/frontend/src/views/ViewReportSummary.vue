@@ -222,67 +222,23 @@
 
       <!-- Columna 2: Previsualización del Plano 2D CAD & Exportación PNG (4 cols) -->
       <div class="lg:col-span-4 h-auto lg:h-full bg-[#08090e] border border-zinc-800/90 rounded-xl p-2.5 flex flex-col justify-between shadow-xl overflow-visible lg:overflow-hidden">
-        <div class="flex flex-col h-full justify-between">
-          <div>
-            <div class="flex items-center justify-between pb-1.5 border-b border-zinc-800 mb-1.5">
-              <div class="flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
-                <h3 class="font-bold text-white uppercase tracking-wider text-[11px] font-mono">
-                  Plano CAD 2D (Blueprint)
-                </h3>
-              </div>
-              <button
-                type="button"
-                @click="goToStep(3)"
-                class="text-[9px] font-mono text-blue-400 hover:text-blue-300 underline cursor-pointer"
-              >
-                Abrir Visor →
-              </button>
-            </div>
-
-            <!-- Resumen limpio en pantalla; el Plano 2D completo se renderiza oculto para exportarlo al PDF -->
-            <div class="w-full bg-[#0a0c12] rounded-lg border border-zinc-800/90 p-3 text-[10px] font-mono text-zinc-400 space-y-1.5">
-              <div class="text-zinc-200 font-bold">✅ Plano CAD 2D listo para exportación</div>
-              <p>El plano completo (todas las capas: arquitectura, SPL, fuerza L1/L2, XLR y cables de poder) se incluye automáticamente en la <strong class="text-blue-300">Página 2 del PDF</strong> y en la descarga PNG.</p>
-            </div>
-            <div class="fixed -left-[9999px] top-0 w-[1100px] pointer-events-none opacity-0" aria-hidden="true">
-              <LayoutSvg2D
-                :venue-width="venue.widthMeters || 10"
-                :venue-depth="venue.depthMeters || 16"
-                :subs-count="totalSubsCount"
-                :tops-count="totalTopsCount"
-                :roster-nodes="hybridAnalysis.roster"
-                :power-plan="powerDistributionPlan"
-                :lighting-analysis="lightingDmxAnalysis"
-                initial-layer="ALL"
-                class="w-full"
-              />
-            </div>
-          </div>
-
-          <!-- Botón de Descarga PNG del Plano -->
-          <div class="pt-2 border-t border-zinc-800/80">
-            <button
-              type="button"
-              @click="downloadCadPng"
-              class="w-full py-1.5 px-2 rounded-lg bg-blue-950/60 hover:bg-blue-900/70 border border-blue-600/60 text-blue-200 font-mono font-bold text-[10px] transition flex items-center justify-center gap-1.5 cursor-pointer shadow-md"
-              title="Descargar plano en formato imagen PNG de alta resolución"
-            >
-              <span>🖼️ Descargar Plano 2D PNG</span>
-            </button>
-            <button
-              type="button"
-              @click="showSuccessCelebration = true"
-              class="w-full mt-2 py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-black text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5 cursor-pointer shadow-lg shadow-emerald-950/60"
-            >
-              <span>✅ Finalizar Flujo</span>
-            </button>
-          </div>
-        </div>
+      <!-- Plano 2D oculto fuera de pantalla para exportación PDF/PNG -->
+      <div class="fixed -left-[9999px] top-0 w-[1100px] pointer-events-none opacity-0" aria-hidden="true">
+        <LayoutSvg2D
+          :venue-width="venue.widthMeters || 10"
+          :venue-depth="venue.depthMeters || 16"
+          :subs-count="totalSubsCount"
+          :tops-count="totalTopsCount"
+          :roster-nodes="hybridAnalysis.roster"
+          :power-plan="powerDistributionPlan"
+          :lighting-analysis="lightingDmxAnalysis"
+          initial-layer="ALL"
+          class="w-full"
+        />
       </div>
 
-      <!-- Columna 3: Checklist Operativo & Memoria Técnica PDF (4 cols) -->
-      <div class="lg:col-span-4 h-auto lg:h-full bg-[#0c0e15] border border-zinc-800/90 rounded-xl p-3 flex flex-col justify-between shadow-xl lg:overflow-y-auto">
+      <!-- Columna 2: Listado de Equipamiento a Llevar & Finalizar Flujo (6 cols) -->
+      <div class="lg:col-span-6 h-auto lg:h-full bg-[#0c0e15] border border-zinc-800/90 rounded-xl p-3 flex flex-col justify-between shadow-xl lg:overflow-y-auto">
         <div class="space-y-2.5">
           <div class="flex items-center gap-1.5 pb-1.5 border-b border-zinc-800">
             <span class="text-base">📋</span>
@@ -291,17 +247,14 @@
             </h3>
           </div>
 
-          <!-- Mini Lista de Checklist -->
+          <!-- Listado de Equipamiento a Llevar (Solo Lectura) -->
           <div class="space-y-1">
             <div
               v-for="task in loadLogistics.checklist.slice(0, 4)"
               :key="task.id"
-              class="p-1.5 rounded bg-[#10131d] border border-zinc-800/80 flex items-start gap-1.5 text-[9px] font-mono"
+              class="p-1.5 rounded bg-[#10131d] border border-zinc-800/80 flex items-start gap-1.5 text-[9.5px] font-mono"
             >
-              <input
-                type="checkbox"
-                class="mt-0.5 rounded bg-zinc-900 border-zinc-700 text-red-600 focus:ring-0 cursor-pointer"
-              />
+              <span class="text-emerald-400 font-bold">•</span>
               <span class="text-zinc-200 leading-snug break-words flex-1">{{ task.label }}</span>
             </div>
           </div>
@@ -326,13 +279,16 @@
           </button>
         </div>
 
-        <!-- Botón Principal Descargar PDF Dual-Page -->
+        <!-- Botón Finalizar Flujo (abre vista final con confeti y descargas) -->
         <div class="pt-2">
           <button
             type="button"
-            @click="downloadPdf()"
-            :disabled="!isValidated"
-            class="w-full py-2.5 px-3 rounded-lg bg-gradient-to-r from-red-600 to-amber-600 hover:from-red-500 hover:to-amber-500 disabled:opacity-40 text-white font-mono font-black uppercase tracking-wider transition flex items-center justify-center gap-1.5 cursor-pointer shadow-lg shadow-red-950/70 text-[11px]"
+            @click="showSuccessCelebration = true"
+            class="w-full py-2.5 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-black uppercase tracking-wider transition flex items-center justify-center gap-1.5 cursor-pointer shadow-lg shadow-emerald-950/70 text-[11px]"
+          >
+            <span>✅ Finalizar Flujo</span>
+          </button>
+        </div>
           >
             <span>📄</span>
             <span>Descargar Memoria Técnica PDF (Dual-Page) →</span>
@@ -376,6 +332,13 @@
           class="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-mono font-black text-xs uppercase tracking-wider transition cursor-pointer shadow-lg shadow-red-950/60"
         >
           📄 Descargar Reporte PDF (Dual-Page)
+        </button>
+        <button
+          type="button"
+          @click="downloadCadPng"
+          class="w-full py-2.5 px-4 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-mono font-bold text-xs uppercase tracking-wider transition cursor-pointer shadow-lg shadow-blue-950/60"
+        >
+          🖼️ Descargar Plano 2D (PNG)
         </button>
         <button
           type="button"
