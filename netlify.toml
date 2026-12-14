@@ -1,0 +1,8 @@
+[build]
+  command = "npm run build --workspace=@stageplan/shared && npm run build --workspace=@stageplan/frontend"
+  publish = "packages/frontend/dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
