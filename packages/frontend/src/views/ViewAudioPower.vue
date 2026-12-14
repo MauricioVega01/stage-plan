@@ -266,7 +266,14 @@
       <!-- Configuración de Impedancia Speakon -->
       <div class="cockpit-card p-2.5 sm:p-3 shadow-xl grid grid-cols-1 gap-2.5 font-mono text-[10px] border border-zinc-800/90">
         <div class="bg-[#10131d] p-2 rounded-lg border border-zinc-800">
-          <span class="text-zinc-400 font-bold uppercase text-[8.5px] block mb-1">🔌 Modo Cableado Speakon & Impedancia</span>
+          <span class="text-zinc-400 font-bold uppercase text-[8.5px] flex items-center mb-1">
+            🔌 Modo Cableado Speakon & Impedancia
+            <InfoBadge
+              title="Cableado Speakon & Impedancia"
+              simpleExplanation="Define si las cajas pasivas van en canales separados (8 Ω) o en paralelo (4 Ω) para evitar sobrecargar el amplificador."
+              goldenRule="Nunca bajes de 3,2 Ω reales en paralelo."
+            />
+          </span>
           <select
             v-model="passiveWiringMode"
             class="w-full cockpit-input h-7 text-[10px] font-bold cursor-pointer"
@@ -284,8 +291,13 @@
         <div class="flex items-center justify-between pb-2 border-b border-zinc-800/80 mb-3">
           <div class="flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-            <h3 class="font-bold text-white uppercase tracking-wider text-[11px]">
+            <h3 class="font-bold text-white uppercase tracking-wider text-[11px] flex items-center">
               Alimentación & Protección SEC
+              <InfoBadge
+                title="Alimentación & Protección SEC (RIC N° 03)"
+                simpleExplanation="Calcula la caída de tensión según la distancia del cable y separa las líneas L1 (Sub Bajos) y L2 (Cajas Top/Cabina) para proteger los equipos."
+                goldenRule="La caída de tensión no debe superar el 3%."
+              />
             </h3>
           </div>
           <span class="text-zinc-500 text-[9px] uppercase">Cálculo RIC 03 / RIC 10</span>
@@ -450,6 +462,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import InfoBadge from '../components/InfoBadge.vue';
 import { useStagePlanState } from '../composables/useStagePlanState';
 
 const {
