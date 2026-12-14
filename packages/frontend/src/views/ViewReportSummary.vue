@@ -291,6 +291,7 @@
         </div>
       </div>
     </div>
+    </div>
     <!-- Vista Final de Éxito con Confeti y Descarga PDF -->
     <div
       v-if="showSuccessCelebration"
