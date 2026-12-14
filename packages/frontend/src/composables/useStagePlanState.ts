@@ -599,7 +599,7 @@ export function useStagePlanState() {
     topBatches.value.push({
       id: `top-b${Date.now()}`,
       category: 'top_box',
-      systemType: 'PASSIVE',
+      systemType: 'ACTIVE',
       quantity: 1,
       modelLabel: 'Caja Pasiva 12" Refuerzo',
       coneSizeInches: 12,
@@ -621,7 +621,7 @@ export function useStagePlanState() {
     subBatches.value.push({
       id: `sub-b${Date.now()}`,
       category: 'sub_bass',
-      systemType: 'PASSIVE',
+      systemType: 'ACTIVE',
       quantity: 1,
       modelLabel: 'Sub Pasivo 18"',
       coneSizeInches: 18,
