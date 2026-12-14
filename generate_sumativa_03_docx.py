@@ -114,14 +114,21 @@ def add_img(path, caption):
 
 add_h1("Lista de Figuras")
 add_p("Figura 1. Mosaico de pantallas principales implementadas (Login, Recinto, Audio/DMX, Simulador DJM, Plano 2D y Reporte PDF).")
-add_p("Figura 2. Diagrama Entidad-Relación (DER) normalizado de STAGE PLAN.")
-add_p("Figura 3. Cronograma Scrumban y Ruta Crítica del proyecto.")
+add_p("Figura 2. Diagrama de Arquitectura 4+1 y Despliegue de STAGE PLAN.")
+add_p("Figura 3. Vista de Desarrollo y Componentes del Monorepo TypeScript.")
+add_p("Figura 4. Vista de Procesos de Negocio (BPMN) del flujo operativo.")
+add_p("Figura 5. Mapa de Navegación UX/UI (5 rutas Vue Router).")
+add_p("Figura 6. Diagrama Entidad-Relación (DER) normalizado de STAGE PLAN.")
+add_p("Figura 7. Cronograma Scrumban y Ruta Crítica del proyecto.")
 
 add_h1("Lista de Tablas")
 add_p("Tabla 1. Perfiles, calificaciones y funciones relevantes por integrante.")
 add_p("Tabla 2. Trazabilidad de Historias de Usuario, Puntos de Historia, RF y Criterios Gherkin (RNF).")
-add_p("Tabla 3. Plan de pruebas y evidencia de ejecución (u3_qa_results.json).")
-add_p("Tabla 4. Comparación de resultados esperados vs. obtenidos.")
+add_p("Tabla 3. Matriz de Mitigación OWASP Top 10, Ley N° 19.628 e ISO/IEC 27000.")
+add_p("Tabla 4. Desglose de las 11 suites unitarias en Vitest (81/81 pruebas aprobadas).")
+add_p("Tabla 5. Plan de pruebas de integración, seguridad y estrés (u3_qa_results.json).")
+add_p("Tabla 6. Planificación de Sprints Scrumban, hitos y entregables.")
+add_p("Tabla 7. Comparación de resultados esperados vs. obtenidos.")
 
 add_h1("Lista de Siglas y Acrónimos")
 add_table(
@@ -206,7 +213,7 @@ add_table(
     ["ID", "Historia de Usuario / RF", "Puntos", "Criterio de Aceptación Gherkin (RNF Asociado)"],
     [
         ["RF-01", "Autenticación segura de operadores FOH", "5 pts", "Dado un operador registrado, Cuando ingresa credenciales válidas, Entonces recibe JWT (12h) y si falla 5 veces la cuenta se bloquea 15 min (HTTP 423)."],
-        ["RF-02", "Configuración de recinto y D.S. N° 38 MMA", "3 pts", "Dado un recinto con dimensiones positivas, Cuando se valida con Zod, Entonces persiste en BD; si son <= 0 retorna HTTP 400."],
+        ["RF-02", "Configuración geométrica de recinto y aforo", "3 pts", "Dado un recinto con dimensiones positivas (ancho, largo, altura) y modo indoor/outdoor, Cuando se valida con Zod, Entonces persiste en BD; si son <= 0 retorna HTTP 400."],
         ["RF-03", "Cálculo eléctrico SEC RIC N° 03 y audio activo/pasivo", "8 pts", "Dado un rider técnico, Cuando se ejecuta POST /calculate, Entonces responde en < 100 ms promedio y alerta caída de tensión > 3%."],
         ["RF-04", "Plano CAD 2D interactivo y reporte PDF dual-page", "5 pts", "Dado un cálculo completado, Cuando el usuario solicita PDF, Entonces se genera en memoria del cliente sin bloquear por red."],
     ],
@@ -218,6 +225,7 @@ add_p(
     "Implementado con Vue 3, Vite 6.4, Vue Router 4 y Tailwind CSS, cumpliendo contraste WCAG AA, etiquetas semánticas y adaptabilidad "
     "en escritorio (1440px), tablet (768px) y móvil (412px)."
 )
+add_img(r"entrega_sumativa_02\diagrams\diag-08-mapa-navegacion-ux.png", "Figura 5. Mapa de Navegación UX/UI (5 rutas Vue Router).")
 add_h3("5.1.4. Pruebas con Usuarios Simulados e Iteración del Diseño")
 add_p(
     "La evaluación con usuarios simulados arrojó un puntaje SUS de 87,5/100, corrigiendo solapamientos de iconos en login, alertas de sobrecarga "
@@ -231,7 +239,7 @@ add_p(
     "(usuarios, recintos, calculos_rider, enlaces_compartidos) para la PoC local y un esquema objetivo extendido de 12 tablas en PostgreSQL 16 "
     "(schema_stageplan_pg16.sql)."
 )
-add_img(r"entrega_sumativa_02\diagrams\diag-07-modelo-datos-der.png", "Figura 2. Diagrama Entidad-Relación (DER) normalizado de STAGE PLAN.")
+add_img(r"entrega_sumativa_02\diagrams\diag-07-modelo-datos-der.png", "Figura 6. Diagrama Entidad-Relación (DER) normalizado de STAGE PLAN.")
 add_h3("5.2.2. Elección de Tecnologías (SGBD e Infraestructura en la Nube)")
 add_p(
     "Se seleccionó SQLite + Prisma ORM para el entorno local controlado y PostgreSQL 16 (definido en docker-compose.yml con "
@@ -262,12 +270,25 @@ add_p(
     "Arquitectura en capas / MVC dentro de un monorepo npm workspaces: @stageplan/shared (motor de cálculo puro y esquemas Zod), "
     "@stageplan/backend (Controladores Express + Prisma) y @stageplan/frontend (Vistas y Composables Vue)."
 )
+add_img(r"entrega_sumativa_02\diagrams\diag-02-arquitectura-4plus1-despliegue.png", "Figura 2. Diagrama de Arquitectura 4+1 y Despliegue de STAGE PLAN.")
+add_img(r"entrega_sumativa_02\diagrams\diag-05-vista-desarrollo-componentes.png", "Figura 3. Vista de Desarrollo y Componentes del Monorepo TypeScript.")
+add_img(r"entrega_sumativa_02\diagrams\diag-06-vista-procesos-bpmn.png", "Figura 4. Vista de Procesos de Negocio (BPMN) del flujo operativo.")
 add_h3("5.3.3. Consideraciones de Seguridad (Autenticación, Autorización y Encriptación)")
 add_p(
     "Controles implementados: hashing bcrypt (12 rondas) para contraseñas, JWT (12h) con secreto obligatorio en producción, Helmet "
     "(cabeceras HTTP), CORS restringido a FRONTEND_URL, express-rate-limit (HTTP 429), bloqueo por fuerza bruta tras 5 intentos (HTTP 423), "
     "validación estricta Zod (HTTP 400), control Anti-IDOR por ownerId (HTTP 404) y manejo centralizado de errores sin fuga de stack traces "
     "(OWASP Top 10, Ley N° 19.628 e ISO/IEC 27000)."
+)
+add_table(
+    ["Riesgo / Norma", "Control Implementado en STAGE PLAN", "Evidencia / Código"],
+    [
+        ["A01: Broken Access Control (IDOR)", "Filtro estricto por ownerId en consultas de recintos y cálculos; retorna HTTP 404 ante acceso cruzado.", "venue.controller.ts / calculation.controller.ts"],
+        ["A02: Cryptographic Failures", "Hashing bcrypt con 12 rondas de salt y firma JWT HS256 (12h) con JWT_SECRET obligatorio en producción.", "auth.controller.ts / auth.ts"],
+        ["A03: Injection", "Consultas parametrizadas vía Prisma ORM y validación estricta de tipos/rangos con Zod (HTTP 400).", "packages/shared/src/schemas.ts"],
+        ["A07: Auth & Brute Force", "Bloqueo temporal de 15 min tras 5 intentos fallidos (HTTP 423) y rate-limiter global/login (HTTP 429).", "auth.controller.ts / server.ts"],
+        ["Ley N° 19.628 e ISO 27000", "Separación de secretos en .env, exclusión de passwordHash en respuestas y errorHandler sin stack traces.", "errorHandler.ts / .env.example"],
+    ],
 )
 add_h3("5.3.4. Colaboración en Equipo y Metodología Ágil (Scrum / Kanban)")
 add_p("Gestionado bajo Scrumban (4 Sprints de 14 días, tablero Kanban con WIP=1) y revisiones continuas con la contraparte técnica.")
@@ -292,6 +313,22 @@ add_p(
     "2) Suite de integración, borde, seguridad OWASP y estrés en backend (scripts/run_u3_qa_suite.ts): 10/10 pruebas aprobadas."
 )
 add_table(
+    ["Archivo de Prueba (Vitest)", "Módulo Evaluado", "Tests", "Estado"],
+    [
+        ["calc-engine.spec.ts", "Motor acústico SPL, retardos y caída de tensión", "23", "APROBADO"],
+        ["routing-and-gaffer.spec.ts", "Ruteo de señal y cinta gaffer", "10", "APROBADO"],
+        ["hybrid-roster.spec.ts", "Sistemas activos/pasivos y rack de potencias", "8", "APROBADO"],
+        ["power-distribution.spec.ts", "Distribución trifásica L1/L2/L3 SEC RIC N° 03", "8", "APROBADO"],
+        ["lighting-dmx.spec.ts", "Carga eléctrica L3 y canales DMX512", "8", "APROBADO"],
+        ["contingency-logistics.spec.ts", "Contingencia eléctrica y cubicaje", "6", "APROBADO"],
+        ["qa-gap-branches.spec.ts", "Ramas de borde y casos límite", "5", "APROBADO"],
+        ["stage-acoustic-engine.spec.ts", "Motor acústico de escenario", "5", "APROBADO"],
+        ["dj-setup-audio.spec.ts", "Simulador cabina Pioneer DJM/CDJ", "4", "APROBADO"],
+        ["cabling.spec.ts", "Sección de conductores y Speakon", "2", "APROBADO"],
+        ["stage-acoustic-indoor-outdoor.spec.ts", "Propagación indoor vs. outdoor", "2", "APROBADO"],
+    ],
+)
+add_table(
     ["ID", "Categoría", "Caso de Prueba", "Resultado Esperado", "Resultado Obtenido", "Estado"],
     [
         [r["id"], r["category"], r["name"], r["expected"], r["actual"], "APROBADO" if r["passed"] else "FALLIDO"]
@@ -306,7 +343,16 @@ add_p(
     "Hito 3 (Docker, Seguridad OWASP y Pruebas de Estrés U3)."
 )
 add_h2("6.2. Cronograma Detallado de Tareas (Inicio, Duración y Finalización)")
-add_img(r"entrega_sumativa_02\diagrams\diag-01-scrumban-cronograma-kanban.png", "Figura 3. Cronograma Scrumban y Ruta Crítica del proyecto.")
+add_img(r"entrega_sumativa_02\diagrams\diag-01-scrumban-cronograma-kanban.png", "Figura 7. Cronograma Scrumban y Ruta Crítica del proyecto.")
+add_table(
+    ["Sprint", "Período", "Hito Principal", "Entregables Clave"],
+    [
+        ["Sprint 1", "Semanas 1-2 (Oct)", "Levantamiento y Diseño U2", "Requerimientos, DER 3FN, Arquitectura 4+1, Prototipo inicial."],
+        ["Sprint 2", "Semanas 3-4 (Nov)", "Core Motor + UI Studio", "81 tests Vitest, 5 vistas Vue Router, Plano CAD 2D y PDF dual-page."],
+        ["Sprint 3", "Semanas 5-6 (Dic)", "Seguridad OWASP + Docker", "bcrypt 12 rondas, JWT, Anti-IDOR, 423/429, Dockerfiles y Compose."],
+        ["Sprint 4", "Semana 7 (Dic)", "QA Integración, Estrés e Informe", "Suite 10/10 backend (40 req/s), Informe U3 y paquete final AAI."],
+    ],
+)
 add_h2("6.3. Matriz de División de Responsabilidades y Deberes del Equipo")
 add_p(
     "Mauricio Vega Castillo: arquitectura, código, pruebas automatizadas y documentación. Amaro Artiaga y Cristián Morales: "
