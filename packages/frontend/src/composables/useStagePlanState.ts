@@ -132,12 +132,12 @@ const operatorSignature = computed(() => {
 // 1. Estado Reactivo del Recinto
 const venue = reactive({
   name: 'Parcela Los Aromos, Curacaví',
-  widthMeters: 14 as number | undefined,
-  depthMeters: 18 as number | undefined,
-  heightMeters: 3.5,
+  widthMeters: 0 as number | undefined,
+  depthMeters: 0 as number | undefined,
+  heightMeters: 0,
   environmentType: 'OUTDOOR_PARCELA',
-  electricalDistanceMeters: 25 as number | undefined,
-  eventDurationHours: 8 as number | undefined,
+  electricalDistanceMeters: 0 as number | undefined,
+  eventDurationHours: 0 as number | undefined,
   temperatureCelsius: 20,
   targetSplDba: 102,
   neighborDistanceMeters: 30,
@@ -145,45 +145,10 @@ const venue = reactive({
   scheduleShift: 'NIGHTTIME_21_07' as EventScheduleShift,
 });
 
-// 2. CONSTRUCTOR POR LOTES (Tops y Sub-bajos Híbridos)
-const topBatches = ref<SpeakerBatchInput[]>([
-  {
-    id: 'top-b1',
-    category: 'top_box',
-    systemType: 'ACTIVE',
-    quantity: 2,
-    modelLabel: 'Caja Activa 15" Principal (PA L/R)',
-    coneSizeInches: 15,
-    rmsWatts: 800,
-    peakWatts: 1600,
-    impedanceOhms: 8,
-  },
-  {
-    id: 'top-b2',
-    category: 'top_box',
-    systemType: 'PASSIVE',
-    quantity: 2,
-    modelLabel: 'Caja Pasiva 12" Delay (8 Ω)',
-    coneSizeInches: 12,
-    rmsWatts: 350,
-    peakWatts: 700,
-    impedanceOhms: 8,
-  },
-]);
+// 2. CONSTRUCTOR POR LOTES (Tops y Sub-bajos Híbridos - inicia vacío sin datos demo)
+const topBatches = ref<SpeakerBatchInput[]>([]);
 
-const subBatches = ref<SpeakerBatchInput[]>([
-  {
-    id: 'sub-b1',
-    category: 'sub_bass',
-    systemType: 'ACTIVE',
-    quantity: 2,
-    modelLabel: 'Subwoofer Activo 18" (Cluster Central)',
-    coneSizeInches: 18,
-    rmsWatts: 1000,
-    peakWatts: 2000,
-    impedanceOhms: 8,
-  },
-]);
+const subBatches = ref<SpeakerBatchInput[]>([]);
 
 const totalTopsCount = computed(() => {
   return topBatches.value.reduce((acc, b) => acc + (Math.max(0, Math.floor(b.quantity)) || 0), 0);
@@ -215,19 +180,7 @@ const allBatches = computed<SpeakerBatchInput[]>(() => {
 
 // Iluminación
 const lightingPresets = LIGHTING_PRESETS;
-const lightingBatches = ref<LightingBatchInput[]>([
-  {
-    id: 'par-led-rgbw',
-    name: 'Foco PAR LED 18x10W RGBW',
-    fixtureType: 'PAR_LED',
-    zone: 'TRUSS_LEFT',
-    quantity: 4,
-    nominalWatts: 80,
-    dmxConnector: 'DMX_3PIN',
-    isThermalLoad: false,
-    unitWeightKg: 2.5,
-  },
-]);
+const lightingBatches = ref<LightingBatchInput[]>([]);
 
 const lightingDmxAnalysis = computed(() => {
   return calculateLightingAndDmxRig(
