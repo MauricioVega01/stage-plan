@@ -505,7 +505,7 @@
     </div>
 
     <!-- Leyenda de Capas de Cableado y Equipos -->
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-1 text-[11px] font-mono">
+    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 pt-1 text-[11px] font-mono">
       <div class="flex items-center space-x-2 bg-[#141418] p-2 rounded-lg border border-zinc-800">
         <span class="w-4 h-1.5 bg-red-500 rounded shrink-0"></span>
         <span class="text-zinc-200 font-bold">L1 Sub Bajos</span>
@@ -525,6 +525,10 @@
       <div class="flex items-center space-x-2 bg-[#141418] p-2 rounded-lg border border-zinc-800">
         <span class="w-3.5 h-3.5 bg-emerald-700 border border-emerald-400 rounded-sm shrink-0"></span>
         <span class="text-zinc-200 font-bold">Zapatillas (Z1..Z)</span>
+      </div>
+      <div class="flex items-center space-x-2 bg-[#141418] p-2 rounded-lg border border-zinc-800">
+        <span class="w-4 h-0.5 border-t-2 border-dashed border-emerald-400 shrink-0"></span>
+        <span class="text-zinc-200 font-bold">Cable de Poder (IEC)</span>
       </div>
       <div class="flex items-center space-x-2 bg-[#141418] p-2 rounded-lg border border-zinc-800">
         <span class="w-3.5 h-3.5 rounded-full border border-sky-400 bg-sky-950 flex items-center justify-center text-[9px] text-sky-300 font-bold">📍</span>

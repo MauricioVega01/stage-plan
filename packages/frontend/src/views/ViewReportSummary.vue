@@ -240,8 +240,12 @@
               </button>
             </div>
 
-            <!-- Contenedor del Plano SVG CAD Completo (Todas las Capas) -->
-            <div class="w-full bg-[#050608] rounded-lg border border-zinc-800/90 overflow-visible lg:overflow-y-auto shadow-inner lg:max-h-[380px] p-1">
+            <!-- Resumen limpio en pantalla; el Plano 2D completo se renderiza oculto para exportarlo al PDF -->
+            <div class="w-full bg-[#0a0c12] rounded-lg border border-zinc-800/90 p-3 text-[10px] font-mono text-zinc-400 space-y-1.5">
+              <div class="text-zinc-200 font-bold">✅ Plano CAD 2D listo para exportación</div>
+              <p>El plano completo (todas las capas: arquitectura, SPL, fuerza L1/L2, XLR y cables de poder) se incluye automáticamente en la <strong class="text-blue-300">Página 2 del PDF</strong> y en la descarga PNG.</p>
+            </div>
+            <div class="fixed -left-[9999px] top-0 w-[1100px] pointer-events-none opacity-0" aria-hidden="true">
               <LayoutSvg2D
                 :venue-width="venue.widthMeters || 10"
                 :venue-depth="venue.depthMeters || 16"
