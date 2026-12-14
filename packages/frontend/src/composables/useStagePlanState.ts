@@ -98,14 +98,14 @@ export interface RentalConfig {
 }
 
 const rentalConfig = reactive<RentalConfig>({
-  isRentalMode: true,
-  topBoxDailyRateClp: 25000,
-  subDailyRateClp: 35000,
-  powerAmpDailyRateClp: 30000,
-  generatorDailyRateClp: 65000,
-  lightingDailyRateClp: 8000,
-  technicianDailyRateClp: 80000,
-  techniciansCount: 2,
+  isRentalMode: false,
+  topBoxDailyRateClp: 0,
+  subDailyRateClp: 0,
+  powerAmpDailyRateClp: 0,
+  generatorDailyRateClp: 0,
+  lightingDailyRateClp: 0,
+  technicianDailyRateClp: 0,
+  techniciansCount: 0,
 });
 
 // 0. Estado del Operador y Autenticación
