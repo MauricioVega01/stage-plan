@@ -289,14 +289,6 @@
             <span>✅ Finalizar Flujo</span>
           </button>
         </div>
-          >
-            <span>📄</span>
-            <span>Descargar Memoria Técnica PDF (Dual-Page) →</span>
-          </button>
-          <span class="text-[8px] text-zinc-500 text-center block mt-1 font-mono">
-            Pág 1: Memoria SEC & Costos · Pág 2: Lámina CAD 2D Horizontal
-          </span>
-        </div>
       </div>
     </div>
     <!-- Vista Final de Éxito con Confeti y Descarga PDF -->
