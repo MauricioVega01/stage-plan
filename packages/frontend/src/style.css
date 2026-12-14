@@ -43,18 +43,18 @@
 /* Utilidades para inputs de consola de alta precisión */
 @layer components {
   .cockpit-input {
-    @apply h-8 bg-[#11131c] border border-zinc-700/70 rounded-lg px-2.5 text-xs text-zinc-100 placeholder:text-zinc-600 font-mono transition-all duration-150;
+    @apply h-8 bg-[#131622] border border-zinc-600 rounded-lg px-2.5 text-xs text-white placeholder:text-zinc-400 font-mono transition-all duration-150;
   }
 
   .cockpit-input:focus {
-    @apply outline-none border-red-500/80 ring-1 ring-red-500/20 bg-[#141724];
+    @apply outline-none border-red-500 ring-2 ring-red-500/25 bg-[#171b2a];
   }
 
   .cockpit-label {
-    @apply block text-[10px] font-sans font-bold uppercase tracking-wider text-zinc-300 mb-1 select-none;
+    @apply block text-[10.5px] font-sans font-bold uppercase tracking-wider text-zinc-200 mb-1 select-none;
   }
 
   .cockpit-card {
-    @apply bg-[#0c0e15] border border-zinc-800/90 rounded-xl shadow-xl;
+    @apply bg-[#0e111a] border border-zinc-700/80 rounded-xl shadow-xl;
   }
 }
