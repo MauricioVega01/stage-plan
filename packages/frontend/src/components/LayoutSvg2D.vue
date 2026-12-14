@@ -1,5 +1,11 @@
 <template>
-  <div class="bg-[#0a0b11] border border-zinc-800/90 rounded-xl p-2.5 sm:p-3 shadow-xl space-y-2.5">
+  <div
+    :class="
+      isFullscreen
+        ? 'fixed inset-0 z-50 bg-[#0a0b11] p-3 sm:p-5 overflow-y-auto flex flex-col justify-between space-y-2.5'
+        : 'bg-[#0a0b11] border border-zinc-800/90 rounded-xl p-2.5 sm:p-3 shadow-xl space-y-2.5'
+    "
+  >
     <!-- Header de Controles y Filtros del Plano (Blueprint Mode) -->
     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800/80 pb-2">
       <!-- Selector de Capas Principales (Tabs Exclusivas para Cero Ruido Visual) -->
@@ -21,17 +27,30 @@
         </button>
       </div>
 
-      <!-- Medidas del Recinto -->
+      <!-- Medidas del Recinto + Botón Pantalla Completa -->
       <div class="flex items-center gap-2">
         <div class="text-[10px] text-zinc-300 font-mono bg-[#10131d] px-2.5 py-1 rounded border border-zinc-800 font-bold">
           📏 {{ venueWidth }}m × {{ venueDepth }}m
         </div>
+        <button
+          type="button"
+          @click="isFullscreen = !isFullscreen"
+          class="text-[10px] font-mono font-bold px-2.5 py-1 rounded border transition cursor-pointer flex items-center gap-1"
+          :class="
+            isFullscreen
+              ? 'bg-red-600 hover:bg-red-500 text-white border-red-500'
+              : 'bg-[#10131d] hover:bg-zinc-800 text-cyan-300 border-zinc-700'
+          "
+        >
+          <span>{{ isFullscreen ? '✕ Salir' : '⛶ Pantalla Completa' }}</span>
+        </button>
       </div>
     </div>
 
     <!-- Contenedor SVG reactivo con Aspect Ratio Dinámico -->
     <div
       class="relative w-full bg-[#06070a] rounded-lg overflow-hidden border border-zinc-800/90 flex items-center justify-center p-1.5 sm:p-2 shadow-inner"
+      :class="isFullscreen ? 'flex-1 min-h-[70vh]' : 'max-h-[68vh]'"
       :style="{ aspectRatio: `${viewBoxWidth} / ${viewBoxHeight}` }"
     >
       <svg
@@ -573,6 +592,7 @@ const props = withDefaults(
   }
 );
 
+const isFullscreen = ref(false);
 const activeLayer = ref<CadLayerId>(props.initialLayer || 'AUDIO_ARCH');
 
 watch(
