@@ -112,6 +112,17 @@ def add_img(path, caption):
             c.runs[0].font.size = Pt(9)
 
 
+add_h1("Lista de Figuras")
+add_p("Figura 1. Mosaico de pantallas principales implementadas (Login, Recinto, Audio/DMX, Simulador DJM, Plano 2D y Reporte PDF).")
+add_p("Figura 2. Diagrama Entidad-Relación (DER) normalizado de STAGE PLAN.")
+add_p("Figura 3. Cronograma Scrumban y Ruta Crítica del proyecto.")
+
+add_h1("Lista de Tablas")
+add_p("Tabla 1. Perfiles, calificaciones y funciones relevantes por integrante.")
+add_p("Tabla 2. Trazabilidad de Historias de Usuario, Puntos de Historia, RF y Criterios Gherkin (RNF).")
+add_p("Tabla 3. Plan de pruebas y evidencia de ejecución (u3_qa_results.json).")
+add_p("Tabla 4. Comparación de resultados esperados vs. obtenidos.")
+
 add_h1("Lista de Siglas y Acrónimos")
 add_table(
     ["Sigla / Acrónimo", "Significado"],
@@ -192,12 +203,12 @@ add_h1("V. ENFOQUE TÉCNICO: ¿CÓMO?")
 add_h2("5.1. Ingeniería de Requerimientos y Diseño UX/UI")
 add_h3("5.1.1. Análisis de Requerimientos Funcionales, No Funcionales y Usuarios Finales")
 add_table(
-    ["ID", "Historia de Usuario / RF", "Criterio de Aceptación Gherkin (RNF Asociado)"],
+    ["ID", "Historia de Usuario / RF", "Puntos", "Criterio de Aceptación Gherkin (RNF Asociado)"],
     [
-        ["RF-01", "Autenticación segura de operadores FOH", "Dado un operador registrado, Cuando ingresa credenciales válidas, Entonces recibe JWT (12h) y si falla 5 veces la cuenta se bloquea 15 min (HTTP 423)."],
-        ["RF-02", "Configuración de recinto y D.S. N° 38 MMA", "Dado un recinto con dimensiones positivas, Cuando se valida con Zod, Entonces persiste en BD; si son <= 0 retorna HTTP 400."],
-        ["RF-03", "Cálculo eléctrico SEC RIC N° 03 y audio activo/pasivo", "Dado un rider técnico, Cuando se ejecuta POST /calculate, Entonces responde en < 100 ms promedio y alerta caída de tensión > 3%."],
-        ["RF-04", "Plano CAD 2D interactivo y reporte PDF dual-page", "Dado un cálculo completado, Cuando el usuario solicita PDF, Entonces se genera en memoria del cliente sin bloquear por red."],
+        ["RF-01", "Autenticación segura de operadores FOH", "5 pts", "Dado un operador registrado, Cuando ingresa credenciales válidas, Entonces recibe JWT (12h) y si falla 5 veces la cuenta se bloquea 15 min (HTTP 423)."],
+        ["RF-02", "Configuración de recinto y D.S. N° 38 MMA", "3 pts", "Dado un recinto con dimensiones positivas, Cuando se valida con Zod, Entonces persiste en BD; si son <= 0 retorna HTTP 400."],
+        ["RF-03", "Cálculo eléctrico SEC RIC N° 03 y audio activo/pasivo", "8 pts", "Dado un rider técnico, Cuando se ejecuta POST /calculate, Entonces responde en < 100 ms promedio y alerta caída de tensión > 3%."],
+        ["RF-04", "Plano CAD 2D interactivo y reporte PDF dual-page", "5 pts", "Dado un cálculo completado, Cuando el usuario solicita PDF, Entonces se genera en memoria del cliente sin bloquear por red."],
     ],
 )
 add_h3("5.1.2. Diseño de Interfaces (Wireframes, Bocetos y Evaluación de Usabilidad)")
@@ -221,7 +232,7 @@ add_p(
     "(schema_stageplan_pg16.sql)."
 )
 add_img(r"entrega_sumativa_02\diagrams\diag-07-modelo-datos-der.png", "Figura 2. Diagrama Entidad-Relación (DER) normalizado de STAGE PLAN.")
-add_h3("5.2.2. Elección de Tecnologias (SGBD e Infraestructura en la Nube)")
+add_h3("5.2.2. Elección de Tecnologías (SGBD e Infraestructura en la Nube)")
 add_p(
     "Se seleccionó SQLite + Prisma ORM para el entorno local controlado y PostgreSQL 16 (definido en docker-compose.yml con "
     "schema_stageplan_pg16.sql) como arquitectura objetivo de producción en la nube, aprovechando UUID, restricciones CHECK e índices B-Tree y GIN."
@@ -240,9 +251,12 @@ add_p(
 add_h2("5.3. Desarrollo y Construcción del Software")
 add_h3("5.3.1. Preparación del Entorno de Desarrollo (IDE y Control de Versiones Git)")
 add_p(
-    "Desarrollado en Visual Studio Code con TypeScript estricto, control de versiones en Git/GitHub (https://github.com/MauricioVega01/stage-plan) "
-    "y variables de entorno separadas (.env.example en backend y frontend)."
+    "Desarrollado en Visual Studio Code con TypeScript estricto y control de versiones en Git/GitHub (https://github.com/MauricioVega01/stage-plan). "
+    "Pasos de configuración inicial del entorno:"
 )
+add_p("1. Clonar repositorio e instalar dependencias del monorepo: npm install (utilizando package-lock.json para versiones deterministas).")
+add_p("2. Configurar variables de entorno: copiar packages/backend/.env.example a .env (PORT=3000, DATABASE_URL=\"file:./prisma/dev.db\", JWT_SECRET, FRONTEND_URL) y packages/frontend/.env.example a .env (VITE_API_URL).")
+add_p("3. Inicializar base de datos Prisma: ejecutar npx prisma generate && npx prisma db push dentro de packages/backend.")
 add_h3("5.3.2. Implementación de Módulos (Patrones de Diseño y Estándares de Código)")
 add_p(
     "Arquitectura en capas / MVC dentro de un monorepo npm workspaces: @stageplan/shared (motor de cálculo puro y esquemas Zod), "
@@ -262,9 +276,11 @@ add_h2("5.4. Despliegue y Aseguramiento de la Calidad (QA)")
 add_h3("5.4.1. Preparación del Entorno de Producción (Servidores, Contenedores o Nube)")
 add_p(
     "Se configuraron Dockerfile.backend, Dockerfile.frontend (Nginx Alpine) y docker-compose.yml orquestando los servicios postgres "
-    "(PostgreSQL 16 con schema_stageplan_pg16.sql), backend (Node 22, puerto 3000) y frontend (puerto 8080). En el entorno de desarrollo "
-    "actual se ejecutó y validó en modo local controlado (simulación de despliegue permitida por la guía de asignatura)."
+    "(PostgreSQL 16 con ./sql/schema_stageplan_pg16.sql), backend (Node 22, puerto 3000) y frontend (puerto 8080)."
 )
+add_p("Guía paso a paso de compilación y despliegue:")
+add_p("• Modo local controlado (validado en este equipo): 1) npm test (81/81 tests en @stageplan/shared); 2) npm run build (compilación TypeScript y Vite); 3) npm run dev (levantamiento simultáneo de API en :3000 y Frontend en :5173).")
+add_p("• Modo contenedores Docker (infraestructura reproducible): ejecutar docker compose up --build -d en la raíz del paquete, lo cual construye las imágenes usando package-lock.json e inicializa PostgreSQL 16 automáticamente.")
 add_h3("5.4.2. Despliegue Inicial, Monitoreo, Logs y Validación")
 add_p(
     "Validación de compilación limpia (npm run build con 0 errores en backend, frontend y shared), endpoint /health operativo y "
@@ -316,6 +332,30 @@ add_table(
         ["Latencia bajo estrés (40 req)", "p95 < 1000 ms", f"avg {stress['avgMs']} ms / p95 {stress['p95Ms']} ms", "40/40 HTTP 201 sin errores bajo SQLite local."],
         ["Seguridad OWASP (IDOR / Brute)", "HTTP 404 / 423-429", "HTTP 404 / [401x4, 423x4, 429x3]", "Middlewares auth, rate-limit y filtro ownerId activos."],
     ],
+)
+add_h3("7.2.1. Análisis de Discrepancias Detectadas")
+add_p(
+    "1. Persistencia SQLite local vs. PostgreSQL 16 objetivo: aunque el diseño de producción contempla PostgreSQL 16 (12 tablas), "
+    "el entorno de pruebas operó sobre SQLite (dev.db) debido a la ausencia de Docker Engine en el equipo de desarrollo."
+)
+add_p(
+    "2. Latencia p95 bajo concurrencia (568,45 ms en 40 req/s): si bien cumple el umbral (< 1000 ms), supera la latencia unitaria "
+    "(< 50 ms) por el bloqueo de escritura serializada propio de SQLite ante peticiones simultáneas."
+)
+add_p(
+    "3. Cobertura E2E automatizada pendiente: las pruebas de interfaz se validaron manualmente y mediante capturas Puppeteer, "
+    "sin integrar aún una suite Playwright en pipeline CI/CD."
+)
+add_h3("7.2.2. Recomendaciones de Mejora Continua")
+add_p(
+    "1. Migrar el datasource de Prisma (schema.prisma) a PostgreSQL 16 en producción mediante docker-compose.yml para eliminar "
+    "el cuello de botella de escritura concurrente y habilitar pool de conexiones."
+)
+add_p(
+    "2. Incorporar pruebas E2E automatizadas con Playwright en GitHub Actions para validar flujos críticos (Login, Cálculo SEC/SPL y PDF) en cada commit."
+)
+add_p(
+    "3. Configurar rotación automática de logs estructurados y métricas de salud (/health) con alertas ante códigos HTTP 423/429."
 )
 
 add_h1("VIII. ANEXOS")
