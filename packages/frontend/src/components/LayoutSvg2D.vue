@@ -500,6 +500,19 @@
         <span class="text-zinc-200 font-bold truncate">Postes Guía (SEC)</span>
       </div>
     </div>
+
+    <!-- Guía Rápida de Montaje para Operario en Terreno -->
+    <div class="bg-[#0d1017] border border-zinc-800/90 rounded-lg p-3 text-[11px] font-mono text-zinc-300 space-y-1.5">
+      <div class="text-amber-400 font-bold uppercase tracking-wider text-[10px]">
+        🛠️ Guía Rápida de Montaje en Terreno (4 Pasos)
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-[10.5px]">
+        <div><span class="text-red-400 font-bold">1.</span> Ubica el <strong>Tablero / Generador (⚡)</strong> y tira <strong>L1 (Rojo)</strong> directo a <strong>Sub Bajos</strong>.</div>
+        <div><span class="text-amber-400 font-bold">2.</span> Tira <strong>L2 (Amarillo)</strong> hacia <strong>Cajas Top y Cabina DJ</strong> (línea separada).</div>
+        <div><span class="text-emerald-400 font-bold">3.</span> Usa <strong>Alargador Extensión</strong> para tramos largos y <strong>Zapatillas (Z1..Z)</strong> en el punto.</div>
+        <div><span class="text-cyan-400 font-bold">4.</span> Tira <strong>Audio XLR (Celeste)</strong> separado de la fuerza para evitar zumbido (hum).</div>
+      </div>
+    </div>
   </div>
 </template>
 
@@ -562,8 +575,8 @@ watch(
 const layerOptions = [
   { id: 'AUDIO_ARCH' as const, icon: '📐', label: 'Arquitectura & Audio' },
   { id: 'ACOUSTIC_SPL' as const, icon: '🎯', label: 'Cobertura SPL' },
-  { id: 'POWER_SEC' as const, icon: '⚡', label: 'Fuerza SEC L1/L2/L3' },
-  { id: 'SIGNAL' as const, icon: '🎛️', label: 'Audio & DMX' },
+  { id: 'POWER_SEC' as const, icon: '⚡', label: 'Fuerza SEC L1/L2' },
+  { id: 'SIGNAL' as const, icon: '🎛️', label: 'Señal Audio XLR' },
   { id: 'ALL' as const, icon: '👁️', label: 'Vista Completa' },
 ];
 
