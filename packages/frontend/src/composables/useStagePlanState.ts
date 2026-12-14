@@ -97,6 +97,8 @@ export interface RentalConfig {
   techniciansCount: number;
 }
 
+const showSuccessCelebration = ref(false);
+
 const rentalConfig = reactive<RentalConfig>({
   isRentalMode: false,
   topBoxDailyRateClp: 0,
@@ -1153,6 +1155,7 @@ export function useStagePlanState() {
     passiveWiringMode,
     passiveImpedanceAudit,
     powerAmpSizing,
+    showSuccessCelebration,
     rentalConfig,
     rentalCostSummary,
     topSubBottleneck,
