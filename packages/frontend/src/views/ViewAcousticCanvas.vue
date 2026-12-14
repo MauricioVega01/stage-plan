@@ -5,8 +5,13 @@
       <!-- Identificador de la Vista y Dimensiones -->
       <div class="flex items-center gap-2">
         <span class="w-2 h-2 rounded-full bg-blue-500 animate-pulse"></span>
-        <span class="font-black text-white uppercase tracking-wider text-xs font-mono">
+        <span class="font-black text-white uppercase tracking-wider text-xs font-mono flex items-center">
           [ 3 ] Plano Espacial & Cobertura 2D
+          <InfoBadge
+            title="Plano Espacial & Cobertura 2D"
+            simpleExplanation="Muestra la ubicación de parlantes, cobertura SPL, líneas de fuerza SEC L1/L2, señal XLR, alargadores, zapatillas Z1..Z y cables de poder IEC."
+            goldenRule="Usa el botón Pantalla Completa para revisar el plano sin hacer zoom manual."
+          />
         </span>
         <span class="text-zinc-500 text-[11px] font-mono hidden md:inline">
           · Recinto: {{ venue.widthMeters || 10 }}m × {{ venue.depthMeters || 16 }}m ({{ (venue.widthMeters || 10) * (venue.depthMeters || 16) }} m²)
@@ -298,6 +303,7 @@
 import { ref, computed } from 'vue';
 import { useStagePlanState } from '../composables/useStagePlanState';
 import LayoutSvg2D from '../components/LayoutSvg2D.vue';
+import InfoBadge from '../components/InfoBadge.vue';
 import PioneerMixerSimulator from '../components/PioneerMixerSimulator.vue';
 import type { ContingencyScenario } from '@stageplan/shared';
 

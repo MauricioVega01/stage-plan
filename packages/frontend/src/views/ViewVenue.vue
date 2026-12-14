@@ -35,6 +35,10 @@
             <h2 class="text-xs font-black tracking-wider text-white uppercase font-mono flex items-center gap-1.5">
               <span class="text-red-500 font-mono">[ 1 ]</span>
               <span>Geometría del Recinto</span>
+              <InfoBadge
+                title="Geometría del Recinto"
+                simpleExplanation="Ingresa el ancho, largo, altura y distancia al tablero eléctrico para calcular la cobertura acústica y la caída de tensión según norma SEC."
+              />
             </h2>
             <span class="text-[10px] font-mono text-zinc-500">Superficie & Acústica</span>
           </div>
@@ -171,7 +175,13 @@
       <div class="flex items-center justify-between pb-2 border-b border-zinc-800/80 font-mono text-[11px]">
         <div class="flex items-center gap-2">
           <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span class="font-bold text-zinc-300 uppercase tracking-wider">Perímetro Espacial CAD</span>
+          <span class="font-bold text-zinc-300 uppercase tracking-wider flex items-center">
+            Perímetro Espacial CAD
+            <InfoBadge
+              title="Perímetro Espacial CAD"
+              simpleExplanation="Vista previa proporcional de tu recinto y pista de baile. Se auto-escala para que puedas validar medidas pequeñas o grandes."
+            />
+          </span>
         </div>
         <div class="text-zinc-400 font-bold bg-[#10131d] px-2 py-0.5 rounded border border-zinc-800">
           📐 {{ venue.widthMeters || 10 }}m × {{ venue.depthMeters || 15 }}m
@@ -322,7 +332,8 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue';
+import { computed, ref } from 'vue';
+import InfoBadge from '../components/InfoBadge.vue';
 import { useStagePlanState } from '../composables/useStagePlanState';
 
 const {
