@@ -1,7 +1,7 @@
 <template>
-  <footer class="h-[46px] flex-none border-t border-zinc-800/80 bg-[#090b11]/95 backdrop-blur-md px-3 sm:px-4 flex items-center justify-between select-none z-30 font-sans">
+  <footer class="h-[46px] flex-none border-t border-zinc-800/80 bg-[#090b11]/95 backdrop-blur-md px-2.5 sm:px-4 flex items-center justify-between select-none z-30 font-sans overflow-hidden">
     <!-- HUD de Telemetría en Vivo (Izquierda) -->
-    <div class="flex items-center space-x-2 sm:space-x-3 overflow-x-auto text-[11px] font-mono py-0.5">
+    <div class="flex items-center space-x-1.5 sm:space-x-3 overflow-hidden text-[11px] font-mono py-0.5">
       <!-- Potencia Demandada -->
       <div class="flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#10131d] border border-zinc-800 text-zinc-300">
         <span class="text-amber-400 text-xs">⚡</span>
@@ -62,15 +62,13 @@
         <span>→</span>
       </button>
 
-      <button
+      <span
         v-else-if="currentStep === 4"
-        type="button"
-        @click="() => downloadPdf()"
-        :disabled="!isValidated"
-        class="px-3.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-500 disabled:bg-zinc-800 disabled:text-zinc-600 text-white text-[11px] font-mono font-black uppercase tracking-wider transition shadow-md shadow-emerald-950/80 flex items-center gap-1 cursor-pointer"
+        class="px-2.5 py-1 rounded-md bg-emerald-950/80 border border-emerald-700/70 text-emerald-300 text-[10px] font-mono font-bold flex items-center gap-1"
       >
-        <span>📄 Descargar Memoria PDF</span>
-      </button>
+        <span>✓</span>
+        <span class="hidden sm:inline">Memoria Verificada</span>
+      </span>
     </div>
   </footer>
 </template>

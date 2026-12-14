@@ -142,7 +142,7 @@
             class="bg-[#10131d] border border-zinc-800/90 rounded-lg p-2 grid grid-cols-12 gap-2 items-center font-mono text-xs"
           >
             <!-- Cantidad & Tipo -->
-            <div class="col-span-12 sm:col-span-4 flex items-center gap-1.5">
+            <div class="col-span-12 sm:col-span-3 flex items-center gap-1.5">
               <div class="flex items-center border border-zinc-700/80 rounded-md overflow-hidden bg-zinc-900 h-7">
                 <button
                   type="button"
@@ -173,7 +173,7 @@
             </div>
 
             <!-- Modelo / Cono -->
-            <div class="col-span-6 sm:col-span-4">
+            <div class="col-span-7 sm:col-span-5">
               <input
                 v-model="batch.modelLabel"
                 type="text"
@@ -260,6 +260,29 @@
         <div class="text-[9px] font-mono text-zinc-300 bg-black/40 p-1.5 rounded border border-indigo-900/40">
           <span class="text-indigo-400 font-bold">Modelos recomendados: </span>
           <span>{{ powerAmpSizing.suggestedRackModels.join(' · ') }}</span>
+        </div>
+      </div>
+
+      <!-- Configuración de Impedancia Speakon e Iluminación DMX512 -->
+      <div class="cockpit-card p-2.5 sm:p-3 shadow-xl grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-[10px] border border-zinc-800/90">
+        <div class="bg-[#10131d] p-2 rounded-lg border border-zinc-800">
+          <span class="text-zinc-400 font-bold uppercase text-[8.5px] block mb-1">🔌 Modo Cableado Speakon & Impedancia</span>
+          <select
+            v-model="passiveWiringMode"
+            class="w-full cockpit-input h-7 text-[10px] font-bold cursor-pointer"
+          >
+            <option value="INDEPENDENT_CHANNELS">Canales Independientes (8 Ω seguro)</option>
+            <option value="PARALLEL_SPEAKON_LINK">Paralelo Speakon NL4 (4 Ω · Alerta &lt; 3,2 Ω)</option>
+          </select>
+        </div>
+        <div class="bg-[#10131d] p-2 rounded-lg border border-zinc-800 flex flex-col justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-zinc-400 font-bold uppercase text-[8.5px]">💡 Iluminación DMX512 (Conteo x1)</span>
+            <span class="text-purple-300 font-bold text-[9px]">4 Focos PAR LED (120W)</span>
+          </div>
+          <span class="text-zinc-300 text-[9px] mt-1">
+            Universo DMX 1 (16 canales) · Línea L3 aislada de audio
+          </span>
         </div>
       </div>
     </div>
@@ -376,12 +399,12 @@
         <!-- Tacómetro de Carga y Barra de Estado (HUD Iluminado) -->
         <div class="bg-[#10131d] border border-zinc-800/80 rounded-lg p-3 space-y-2.5">
           <div class="flex items-center justify-between text-xs">
-            <span class="text-zinc-400 font-bold uppercase text-[10px]">Carga Eléctrica Estimada:</span>
+            <span class="text-zinc-300 font-bold uppercase text-[10px]">Carga Eléctrica Estimada:</span>
             <span
               class="px-2 py-0.5 rounded font-black text-[9px] uppercase tracking-wider"
-              :class="powerAlertLevel === 'CRITICAL' ? 'bg-red-950 text-red-300 border border-red-700' : 'bg-emerald-950 text-emerald-300 border border-emerald-700'"
+              :class="isOverloadOrCritical ? 'bg-red-950 text-red-300 border border-red-600 animate-pulse' : loadPercentage > 80 ? 'bg-amber-950 text-amber-300 border border-amber-600' : 'bg-emerald-950 text-emerald-300 border border-emerald-700'"
             >
-              {{ powerFeasibility.status }}
+              {{ statusLabelEs }}
             </span>
           </div>
 
@@ -390,13 +413,15 @@
             <div class="w-full h-2.5 bg-zinc-900 rounded-full overflow-hidden flex border border-zinc-800">
               <div
                 class="h-full transition-all duration-300"
-                :class="loadPercentage > 100 ? 'bg-red-500' : loadPercentage > 80 ? 'bg-amber-400' : 'bg-emerald-500'"
+                :class="isOverloadOrCritical ? 'bg-red-500' : loadPercentage > 80 ? 'bg-amber-400' : 'bg-emerald-500'"
                 :style="{ width: `${Math.min(100, loadPercentage)}%` }"
               ></div>
             </div>
-            <div class="flex justify-between text-[9px] text-zinc-500 mt-1 font-mono">
+            <div class="flex justify-between text-[9px] text-zinc-400 mt-1 font-mono">
               <span>0%</span>
-              <span class="text-zinc-300 font-bold">Demanda: {{ loadPercentage }}% de capacidad</span>
+              <span :class="isOverloadOrCritical ? 'text-red-300 font-bold' : 'text-zinc-200 font-bold'">
+                Demanda Continua: {{ loadPercentage }}% de capacidad ({{ isOverloadOrCritical ? 'Picos superan fuente' : 'Estable' }})
+              </span>
               <span>100%</span>
             </div>
           </div>
@@ -404,13 +429,16 @@
           <!-- Métricas de Demanda y Picos -->
           <div class="grid grid-cols-2 gap-2 pt-1 border-t border-zinc-800/80 text-[10px]">
             <div>
-              <span class="text-zinc-500 block text-[8px] uppercase">Demanda Continua:</span>
+              <span class="text-zinc-400 block text-[8px] uppercase">Demanda Continua AC:</span>
               <strong class="text-white text-xs">{{ powerFeasibility.totalSystemDemandWatts }} W</strong>
             </div>
             <div>
-              <span class="text-zinc-500 block text-[8px] uppercase">Picos Transitorios:</span>
-              <strong class="text-amber-400 text-xs">{{ powerFeasibility.transientPeakWatts }} W</strong>
+              <span class="text-zinc-400 block text-[8px] uppercase">Picos Transitorios (Drop):</span>
+              <strong :class="isOverloadOrCritical ? 'text-red-400 text-xs' : 'text-amber-400 text-xs'">{{ powerFeasibility.transientPeakWatts }} W</strong>
             </div>
+          </div>
+          <div class="text-[8.5px] text-zinc-400 border-t border-zinc-800/60 pt-1 leading-tight">
+            Suma RMS Cajas: <strong class="text-zinc-200">{{ totalTopsRmsWatts + totalSubsRmsWatts }} W</strong> · Factor cresta musical + eficiencia Clase D + Rack Pasivo ({{ powerAmpSizing.totalAdditionalAcPowerWatts }} W) = <strong class="text-zinc-200">{{ powerFeasibility.totalSystemDemandWatts }} W AC</strong>.
           </div>
         </div>
       </div>
@@ -451,8 +479,21 @@ const {
   powerFeasibility,
   powerAlertLevel,
   powerAmpSizing,
+  passiveWiringMode,
   resetValidation,
 } = useStagePlanState();
+
+const isOverloadOrCritical = computed(() => {
+  const st = String(powerFeasibility.value.status || '');
+  return st.includes('CRITICAL') || st.includes('TRIP') || powerAlertLevel.value === 'CRITICAL' || loadPercentage.value > 95;
+});
+
+const statusLabelEs = computed(() => {
+  const st = String(powerFeasibility.value.status || '');
+  if (st.includes('CRITICAL') || st.includes('TRIP')) return '⚠️ RIESGO CORTE / SOBRECARGA SEC';
+  if (st.includes('WARNING') || loadPercentage.value > 80) return '⚡ PRECAUCIÓN: CARGA EXIGIDA';
+  return '✓ OPERACIÓN SEGURA SEC';
+});
 
 const loadPercentage = computed(() => {
   const demand = powerFeasibility.value.totalSystemDemandWatts || 0;

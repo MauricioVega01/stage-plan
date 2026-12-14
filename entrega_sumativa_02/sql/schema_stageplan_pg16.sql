@@ -12,17 +12,17 @@ BEGIN;
 -- 0. Extensión criptográfica y UUID nativa
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
--- 1. Catálogo fijo de roles RBAC (1 = operador_foh, 2 = administrador, 3 = invitado_chofer)
+-- 1. Catálogo fijo de roles RBAC (1 = OPERADOR_FOH, 2 = ADMINISTRADOR, 3 = INVITADO_CHOFER)
 CREATE TABLE roles (
   id          smallint PRIMARY KEY,
-  nombre      text NOT NULL UNIQUE CHECK (nombre IN ('operador_foh', 'administrador', 'invitado_chofer')),
+  nombre      text NOT NULL UNIQUE CHECK (nombre IN ('OPERADOR_FOH', 'ADMINISTRADOR', 'INVITADO_CHOFER')),
   descripcion text NOT NULL
 );
 
 INSERT INTO roles (id, nombre, descripcion) VALUES
-  (1, 'operador_foh', 'Operador Técnico / DJ Owner con CRUD sobre sus recintos, riders y cálculos'),
-  (2, 'administrador', 'Administrador de plataforma con auditoría global, logs y revocación de enlaces'),
-  (3, 'invitado_chofer', 'Auxiliar logístico o chofer con acceso de solo lectura vía enlace temporal');
+  (1, 'OPERADOR_FOH', 'Operador Técnico / DJ Owner con CRUD sobre sus recintos, riders y cálculos'),
+  (2, 'ADMINISTRADOR', 'Administrador de plataforma con auditoría global, logs y revocación de enlaces'),
+  (3, 'INVITADO_CHOFER', 'Auxiliar logístico o chofer con acceso de solo lectura vía enlace temporal');
 
 -- 2. Usuarios del sistema (alineada con prisma/schema.prisma + controles RBAC y anti-fuerza bruta)
 CREATE TABLE users (
@@ -60,7 +60,7 @@ CREATE TABLE venues (
 );
 CREATE INDEX idx_venues_owner_id ON venues (owner_id);
 
--- 4. Catálogo maestro de equipos (Modelo No Estructurado JSONB para atributos polimórficos)
+-- 4. Catálogo maestro de equipos (Modelo No Estructurado JSONB para especificaciones variables por equipo)
 CREATE TABLE equipment_catalog (
   id         uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   category   text NOT NULL CHECK (category IN ('TOP_SPEAKER', 'SUBWOOFER', 'POWER_AMP', 'LIGHTING_DMX', 'DJ_GEAR')),
@@ -102,7 +102,7 @@ CREATE TABLE equipment_lots (
   rms_watts            integer NOT NULL CHECK (rms_watts > 0),
   peak_watts           integer NOT NULL CHECK (peak_watts >= rms_watts),
   power_amp_watts      integer CHECK (power_amp_watts IS NULL OR power_amp_watts > 0),
-  impedance_ohms       numeric(4,2) CHECK (impedance_ohms IS NULL OR impedance_ohms >= 2.0),
+  impedance_ohms       numeric(4,2) CHECK (impedance_ohms IS NULL OR impedance_ohms > 0),
   wiring_mode          text CHECK (wiring_mode IS NULL OR wiring_mode IN ('INDEPENDENT_CHANNELS', 'PARALLEL_SPEAKON_LINK')),
   is_protect_alert     boolean NOT NULL DEFAULT false,
   weight_kg_unit       numeric(5,2) NOT NULL DEFAULT 22.0 CHECK (weight_kg_unit > 0 AND weight_kg_unit <= 120.0)
@@ -133,8 +133,8 @@ CREATE TABLE electrical_circuits (
   load_watts           numeric(8,2) NOT NULL CHECK (load_watts >= 0),
   load_amps            numeric(6,2) NOT NULL CHECK (load_amps >= 0),
   run_meters           numeric(6,2) NOT NULL CHECK (run_meters > 0),
-  cable_section_mm2    numeric(4,2) NOT NULL CHECK (cable_section_mm2 IN (1.50, 2.50, 4.00, 6.00)),
-  voltage_drop_pct     numeric(4,2) NOT NULL CHECK (voltage_drop_pct >= 0 AND voltage_drop_pct <= 3.00),
+  cable_section_mm2    numeric(4,2) NOT NULL CHECK (cable_section_mm2 IN (1.50, 2.50, 4.00, 6.00, 10.00, 16.00)),
+  voltage_drop_pct     numeric(5,2) NOT NULL CHECK (voltage_drop_pct >= 0 AND voltage_drop_pct <= 100.00),
   guide_posts_count    smallint NOT NULL DEFAULT 2 CHECK (guide_posts_count >= 0),
   min_bend_radius_mm   numeric(6,2) NOT NULL CHECK (min_bend_radius_mm >= 48.0),
   sec_compliant        boolean NOT NULL DEFAULT true
@@ -165,11 +165,11 @@ CREATE TABLE shared_links (
 );
 CREATE INDEX idx_shared_links_calc_id ON shared_links (rider_calculation_id);
 
--- 11. Bitácora inmutable de auditoría de seguridad (Anti-IDOR, Auth y PDF)
+-- 11. Registro de auditoría de seguridad (Anti-IDOR, Auth y PDF)
 CREATE TABLE audit_logs (
   id          bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
   user_id     uuid REFERENCES users(id) ON DELETE SET NULL,
-  event_type  text NOT NULL CHECK (event_type IN ('LOGIN_OK', 'LOGIN_FAIL', 'IDOR_BLOCKED_403', 'CALC_CREATED', 'PDF_EXPORTED', 'LINK_REVOKED')),
+  event_type  text NOT NULL CHECK (event_type IN ('LOGIN_OK', 'LOGIN_FAIL', 'ACCOUNT_LOCKED_423', 'IDOR_BLOCKED_404', 'CALC_CREATED', 'PDF_EXPORTED', 'LINK_REVOKED')),
   resource_id uuid,
   ip_address  inet,
   detail_json jsonb NOT NULL DEFAULT '{}'::jsonb,
@@ -196,12 +196,12 @@ CREATE OR REPLACE FUNCTION fn_validate_sec_and_impedance()
 RETURNS trigger LANGUAGE plpgsql AS $$
 BEGIN
   IF TG_TABLE_NAME = 'electrical_circuits' THEN
-    IF NEW.voltage_drop_pct > 3.00 THEN
-      RAISE EXCEPTION 'Incumplimiento SEC RIC N° 03/10: caída de tensión %.2f%% supera máximo permitido de 3.00%%', NEW.voltage_drop_pct;
+    IF NEW.voltage_drop_pct > 3.00 AND NEW.sec_compliant = true THEN
+      RAISE EXCEPTION 'Incumplimiento SEC RIC N 03/10: caida de tension % %% supera maximo permitido de 3.00%% para circuitos marcados sec_compliant=true', NEW.voltage_drop_pct;
     END IF;
   ELSIF TG_TABLE_NAME = 'equipment_lots' THEN
     IF NEW.technology = 'PASSIVE' AND NEW.impedance_ohms IS NOT NULL AND NEW.impedance_ohms < 3.20 AND NEW.is_protect_alert = false THEN
-      RAISE EXCEPTION 'Impedancia Speakon crítica (%.2f Ohms < 3.20 Ohms) requiere is_protect_alert = true', NEW.impedance_ohms;
+      RAISE EXCEPTION 'Impedancia Speakon critica (% Ohms < 3.20 Ohms) requiere activar is_protect_alert = true', NEW.impedance_ohms;
     END IF;
   END IF;
   RETURN NEW;
@@ -224,13 +224,13 @@ COMMIT;
 -- 1) Auditoría de cumplimiento SEC y trazabilidad por evento:
 -- SELECT u.name AS operador, v.name AS recinto, rc.engine_version,
 --        ec.line_code, ec.cable_section_mm2, ec.voltage_drop_pct,
---        (rc.calculated_results->'acousticSummary'->>'sweetSpotDb')::numeric AS sweet_spot_dba
+--        rc.calculated_results->'acousticSummary'->>'sweetSpotDba' AS sweet_spot_dba
 -- FROM users u
 -- JOIN venues v ON u.id = v.owner_id
 -- JOIN rider_calculations rc ON v.id = rc.venue_id
 -- JOIN electrical_circuits ec ON rc.id = ec.calculation_id
 -- WHERE ec.sec_compliant = true
---   AND rc.calculated_results @> '{"cabling": {"secCompliant": true}}'::jsonb;
+--   AND (rc.calculated_results->'electricalSummary'->>'secCompliant')::int = 1;
 --
 -- 2) Inventario de cajas pasivas con amplificación Power externa y alerta Speakon:
 -- SELECT v.name AS recinto, el.label, el.quantity, el.power_amp_watts, el.impedance_ohms, el.is_protect_alert

@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Diagrama de Procesos de Negocio (BPMN 2.0) — Pre-Producción y Validación SEC</title>
+<title>Diagrama de Procesos y Concurrencia (BPMN 2.0): Validación Zod, SEC y Salida Paralela</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: #f8fafc; font-family: 'Segoe UI', system-ui, sans-serif; padding: 22px 26px; color: #1e293b; }
@@ -12,8 +12,8 @@
 </style>
 </head>
 <body>
-  <div class="eyebrow">CRITERIO 2.1.2.3 · VISTA DE PROCESOS (4+1)</div>
-  <h1>Diagrama de Procesos de Negocio (BPMN 2.0) — Pre-Producción y Validación SEC</h1>
+  <div class="eyebrow">SECCIÓN 2 · ARQUITECTURA 4+1 (VISTA DE PROCESOS)</div>
+  <h1>Diagrama de Procesos y Concurrencia (BPMN 2.0): Validación Zod, SEC y Salida Paralela</h1>
   <svg viewBox="0 0 1160 660" xmlns="http://www.w3.org/2000/svg">
 
 <defs>
@@ -35,71 +35,95 @@
 </defs>
 
 <rect width="100%" height="100%" fill="#f8fafc"/>
-<rect x="20" y="20" width="1120" height="195" rx="9" fill="rgba(31,73,125,0.03)" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="6,4"/>
-<text x="34" y="38" fill="#475569" font-size="9.5" font-weight="700" font-family="Consolas, monospace" letter-spacing="0.06em">CARRIL 1: OPERADOR TÉCNICO FOH (TERRENO / PRE-PRODUCCIÓN)</text>
-<rect x="20" y="225" width="1120" height="215" rx="9" fill="rgba(31,73,125,0.03)" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="6,4"/>
-<text x="34" y="243" fill="#475569" font-size="9.5" font-weight="700" font-family="Consolas, monospace" letter-spacing="0.06em">CARRIL 2: MOTOR DETERMINISTA STAGE PLAN (VALIDACIÓN Y CÁLCULO)</text>
-<rect x="20" y="450" width="1120" height="190" rx="9" fill="rgba(31,73,125,0.03)" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="6,4"/>
-<text x="34" y="468" fill="#475569" font-size="9.5" font-weight="700" font-family="Consolas, monospace" letter-spacing="0.06em">CARRIL 3: SALIDA OPERACIONAL &amp; PERSISTENCIA (SQLITE PoC / PDF DUAL-PAGE)</text>
-<circle cx="70" cy="120" r="18" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
-<text x="70" y="152" fill="#059669" font-size="9" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">INICIO</text>
-<rect x="120" y="80" width="165" height="80" rx="7" fill="#ffffff" stroke="#1F497D" stroke-width="1.4" />
-<text x="202.5" y="102" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">1. Ingresar Recinto</text>
-<text x="202.5" y="118" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Ancho, Largo, Vecinos</text>
-<text x="202.5" y="132" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Acometida 220V SEC</text>
-<rect x="320" y="80" width="185" height="80" rx="7" fill="#ffffff" stroke="#1F497D" stroke-width="1.4" />
-<text x="412.5" y="102" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">2. Configurar Equipos</text>
-<text x="412.5" y="118" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Tops/Subs Activa o Pasiva</text>
-<text x="412.5" y="132" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Powers + Arriendo CLP</text>
-<rect x="320" y="285" width="185" height="85" rx="7" fill="#eff6ff" stroke="#1F497D" stroke-width="1.4" />
-<text x="412.5" y="307" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">3. Validación Zod</text>
-<text x="412.5" y="323" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Rango 1..500m, Watts &gt; 0</text>
-<text x="412.5" y="337" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Saneamiento Inputs</text>
-<polygon points="585,299 613,327 585,355 557,327" fill="#fffbeb" stroke="#d97706" stroke-width="2"/><text x="585" y="332" fill="#d97706" font-size="16" font-weight="900" text-anchor="middle">X</text><text x="585" y="369" fill="#475569" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">SEC ΔV&lt;=3% y Z&gt;=3.2?</text>
-<rect x="685" y="255" width="200" height="70" rx="7" fill="#fef2f2" stroke="#c81e1e" stroke-width="1.4" />
-<text x="785.0" y="277" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">Alerta / Rebalanceo</text>
-<text x="785.0" y="293" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Dividir L1/L2/L3 + Calibre</text>
-<text x="785.0" y="307" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Sugerir Rack Powers y RIC 10</text>
-<rect x="685" y="345" width="200" height="75" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="1.4" />
-<text x="785.0" y="367" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">Cálculo Aprobado OK</text>
-<text x="785.0" y="383" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Delays Haas + Cluster +6dB</text>
-<text x="785.0" y="397" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Rack Pasivo + Cotización CLP</text>
-<rect x="320" y="505" width="230" height="85" rx="7" fill="#ffffff" stroke="#1F497D" stroke-width="1.4" />
-<text x="435.0" y="527" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">4. Persistir en SQLite 3 (dev.db)</text>
-<text x="435.0" y="543" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">4 Tablas 3FN + JSON Snapshot</text>
-<text x="435.0" y="557" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Proy. U3: PostgreSQL 16</text>
-<rect x="685" y="505" width="240" height="85" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.4" />
-<text x="805.0" y="527" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">5. Plano CAD + PDF Dual-Page</text>
-<text x="805.0" y="543" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Vista Completa todas capas</text>
-<text x="805.0" y="557" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">PDF (2 Págs) + PNG 300 DPI</text>
-<circle cx="1030" cy="547" r="18" fill="#fef2f2" stroke="#c81e1e" stroke-width="3.5"/>
-<text x="1030" y="582" fill="#c81e1e" font-size="9" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">FIN MONTAJE</text>
-<line x1="88" y1="120" x2="120" y2="120" stroke="#059669" stroke-width="1.5"  marker-end="url(#arr-green)"/>
-<line x1="285" y1="120" x2="320" y2="120" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
-<line x1="412" y1="160" x2="412" y2="285" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
-<rect x="386.7" y="207.5" width="50.6" height="13" rx="2" fill="#f8fafc"/>
-<text x="412.0" y="217.5" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">Payload</text>
-<line x1="505" y1="327" x2="557" y2="327" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
-<rect x="508.6" y="312.0" width="44.8" height="13" rx="2" fill="#f8fafc"/>
-<text x="531.0" y="322.0" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">Evalúa</text>
-<line x1="613" y1="315" x2="685" y2="290" stroke="#c81e1e" stroke-width="1.5"  marker-end="url(#arr-red)"/>
-<rect x="638.2" y="287.5" width="21.6" height="13" rx="2" fill="#f8fafc"/>
-<text x="649.0" y="297.5" fill="#c81e1e" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">NO</text>
-<path d="M 785 255 L 785 120 L 505 120" fill="none" stroke="#c81e1e" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-red)"/>
-<rect x="577.5" y="99" width="155.0" height="13" rx="2" fill="#f8fafc"/>
-<text x="655" y="109" fill="#c81e1e" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">Reajusta Equipos / Líneas</text>
-<line x1="613" y1="340" x2="685" y2="380" stroke="#059669" stroke-width="1.5"  marker-end="url(#arr-green)"/>
-<rect x="638.2" y="345.0" width="21.6" height="13" rx="2" fill="#f8fafc"/>
-<text x="649.0" y="355.0" fill="#059669" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">SÍ</text>
-<path d="M 785 420 L 785 462 L 435 462 L 435 505" fill="none" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
-<rect x="567.3" y="447" width="85.39999999999999" height="13" rx="2" fill="#f8fafc"/>
-<text x="610" y="457" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">Guarda 201 OK</text>
-<line x1="550" y1="547" x2="685" y2="547" stroke="#059669" stroke-width="1.5"  marker-end="url(#arr-green)"/>
-<rect x="595.1" y="532.0" width="44.8" height="13" rx="2" fill="#f8fafc"/>
-<text x="617.5" y="542.0" fill="#059669" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">Render</text>
-<line x1="925" y1="547" x2="1012" y2="547" stroke="#059669" stroke-width="1.5"  marker-end="url(#arr-green)"/>
-<rect x="949.0" y="532.0" width="39.0" height="13" rx="2" fill="#f8fafc"/>
-<text x="968.5" y="542.0" fill="#059669" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">Listo</text>
+<rect x="20" y="18" width="1120" height="190" rx="9" fill="rgba(31,73,125,0.03)" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="6,4"/>
+<text x="34" y="36" fill="#475569" font-size="9.5" font-weight="700" font-family="Consolas, monospace" letter-spacing="0.06em">CARRIL 1: HILO UI / OPERADOR FOH (SESIÓN AUTENTICADA JWT / LOCALSTORAGE)</text>
+<rect x="20" y="218" width="1120" height="215" rx="9" fill="rgba(31,73,125,0.03)" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="6,4"/>
+<text x="34" y="236" fill="#475569" font-size="9.5" font-weight="700" font-family="Consolas, monospace" letter-spacing="0.06em">CARRIL 2: EVENT LOOP / MOTOR REACTIVO &amp; VALIDACIÓN ZOD (@STAGEPLAN/SHARED)</text>
+<rect x="20" y="443" width="1120" height="198" rx="9" fill="rgba(31,73,125,0.03)" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="6,4"/>
+<text x="34" y="461" fill="#475569" font-size="9.5" font-weight="700" font-family="Consolas, monospace" letter-spacing="0.06em">CARRIL 3: HILOS ASÍNCRONOS DE SALIDA (WORKER PDF OFFLINE EN PARALELO CON PRISMA ACID)</text>
+<circle cx="58" cy="110" r="16" fill="#ecfdf5" stroke="#059669" stroke-width="2.2"/>
+<text x="58" y="140" fill="#059669" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">INICIO</text>
+<rect x="95" y="72" width="160" height="76" rx="7" fill="#ffffff" stroke="#1F497D" stroke-width="1.4" />
+<text x="175.0" y="94" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">0. Login JWT / Local</text>
+<text x="175.0" y="110" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Bcrypt(12) + Check 423</text>
+<text x="175.0" y="124" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Token 12h o Modo Terreno</text>
+<rect x="280" y="72" width="175" height="76" rx="7" fill="#ffffff" stroke="#1F497D" stroke-width="1.4" />
+<text x="367.5" y="94" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">1. Recinto + D.S. 38</text>
+<text x="367.5" y="110" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Dimensiones + Vecino (m)</text>
+<text x="367.5" y="124" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Acometida 220V SEC</text>
+<rect x="480" y="72" width="185" height="76" rx="7" fill="#ffffff" stroke="#1F497D" stroke-width="1.4" />
+<text x="572.5" y="94" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">2. Equipos + DMX</text>
+<text x="572.5" y="110" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Tops/Subs Activo o Pasivo</text>
+<text x="572.5" y="124" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Rack Powers + Arriendo</text>
+<rect x="890" y="72" width="225" height="76" rx="7" fill="#fef2f2" stroke="#c81e1e" stroke-width="1.4" />
+<rect x="900" y="80" width="66.0" height="15" rx="3" fill="#c81e1e" fill-opacity="0.12" stroke="#c81e1e" stroke-width="0.8"/>
+<text x="933.0" y="90.5" fill="#c81e1e" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">HTTP 400</text>
+<text x="1002.5" y="110" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">Error HTTP 400 / UI</text>
+<text x="1002.5" y="126" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Rechazo Zod: Rango inválido</text>
+<text x="1002.5" y="140" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Bloquea paso y muestra campo</text>
+<rect x="280" y="275" width="175" height="80" rx="7" fill="#eff6ff" stroke="#1F497D" stroke-width="1.4" />
+<text x="367.5" y="297" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">3. Validación Zod</text>
+<text x="367.5" y="313" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">VenueSchema &amp; RiderSchema</text>
+<text x="367.5" y="327" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Saneamiento sincrónico</text>
+<polygon points="525,291 549,315 525,339 501,315" fill="#fffbeb" stroke="#d97706" stroke-width="2"/><text x="525" y="320" fill="#d97706" font-size="15" font-weight="900" text-anchor="middle">X</text><text x="525" y="353" fill="#475569" font-size="8.2" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">¿Zod Válido?</text>
+<rect x="605" y="275" width="190" height="80" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.4" />
+<text x="700.0" y="297" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">4. Motor Reactivo (&lt;1ms)</text>
+<text x="700.0" y="313" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Caída ΔV, Impedancia Z,</text>
+<text x="700.0" y="327" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Delays Haas + Cluster +6dB</text>
+<polygon points="865,291 889,315 865,339 841,315" fill="#fffbeb" stroke="#d97706" stroke-width="2"/><text x="865" y="320" fill="#d97706" font-size="15" font-weight="900" text-anchor="middle">X</text><text x="865" y="353" fill="#475569" font-size="8.2" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">¿SEC ΔV&lt;=3% y Z&gt;=3.2?</text>
+<rect x="940" y="275" width="180" height="80" rx="7" fill="#fef2f2" stroke="#c81e1e" stroke-width="1.4" />
+<text x="1030.0" y="297" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">Alerta Roja Crítica</text>
+<text x="1030.0" y="313" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">RIESGO CORTE / SOBRECARGA</text>
+<text x="1030.0" y="327" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Rebalancear L1/L2/L3</text>
+<polygon points="605,511 629,535 605,559 581,535" fill="#ecfdf5" stroke="#059669" stroke-width="2"/><text x="605" y="540" fill="#059669" font-size="15" font-weight="900" text-anchor="middle">+</text><text x="605" y="573" fill="#475569" font-size="8.2" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">Fork Paralelo (+)</text>
+<rect x="250" y="495" width="275" height="85" rx="7" fill="#ffffff" stroke="#1F497D" stroke-width="1.4" />
+<rect x="260" y="503" width="66.0" height="15" rx="3" fill="#1F497D" fill-opacity="0.12" stroke="#1F497D" stroke-width="0.8"/>
+<text x="293.0" y="513.5" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">ASYNC DB</text>
+<text x="387.5" y="533" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">5A. Persistencia Asíncrona API</text>
+<text x="387.5" y="549" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Si hay red: POST /api/venues/:id/calculate</text>
+<text x="387.5" y="563" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Transacción ACID Prisma -&gt; SQLite dev.db</text>
+<rect x="685" y="495" width="265" height="85" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="1.4" />
+<rect x="695" y="503" width="105.0" height="15" rx="3" fill="#059669" fill-opacity="0.12" stroke="#059669" stroke-width="0.8"/>
+<text x="747.5" y="513.5" fill="#059669" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">OFFLINE WORKER</text>
+<text x="817.5" y="533" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">5B. Render Local PDF + CAD 2D</text>
+<text x="817.5" y="549" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">100% Autónomo en Cliente (sin red)</text>
+<text x="817.5" y="563" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">PDF Dual-Page + PNG 300 DPI (Canvas)</text>
+<circle cx="1045" cy="537" r="18" fill="#fef2f2" stroke="#c81e1e" stroke-width="3.5"/>
+<text x="1045" y="572" fill="#c81e1e" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">FIN MONTAJE</text>
+<line x1="74" y1="110" x2="95" y2="110" stroke="#059669" stroke-width="1.5"  marker-end="url(#arr-green)"/>
+<line x1="255" y1="110" x2="280" y2="110" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
+<rect x="245.1" y="95.0" width="44.8" height="13" rx="2" fill="#f8fafc"/>
+<text x="267.5" y="105.0" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">JWT OK</text>
+<line x1="455" y1="110" x2="480" y2="110" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
+<path d="M 572 148 L 572 245 L 367 245 L 367 275" fill="none" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
+<rect x="444.7" y="229" width="50.6" height="13" rx="2" fill="#f8fafc"/>
+<text x="470" y="239" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">Payload</text>
+<line x1="455" y1="315" x2="501" y2="315" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
+<path d="M 525 291 L 525 185 L 1002 185 L 1002 148" fill="none" stroke="#c81e1e" stroke-width="1.5"  marker-end="url(#arr-red)"/>
+<rect x="717.3" y="169" width="85.39999999999999" height="13" rx="2" fill="#f8fafc"/>
+<text x="760" y="179" fill="#c81e1e" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">NO (HTTP 400)</text>
+<line x1="549" y1="315" x2="605" y2="315" stroke="#059669" stroke-width="1.5"  marker-end="url(#arr-green)"/>
+<rect x="566.2" y="300.0" width="21.6" height="13" rx="2" fill="#f8fafc"/>
+<text x="577.0" y="310.0" fill="#059669" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">SÍ</text>
+<line x1="795" y1="315" x2="841" y2="315" stroke="#059669" stroke-width="1.5"  marker-end="url(#arr-green)"/>
+<line x1="889" y1="315" x2="940" y2="315" stroke="#c81e1e" stroke-width="1.5"  marker-end="url(#arr-red)"/>
+<rect x="903.7" y="300.0" width="21.6" height="13" rx="2" fill="#f8fafc"/>
+<text x="914.5" y="310.0" fill="#c81e1e" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">NO</text>
+<path d="M 1030 275 L 1030 210 L 620 210 L 620 148" fill="none" stroke="#c81e1e" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arr-red)"/>
+<rect x="756.2" y="194" width="137.6" height="13" rx="2" fill="#f8fafc"/>
+<text x="825" y="204" fill="#c81e1e" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">Reajusta Lotes/Calibre</text>
+<path d="M 865 339 L 865 415 L 605 415 L 605 511" fill="none" stroke="#059669" stroke-width="1.5"  marker-end="url(#arr-green)"/>
+<rect x="692.3" y="399" width="85.39999999999999" height="13" rx="2" fill="#f8fafc"/>
+<text x="735" y="409" fill="#059669" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">SÍ (Aprobado)</text>
+<line x1="581" y1="535" x2="525" y2="535" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
+<rect x="533.5" y="520.0" width="39.0" height="13" rx="2" fill="#f8fafc"/>
+<text x="553.0" y="530.0" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">Async</text>
+<line x1="629" y1="535" x2="685" y2="535" stroke="#059669" stroke-width="1.5"  marker-end="url(#arr-green)"/>
+<rect x="637.5" y="520.0" width="39.0" height="13" rx="2" fill="#f8fafc"/>
+<text x="657.0" y="530.0" fill="#059669" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">Local</text>
+<line x1="950" y1="537" x2="1027" y2="537" stroke="#059669" stroke-width="1.5"  marker-end="url(#arr-green)"/>
+<rect x="969.0" y="522.0" width="39.0" height="13" rx="2" fill="#f8fafc"/>
+<text x="988.5" y="532.0" fill="#059669" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">Listo</text>
 </svg>
 </body>
 </html>

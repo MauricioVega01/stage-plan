@@ -1,4 +1,9 @@
 import { createRouter, createWebHistory, RouteRecordRaw } from 'vue-router';
+import ViewAuth from '../views/ViewAuth.vue';
+import ViewVenue from '../views/ViewVenue.vue';
+import ViewAudioPower from '../views/ViewAudioPower.vue';
+import ViewAcousticCanvas from '../views/ViewAcousticCanvas.vue';
+import ViewReportSummary from '../views/ViewReportSummary.vue';
 
 const routes: RouteRecordRaw[] = [
   {
@@ -8,31 +13,31 @@ const routes: RouteRecordRaw[] = [
   {
     path: '/auth',
     name: 'auth',
-    component: () => import('../views/ViewAuth.vue'),
+    component: ViewAuth,
     meta: { stepId: 0, title: 'Consola Técnica & Acceso' },
   },
   {
     path: '/recinto',
     name: 'recinto',
-    component: () => import('../views/ViewVenue.vue'),
+    component: ViewVenue,
     meta: { stepId: 1, title: 'Geometría del Recinto' },
   },
   {
     path: '/equipos',
     name: 'equipos',
-    component: () => import('../views/ViewAudioPower.vue'),
+    component: ViewAudioPower,
     meta: { stepId: 2, title: 'Equipos de Audio & Energía' },
   },
   {
     path: '/plano-2d',
     name: 'plano-2d',
-    component: () => import('../views/ViewAcousticCanvas.vue'),
+    component: ViewAcousticCanvas,
     meta: { stepId: 3, title: 'Plano 2D CAD & Acústica' },
   },
   {
     path: '/reporte',
     name: 'reporte',
-    component: () => import('../views/ViewReportSummary.vue'),
+    component: ViewReportSummary,
     meta: { stepId: 4, title: 'Memoria Técnica & Despacho' },
   },
 ];

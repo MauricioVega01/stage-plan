@@ -677,7 +677,7 @@ const topPositions = computed(() => {
       const ringRatio = pairIndex === 1 ? 0.58 : pairIndex === 2 ? 0.78 : 0.88;
       const realDistMeters = Number((depth * ringRatio).toFixed(1));
       const acousticDist = Math.max(4, realDistMeters - 2.0);
-      const delayMs = node?.delayMs ?? Number(((acousticDist / soundSpeed) * 1000 + 3.0).toFixed(1));
+      const delayMs = Number(((acousticDist / soundSpeed) * 1000 + 3.0).toFixed(1));
 
       const x = isLeft ? margin + 40 : contentWidth.value + margin - 40;
       const y = margin + contentHeight.value * ringRatio;

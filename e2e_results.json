@@ -1,0 +1,33 @@
+{
+  "pi01": {
+    "reg_status": 201,
+    "reg_ms": 544.6,
+    "login_status": 200,
+    "login_ms": 452.7
+  },
+  "pi02": {
+    "venue_status": 201,
+    "venue_ms": 24.8,
+    "calc_status": 201,
+    "calc_ms": 24.5
+  },
+  "ps01": {
+    "idor_venue_status": 404,
+    "idor_calc_status": 404
+  },
+  "ps02": {
+    "codes": [
+      401,
+      401,
+      401,
+      401,
+      423
+    ]
+  },
+  "pr02": {
+    "min_ms": 14.24,
+    "avg_ms": 17.17,
+    "p95_ms": 25.07,
+    "max_ms": 39.52
+  }
+}

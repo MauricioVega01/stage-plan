@@ -144,9 +144,9 @@
     >
       <!-- Canvas Wrapper con escala reactiva -->
       <div
-        class="min-h-full flex items-center justify-center p-1 sm:p-2.5 transition-all duration-150"
+        class="min-h-full flex items-start justify-center p-1 sm:p-2 transition-all duration-150"
         :class="{
-          'w-full h-full': zoomMode === 'fit',
+          'w-full': zoomMode === 'fit',
           'w-max h-max mx-auto': zoomMode === 'custom'
         }"
       >
@@ -162,6 +162,7 @@
             :roster-nodes="hybridAnalysis.roster"
             :power-plan="powerDistributionPlan"
             :lighting-analysis="lightingDmxAnalysis"
+            initial-layer="ALL"
           />
         </div>
       </div>
@@ -179,25 +180,27 @@
     <!-- MODAL 1: CONSOLA HARDWARE REPLICA PIONEER DJM -->
     <div
       v-if="showMixerModal"
-      class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-3 animate-in fade-in"
+      class="absolute inset-0 bg-black/90 backdrop-blur-sm z-50 flex items-start justify-center p-2 overflow-y-auto"
     >
-      <div class="bg-[#0c0e15] border-2 border-red-600/80 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto p-4 sm:p-5 shadow-2xl space-y-3 font-mono">
-        <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
+      <div class="bg-[#0c0e15] border-2 border-red-600/80 rounded-2xl max-w-4xl w-full p-2.5 sm:p-3 shadow-2xl space-y-1.5 font-mono my-auto">
+        <div class="flex items-center justify-between border-b border-zinc-800 pb-1">
           <div class="flex items-center gap-2">
-            <span class="text-lg">🎛️</span>
+            <span class="text-sm">🎛️</span>
             <h3 class="text-xs font-black uppercase text-white tracking-wider">
               Simulador Hardware Pioneer DJM · Gain Staging & Vúmetros
             </h3>
           </div>
           <button
             @click="showMixerModal = false"
-            class="text-zinc-400 hover:text-white font-mono font-bold text-xs px-2 py-0.5 bg-zinc-800 rounded cursor-pointer"
+            class="text-zinc-300 hover:text-white font-mono font-bold text-xs px-2 py-0.5 bg-zinc-800 rounded cursor-pointer"
           >
             ✕ Cerrar
           </button>
         </div>
 
-        <PioneerMixerSimulator />
+        <div class="origin-top" style="zoom: 0.84;">
+          <PioneerMixerSimulator />
+        </div>
       </div>
     </div>
 
@@ -309,7 +312,7 @@ const {
   contingencyPlan,
 } = useStagePlanState();
 
-const showMixerModal = ref(false);
+const showMixerModal = ref(typeof window !== 'undefined' && window.location.search.includes('modal=djm'));
 const showPlanBModal = ref(false);
 const showSecModal = ref(false);
 
@@ -374,7 +377,7 @@ const canvasStyle = computed(() => {
   if (zoomMode.value === 'fit') {
     return {
       width: '100%',
-      maxWidth: '1150px',
+      maxWidth: '710px',
     };
   }
 

@@ -5,11 +5,7 @@
 
     <!-- ÁREA DE TRABAJO DINÁMICA (100% ALTURA DISPONIBLE · CERO SCROLL GLOBAL) -->
     <main class="flex-1 min-h-0 overflow-hidden relative">
-      <router-view v-slot="{ Component }">
-        <transition name="fade" mode="out-in">
-          <component :is="Component" />
-        </transition>
-      </router-view>
+      <router-view />
     </main>
 
     <!-- BARRA INFERIOR DE TELEMETRÍA Y NAVEGACIÓN (52px) -->

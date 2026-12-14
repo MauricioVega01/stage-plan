@@ -31,16 +31,16 @@
       <!-- Formulario de Login -->
       <form @submit.prevent="handleLogin" class="space-y-3 pt-1">
         <div>
-          <label class="cockpit-label">Correo Electrónico</label>
+          <label class="cockpit-label">Correo Electrónico Corporativo</label>
           <div class="relative">
             <input
               v-model="operator.email"
               type="email"
               required
               placeholder="ejemplo@distorsioncl.cl"
-              class="w-full cockpit-input pl-8 font-mono"
+              class="w-full cockpit-input pl-9 font-mono"
             />
-            <span class="absolute left-2.5 top-2 text-zinc-500 text-xs">✉️</span>
+            <span class="absolute left-3 top-2 text-zinc-400 text-xs pointer-events-none">✉️</span>
           </div>
         </div>
 
@@ -52,13 +52,13 @@
               :type="showPassword ? 'text' : 'password'"
               required
               placeholder="••••••••••••"
-              class="w-full cockpit-input pl-8 pr-14 font-mono"
+              class="w-full cockpit-input pl-9 pr-14 font-mono"
             />
-            <span class="absolute left-2.5 top-2 text-zinc-500 text-xs">🔒</span>
+            <span class="absolute left-3 top-2 text-zinc-400 text-xs pointer-events-none">🔒</span>
             <button
               type="button"
               @click="showPassword = !showPassword"
-              class="absolute right-2.5 top-1.5 text-zinc-400 hover:text-zinc-200 text-[10px] font-mono cursor-pointer"
+              class="absolute right-2.5 top-1.5 text-zinc-300 hover:text-white text-[10px] font-mono cursor-pointer"
               tabindex="-1"
             >
               {{ showPassword ? 'Ocultar' : 'Ver' }}
@@ -66,40 +66,26 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5 pt-0.5">
+        <div class="p-2.5 rounded-lg bg-[#10131d] border border-zinc-800/90 flex items-center justify-between text-[10px] font-mono">
           <div>
-            <label class="cockpit-label">Nombre Operador</label>
-            <input
-              v-model="operator.name"
-              type="text"
-              placeholder="Mauricio Vega Castillo"
-              class="w-full cockpit-input font-mono"
-            />
+            <span class="text-zinc-400 block text-[9px] uppercase font-bold">Control de Acceso Basado en Roles (RBAC)</span>
+            <span class="text-zinc-200 font-bold">Perfil determinado por token JWT del servidor</span>
           </div>
-
-          <div>
-            <label class="cockpit-label">Rol Técnico</label>
-            <select
-              v-model="operator.role"
-              class="w-full cockpit-input cursor-pointer font-mono"
-            >
-              <option value="Administrador / Ingeniero FOH">Ingeniero FOH</option>
-              <option value="Jefe Técnico Eléctrico">Jefe Técnico Eléctrico</option>
-              <option value="Operador de Audio">Operador de Audio</option>
-            </select>
-          </div>
+          <span class="px-2 py-0.5 rounded bg-blue-950/80 text-blue-300 border border-blue-700/60 font-bold text-[9px]">
+            Anti-IDOR
+          </span>
         </div>
 
-        <div class="flex items-center justify-between text-xs text-zinc-400 pt-0.5 font-mono">
+        <div class="flex items-center justify-between text-xs text-zinc-300 pt-0.5 font-mono">
           <label class="flex items-center gap-1.5 cursor-pointer select-none text-[11px]">
             <input
               v-model="operator.rememberMe"
               type="checkbox"
               class="rounded bg-zinc-800 border-zinc-700 text-red-600 focus:ring-0"
             />
-            <span>Recordar sesión</span>
+            <span>Mantener sesión activa (JWT 12h)</span>
           </label>
-          <span class="text-zinc-500 text-[9px] uppercase">Bcrypt / Session</span>
+          <span class="text-zinc-400 text-[9px] uppercase">Bcrypt Cost 12</span>
         </div>
 
         <!-- Botón de Envío -->
@@ -113,22 +99,15 @@
         </button>
       </form>
 
-      <!-- Tarjeta Informativa de Credenciales para Evaluación Docente -->
-      <div class="mt-2.5 p-2.5 bg-[#10131d] border border-zinc-800/80 rounded-lg text-xs font-mono space-y-1">
+      <!-- Tarjeta de Política de Seguridad Activa -->
+      <div class="mt-2.5 p-2.5 bg-[#10131d] border border-zinc-800/80 rounded-lg text-[10px] font-mono space-y-1 text-zinc-300">
         <div class="flex items-center justify-between">
-          <span class="text-zinc-400 font-bold uppercase text-[9px]">Credenciales Demo Docente:</span>
-          <button
-            type="button"
-            @click="fillEvaluationCredentials"
-            class="text-red-400 hover:text-red-300 underline cursor-pointer text-[9px] font-bold"
-          >
-            Autocompletar
-          </button>
+          <span class="text-emerald-400 font-bold uppercase text-[9px]">🔒 Política de Seguridad OWASP ASVS Activa</span>
+          <span class="text-zinc-400 text-[9px]">Rate Limit: 10 req/15m</span>
         </div>
-        <div class="grid grid-cols-2 gap-1.5 text-zinc-300 bg-[#090a0f] p-1.5 rounded border border-zinc-800/60 text-[10px]">
-          <div><span class="text-zinc-500">Correo:</span> mauricio.vega@distorsioncl.cl</div>
-          <div><span class="text-zinc-500">Clave:</span> password123</div>
-        </div>
+        <p class="text-zinc-400 text-[9.5px] leading-relaxed">
+          Bloqueo temporal automático <strong class="text-zinc-200">HTTP 423 Locked (15 min)</strong> tras 5 intentos fallidos consecutivos y aislamiento de recintos por <strong class="text-zinc-200">ownerId (HTTP 404)</strong>.
+        </p>
       </div>
     </div>
   </div>

@@ -1,7 +1,7 @@
 <template>
   <div class="pioneer-mixer-container select-none font-mono text-white">
     <!-- BARRA SUPERIOR DE PRESETS RÁPIDOS PARA LA DEFENSA -->
-    <div class="flex flex-wrap items-center justify-between gap-2 mb-4 bg-[#111116] p-3 rounded-xl border border-zinc-800">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 bg-[#111116] p-2.5 rounded-xl border border-zinc-800">
       <div class="flex items-center gap-2">
         <span class="text-xs font-black uppercase text-red-400 tracking-wider">
           🎛️ SIMULADOR HARDWARE PIONEER DJM
@@ -46,9 +46,9 @@
     </div>
 
     <!-- CHASSIS PRINCIPAL PIONEER DJM CON TEXTURA METÁLICA NEGRA -->
-    <div class="djm-chassis p-4 sm:p-6 rounded-2xl border-2 border-zinc-700/80 shadow-2xl relative overflow-hidden">
+    <div class="djm-chassis p-3 sm:p-4 rounded-2xl border-2 border-zinc-700/80 shadow-2xl relative overflow-hidden">
       <!-- Marca de Agua / Logo Pioneer DJ -->
-      <div class="flex items-center justify-between pb-4 border-b border-zinc-700/60 mb-4">
+      <div class="flex items-center justify-between pb-2.5 border-b border-zinc-700/60 mb-3">
         <div class="flex items-center gap-2">
           <div class="w-3 h-3 rounded-full bg-red-600 shadow-[0_0_8px_#ef4444]"></div>
           <span class="text-xs uppercase font-black text-zinc-400 tracking-widest font-sans">
@@ -230,15 +230,15 @@
         >
           <!-- Header Master -->
           <div>
-            <div class="flex items-center justify-between border-b border-zinc-700/80 pb-2 mb-3">
-              <span class="text-xs font-black text-white uppercase tracking-wider">MASTER OUT (XLR)</span>
+            <div class="flex items-center justify-between border-b border-zinc-700/80 pb-2 mb-2.5 gap-1">
+              <span class="text-[11px] font-black text-white uppercase tracking-wider whitespace-nowrap">MASTER OUT</span>
               <span
-                class="px-2 py-0.5 rounded text-[10px] font-black uppercase border tracking-wider"
+                class="px-1.5 py-0.5 rounded text-[9.5px] font-black uppercase border tracking-wider whitespace-nowrap"
                 :class="isMasterClipping
                   ? 'bg-red-600 text-white border-red-400 shadow-[0_0_12px_#ef4444] animate-pulse'
                   : 'bg-emerald-950 text-emerald-300 border-emerald-600'"
               >
-                {{ isMasterClipping ? '🔴 CLIP / DISTORSIÓN' : '🟢 LIMPIO (+4 dBu)' }}
+                {{ isMasterClipping ? '🔴 CLIP (+12 dBu)' : '🟢 LIMPIO (+4 dBu)' }}
               </span>
             </div>
 

@@ -79,8 +79,8 @@ const wizardSteps: { id: WizardStepId; icon: string; shortLabel: string; title: 
 ];
 
 const currentStep = ref<WizardStepId>(1);
-const isValidated = ref(false);
-const validationMessage = ref('');
+const isValidated = ref(true);
+const validationMessage = ref('✓ Datos validados exitosamente.');
 const activePresetId = ref<string | null>(null);
 const storageFeedbackMsg = ref('');
 const passiveWiringMode = ref<'INDEPENDENT_CHANNELS' | 'PARALLEL_SPEAKON_LINK'>('INDEPENDENT_CHANNELS');
@@ -98,7 +98,7 @@ export interface RentalConfig {
 }
 
 const rentalConfig = reactive<RentalConfig>({
-  isRentalMode: false,
+  isRentalMode: true,
   topBoxDailyRateClp: 25000,
   subDailyRateClp: 35000,
   powerAmpDailyRateClp: 30000,
@@ -158,6 +158,17 @@ const topBatches = ref<SpeakerBatchInput[]>([
     peakWatts: 1600,
     impedanceOhms: 8,
   },
+  {
+    id: 'top-b2',
+    category: 'top_box',
+    systemType: 'PASSIVE',
+    quantity: 2,
+    modelLabel: 'Caja Pasiva 12" Delay (8 Ω)',
+    coneSizeInches: 12,
+    rmsWatts: 350,
+    peakWatts: 700,
+    impedanceOhms: 8,
+  },
 ]);
 
 const subBatches = ref<SpeakerBatchInput[]>([
@@ -204,7 +215,19 @@ const allBatches = computed<SpeakerBatchInput[]>(() => {
 
 // Iluminación
 const lightingPresets = LIGHTING_PRESETS;
-const lightingBatches = ref<LightingBatchInput[]>([]);
+const lightingBatches = ref<LightingBatchInput[]>([
+  {
+    id: 'par-led-rgbw',
+    name: 'Foco PAR LED 18x10W RGBW',
+    fixtureType: 'PAR_LED',
+    zone: 'TRUSS_LEFT',
+    quantity: 4,
+    nominalWatts: 80,
+    dmxConnector: 'DMX_3PIN',
+    isThermalLoad: false,
+    unitWeightKg: 2.5,
+  },
+]);
 
 const lightingDmxAnalysis = computed(() => {
   return calculateLightingAndDmxRig(
@@ -442,9 +465,16 @@ export function useStagePlanState() {
   onMounted(() => {
     loadProjectFromStorage();
 
-    // Sincronizar paso activo con la URL actual del router
+    // Sincronizar paso activo con la URL actual del router o window.location
     if (router.currentRoute.value.meta?.stepId !== undefined) {
       currentStep.value = router.currentRoute.value.meta.stepId as WizardStepId;
+    } else if (typeof window !== 'undefined') {
+      const p = window.location.pathname;
+      if (p.startsWith('/auth')) currentStep.value = 0;
+      else if (p.startsWith('/recinto')) currentStep.value = 1;
+      else if (p.startsWith('/equipos')) currentStep.value = 2;
+      else if (p.startsWith('/plano-2d')) currentStep.value = 3;
+      else if (p.startsWith('/reporte')) currentStep.value = 4;
     }
 
     const savedToken = localStorage.getItem('stageplan_token');

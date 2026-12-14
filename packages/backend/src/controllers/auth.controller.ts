@@ -37,8 +37,9 @@ export class AuthController {
         email,
         passwordHash,
         name,
+        role: 'OPERADOR_FOH',
       },
-      select: { id: true, email: true, name: true, createdAt: true },
+      select: { id: true, email: true, name: true, role: true, createdAt: true },
     });
 
     res.status(201).json({ message: 'Usuario registrado exitosamente', user });

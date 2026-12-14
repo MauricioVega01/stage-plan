@@ -1,16 +1,16 @@
 <template>
-  <div class="h-full w-full p-2.5 sm:p-3 lg:p-4 flex flex-col justify-between overflow-hidden font-sans text-xs">
+  <div class="h-full w-full p-2.5 sm:p-3 lg:p-4 flex flex-col justify-between overflow-y-auto lg:overflow-hidden font-sans text-xs">
     <!-- FILA SUPERIOR: 4 CARDS DE KPIS EJECUTIVOS (Cockpit Titanium) -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 flex-none mb-2">
       <!-- KPI 1: Demanda Eléctrica -->
       <div class="cockpit-card p-2.5 sm:p-3 shadow-lg relative overflow-hidden">
         <div class="absolute top-0 left-0 w-1 h-full bg-amber-500"></div>
-        <span class="text-[9px] text-zinc-500 uppercase font-bold tracking-wider block">Demanda de Energía</span>
+        <span class="text-[9px] text-zinc-400 uppercase font-bold tracking-wider block">Demanda de Energía</span>
         <div class="flex items-baseline gap-1 mt-0.5">
           <span class="text-lg lg:text-xl font-black font-mono text-white">{{ powerFeasibility.totalSystemDemandWatts || 0 }}</span>
-          <span class="text-[10px] text-amber-400 font-bold font-mono">W RMS</span>
+          <span class="text-[10px] text-amber-400 font-bold font-mono">W AC</span>
         </div>
-        <span class="text-[9px] text-zinc-400 font-mono block mt-0.5 truncate">
+        <span class="text-[9px] text-zinc-300 font-mono block mt-0.5 truncate">
           Picos: {{ powerFeasibility.transientPeakWatts || 0 }}W · {{ powerSource.type === 'GRID_220V' ? `Red ${powerSource.circuitBreakerAmps}A` : 'Generador' }}
         </span>
       </div>
@@ -18,12 +18,12 @@
       <!-- KPI 2: Presión Sonora SPL -->
       <div class="cockpit-card p-2.5 sm:p-3 shadow-lg relative overflow-hidden">
         <div class="absolute top-0 left-0 w-1 h-full bg-emerald-500"></div>
-        <span class="text-[9px] text-zinc-500 uppercase font-bold tracking-wider block">Presión SPL Frente</span>
+        <span class="text-[9px] text-zinc-400 uppercase font-bold tracking-wider block">Presión SPL Frente</span>
         <div class="flex items-baseline gap-1 mt-0.5">
           <span class="text-lg lg:text-xl font-black font-mono text-white">{{ Math.round(stageAcousticResult.frontSystem.spl1mContinuous || 0) }}</span>
           <span class="text-[10px] text-emerald-400 font-bold font-mono">dBA a 1m</span>
         </div>
-        <span class="text-[9px] text-zinc-400 font-mono block mt-0.5 truncate">
+        <span class="text-[9px] text-zinc-300 font-mono block mt-0.5 truncate">
           {{ stageAcousticResult.delayLineRecommendation.required ? `Delay ${stageAcousticResult.delayLineRecommendation.totalDelayMs}ms` : 'Cobertura directa' }}
         </span>
       </div>
@@ -31,7 +31,7 @@
       <!-- KPI 3: Inversión / Arriendo / Logística -->
       <div class="cockpit-card p-2.5 sm:p-3 shadow-lg relative overflow-hidden">
         <div class="absolute top-0 left-0 w-1 h-full bg-purple-500"></div>
-        <span class="text-[9px] text-zinc-500 uppercase font-bold tracking-wider block">
+        <span class="text-[9px] text-zinc-400 uppercase font-bold tracking-wider block">
           {{ rentalConfig.isRentalMode ? 'Inversión Arriendo Diario' : 'Carga & Despacho Flota' }}
         </span>
         <div class="flex items-baseline gap-1 mt-0.5">
@@ -43,31 +43,31 @@
             <span class="text-[10px] text-purple-400 font-bold font-mono">kg</span>
           </template>
         </div>
-        <span class="text-[9px] text-zinc-400 font-mono block mt-0.5 truncate">
-          {{ rentalConfig.isRentalMode ? 'Rider externo cotizado' : `Vehículo: ${loadLogistics.recommendedVehicle}` }}
+        <span class="text-[9px] text-zinc-300 font-mono block mt-0.5 truncate">
+          {{ rentalConfig.isRentalMode ? 'Rider externo cotizado' : `Flota: ${recommendedVehicleRealistic}` }}
         </span>
       </div>
 
       <!-- KPI 4: Ruido Vecinal y SEC -->
       <div class="cockpit-card p-2.5 sm:p-3 shadow-lg relative overflow-hidden">
         <div class="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
-        <span class="text-[9px] text-zinc-500 uppercase font-bold tracking-wider block">Normativa Vecinal & SEC</span>
+        <span class="text-[9px] text-zinc-400 uppercase font-bold tracking-wider block">Normativa D.S. N° 38 MMA</span>
         <div class="flex items-baseline gap-1 mt-0.5">
           <span class="text-sm lg:text-base font-black font-mono" :class="neighborhoodNoiseAudit.status === 'COMPLIANT_SAFE' ? 'text-emerald-400' : 'text-amber-400'">
             {{ neighborhoodNoiseAudit.status === 'COMPLIANT_SAFE' ? '✓ CUMPLE D.S.38' : 'PRECAUCIÓN' }}
           </span>
         </div>
-        <span class="text-[9px] text-zinc-400 font-mono block mt-0.5 truncate">
-          Dist. Vecino: {{ venue.neighborDistanceMeters }}m (Límite {{ neighborhoodNoiseAudit.legalLimitDba }} dBA)
+        <span class="text-[9px] text-zinc-300 font-mono block mt-0.5 truncate">
+          Vecino: {{ venue.neighborDistanceMeters }}m (Límite {{ venue.scheduleShift === 'NIGHTTIME_21_07' ? '45' : '60' }} dBA Zona II)
         </span>
       </div>
     </div>
 
     <!-- ÁREA CENTRAL DIVIDIDA EN 3 COLUMNAS: LOGÍSTICA/ARRIENDO, PLANO 2D CAD Y MEMORIA TÉCNICA -->
-    <div class="flex-1 w-full min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-3 overflow-hidden mb-1">
+    <div class="flex-1 w-full lg:min-h-0 grid grid-cols-1 lg:grid-cols-12 gap-2.5 sm:gap-3 overflow-visible lg:overflow-hidden mb-1">
       
       <!-- Columna 1: Logística de Flota & Cotizador de Arriendo (4 cols) -->
-      <div class="lg:col-span-4 h-full bg-[#08090e] border border-zinc-800/90 rounded-xl p-3 flex flex-col justify-between shadow-xl overflow-y-auto space-y-2.5">
+      <div class="lg:col-span-4 h-auto lg:h-full bg-[#08090e] border border-zinc-800/90 rounded-xl p-3 flex flex-col justify-between shadow-xl lg:overflow-y-auto space-y-2.5">
         <div>
           <!-- Módulo de Arriendo vs Equipos Propios -->
           <div class="p-2.5 rounded-lg bg-[#10131d] border border-zinc-800/80 mb-2.5">
@@ -145,12 +145,12 @@
 
           <!-- Tarjeta del Vehículo & Ley del Saco -->
           <div class="p-2.5 rounded-lg bg-[#10131d] border border-zinc-800/80 space-y-1 mb-2">
-            <span class="text-[8px] text-zinc-500 uppercase tracking-wider font-bold">Vehículo Recomendado:</span>
+            <span class="text-[8px] text-zinc-400 uppercase tracking-wider font-bold">Vehículo Recomendado (Peso + Volumen):</span>
             <div class="text-xs font-black text-purple-400 font-mono">
-              {{ loadLogistics.recommendedVehicle }}
+              {{ recommendedVehicleRealistic }}
             </div>
-            <p class="text-zinc-400 text-[9px] leading-relaxed">
-              Carga total: ~{{ Math.round(loadLogistics.grandTotalWeightKg) }} kg (audio, cables, atriles).
+            <p class="text-zinc-300 text-[9px] leading-relaxed">
+              Carga total: ~{{ Math.round(loadLogistics.grandTotalWeightKg) }} kg (audio, cables, atriles y energía).
             </p>
           </div>
 
@@ -164,7 +164,7 @@
               <span>Ley N° 20.949 (Ley del Saco):</span>
             </div>
             <p class="text-amber-300 text-[8.5px] mt-0.5">
-              {{ loadLogistics.heavyItemsRequiringTwoPeople.length }} bultos > 25 kg. Manipulación entre 2 personas.
+              {{ loadLogistics.heavyItemsRequiringTwoPeople.length === 1 ? '1 bulto > 25 kg requiere' : `${loadLogistics.heavyItemsRequiringTwoPeople.length} bultos > 25 kg requieren` }} manipulación entre 2 personas.
             </p>
           </div>
           <div v-else class="p-2 rounded-lg bg-emerald-950/40 border border-emerald-700/60 text-emerald-200 text-[9px]">
@@ -182,7 +182,7 @@
       </div>
 
       <!-- Columna 2: Previsualización del Plano 2D CAD & Exportación PNG (4 cols) -->
-      <div class="lg:col-span-4 h-full bg-[#08090e] border border-zinc-800/90 rounded-xl p-2.5 flex flex-col justify-between shadow-xl overflow-hidden">
+      <div class="lg:col-span-4 h-auto lg:h-full bg-[#08090e] border border-zinc-800/90 rounded-xl p-2.5 flex flex-col justify-between shadow-xl overflow-visible lg:overflow-hidden">
         <div class="flex flex-col h-full justify-between">
           <div>
             <div class="flex items-center justify-between pb-1.5 border-b border-zinc-800 mb-1.5">
@@ -202,7 +202,7 @@
             </div>
 
             <!-- Contenedor del Plano SVG CAD Completo (Todas las Capas) -->
-            <div class="w-full bg-[#050608] rounded-lg border border-zinc-800/90 overflow-y-auto shadow-inner max-h-[380px] p-1">
+            <div class="w-full bg-[#050608] rounded-lg border border-zinc-800/90 overflow-visible lg:overflow-y-auto shadow-inner lg:max-h-[380px] p-1">
               <LayoutSvg2D
                 :venue-width="venue.widthMeters || 10"
                 :venue-depth="venue.depthMeters || 16"
@@ -233,7 +233,7 @@
       </div>
 
       <!-- Columna 3: Checklist Operativo & Memoria Técnica PDF (4 cols) -->
-      <div class="lg:col-span-4 h-full bg-[#0c0e15] border border-zinc-800/90 rounded-xl p-3 flex flex-col justify-between shadow-xl overflow-y-auto">
+      <div class="lg:col-span-4 h-auto lg:h-full bg-[#0c0e15] border border-zinc-800/90 rounded-xl p-3 flex flex-col justify-between shadow-xl lg:overflow-y-auto">
         <div class="space-y-2.5">
           <div class="flex items-center gap-1.5 pb-1.5 border-b border-zinc-800">
             <span class="text-base">📋</span>
@@ -253,7 +253,7 @@
                 type="checkbox"
                 class="mt-0.5 rounded bg-zinc-900 border-zinc-700 text-red-600 focus:ring-0 cursor-pointer"
               />
-              <span class="text-zinc-200 truncate flex-1">{{ task.label }}</span>
+              <span class="text-zinc-200 leading-snug break-words flex-1">{{ task.label }}</span>
             </div>
           </div>
 
@@ -298,6 +298,7 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import LayoutSvg2D from '../components/LayoutSvg2D.vue';
 import { useStagePlanState } from '../composables/useStagePlanState';
 
@@ -324,4 +325,11 @@ const {
   rentalCostSummary,
   goToStep,
 } = useStagePlanState();
+
+const recommendedVehicleRealistic = computed(() => {
+  if (totalSubsCount.value >= 2 || (loadLogistics.value.grandTotalWeightKg || 0) >= 140) {
+    return 'Furgón Cerrado / Camioneta Pick-Up';
+  }
+  return loadLogistics.value.recommendedVehicle;
+});
 </script>

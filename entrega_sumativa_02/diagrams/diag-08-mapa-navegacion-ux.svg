@@ -20,84 +20,84 @@
 
 <rect width="100%" height="100%" fill="#f8fafc"/>
 <rect x="20" y="20" width="1120" height="620" rx="9" fill="rgba(31,73,125,0.03)" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="6,4"/>
-<text x="34" y="38" fill="#475569" font-size="9.5" font-weight="700" font-family="Consolas, monospace" letter-spacing="0.06em">ARQUITECTURA DE INFORMACIÓN Y FLUJO FULLSCREEN STUDIO COCKPIT (ZOOM 100% · VUE ROUTER)</text>
+<text x="34" y="38" fill="#475569" font-size="9.5" font-weight="700" font-family="Consolas, monospace" letter-spacing="0.06em">ARQUITECTURA DE INFORMACIÓN Y FLUJO FULLSCREEN STUDIO COCKPIT (VUE ROUTER · 1440px / 768px / 412px)</text>
 <rect x="45" y="75" width="195" height="145" rx="7" fill="#ffffff" stroke="#1F497D" stroke-width="1.4" />
 <rect x="55" y="83" width="56" height="15" rx="3" fill="#1F497D" fill-opacity="0.12" stroke="#1F497D" stroke-width="0.8"/>
 <text x="83.0" y="93.5" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">P01</text>
 <text x="142.5" y="113" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">VISTA 0: /auth</text>
-<text x="142.5" y="129" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Acceso Operador / Demo</text>
-<text x="142.5" y="143" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Credenciales 1-Clic</text>
-<text x="142.5" y="157" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Persistencia Sesión JWT</text>
+<text x="142.5" y="129" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Login JWT + RBAC Servidor</text>
+<text x="142.5" y="143" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Sin credenciales expuestas</text>
+<text x="142.5" y="157" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Bloqueo 423 al 5° intento</text>
 <line x1="240" y1="147" x2="265" y2="147" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr)"/>
 <rect x="265" y="75" width="195" height="145" rx="7" fill="#ffffff" stroke="#1F497D" stroke-width="1.4" />
 <rect x="275" y="83" width="56" height="15" rx="3" fill="#1F497D" fill-opacity="0.12" stroke="#1F497D" stroke-width="0.8"/>
 <text x="303.0" y="93.5" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">P02</text>
 <text x="362.5" y="113" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">VISTA 1: /recinto</text>
 <text x="362.5" y="129" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">8 Presets + Geometría</text>
-<text x="362.5" y="143" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Entorno (Indoor / Parcela)</text>
-<text x="362.5" y="157" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Ruido D.S. N° 38 + Grilla</text>
+<text x="362.5" y="143" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Inputs D.S. 38 (Vecino/Zona)</text>
+<text x="362.5" y="157" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Límite 45 dBA Nocturno</text>
 <line x1="460" y1="147" x2="485" y2="147" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr)"/>
 <rect x="485" y="75" width="195" height="145" rx="7" fill="#ffffff" stroke="#c81e1e" stroke-width="1.4" />
 <rect x="495" y="83" width="56" height="15" rx="3" fill="#c81e1e" fill-opacity="0.12" stroke="#c81e1e" stroke-width="0.8"/>
 <text x="523.0" y="93.5" fill="#c81e1e" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">P03</text>
 <text x="582.5" y="113" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">VISTA 2: /equipos</text>
-<text x="582.5" y="129" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Tops &amp; Subs Activo/Pasivo</text>
-<text x="582.5" y="143" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Rack de Potencias Pasivas</text>
-<text x="582.5" y="157" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Fuente 220V / Generador</text>
+<text x="582.5" y="129" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Lotes Activo/Pasivo + DMX</text>
+<text x="582.5" y="143" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Selector Impedancia Speakon</text>
+<text x="582.5" y="157" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Alerta Roja SEC + Fórmula W</text>
 <line x1="680" y1="147" x2="705" y2="147" stroke="#c81e1e" stroke-width="1.5"  marker-end="url(#arr)"/>
 <rect x="705" y="75" width="195" height="145" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.4" />
 <rect x="715" y="83" width="72.5" height="15" rx="3" fill="#059669" fill-opacity="0.12" stroke="#059669" stroke-width="0.8"/>
 <text x="751.25" y="93.5" fill="#059669" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">P04 / P05</text>
 <text x="802.5" y="113" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">VISTA 3: /plano-2d</text>
-<text x="802.5" y="129" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Blueprint 5 Capas Exclusivas</text>
-<text x="802.5" y="143" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Postes Guía RIC 10 + Haas</text>
-<text x="802.5" y="157" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Pioneer DJM + Plan B</text>
+<text x="802.5" y="129" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Selector 5 Capas + Escenario</text>
+<text x="802.5" y="143" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Postes Guía RIC 10 + Delay</text>
+<text x="802.5" y="157" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Modal Pioneer DJM sin corte</text>
 <line x1="900" y1="147" x2="925" y2="147" stroke="#059669" stroke-width="1.5"  marker-end="url(#arr)"/>
 <rect x="925" y="75" width="195" height="145" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.4" />
 <rect x="935" y="83" width="56" height="15" rx="3" fill="#d97706" fill-opacity="0.12" stroke="#d97706" stroke-width="0.8"/>
 <text x="963.0" y="93.5" fill="#d97706" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">P06</text>
 <text x="1022.5" y="113" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">VISTA 4: /reporte</text>
 <text x="1022.5" y="129" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Plano Vista Completa (ALL)</text>
-<text x="1022.5" y="143" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Cotizador Arriendo CLP</text>
-<text x="1022.5" y="157" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">PDF Dual-Page + PNG 300 DPI</text>
+<text x="1022.5" y="143" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Furgón / Pick-Up + Arriendo</text>
+<text x="1022.5" y="157" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Botón único PDF Dual-Page</text>
 <rect x="45" y="270" width="330" height="155" rx="7" fill="#eff6ff" stroke="#1F497D" stroke-width="1.4" />
 <rect x="55" y="278" width="66.0" height="15" rx="3" fill="#1F497D" fill-opacity="0.12" stroke="#1F497D" stroke-width="0.8"/>
 <text x="88.0" y="288.5" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">UX SHELL</text>
-<text x="210.0" y="308" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">Navegación URL y Persistencia</text>
-<text x="210.0" y="324" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Cada paso posee ruta URL propia</text>
-<text x="210.0" y="338" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Auto-guardado continuo en localStorage</text>
+<text x="210.0" y="308" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">Navegación URL y Estado Reactivo</text>
+<text x="210.0" y="324" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• 5 rutas sincronizadas con barra superior</text>
+<text x="210.0" y="338" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• En /auth oculta badge de sesión activa</text>
 <text x="210.0" y="352" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Validación reactiva Zod en tiempo real</text>
-<text x="210.0" y="366" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Telemetría fija en Header y Footer</text>
+<text x="210.0" y="366" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Persistencia local + API REST protegida</text>
 <rect x="410" y="270" width="345" height="155" rx="7" fill="#fef2f2" stroke="#c81e1e" stroke-width="1.4" />
-<rect x="420" y="278" width="118.0" height="15" rx="3" fill="#c81e1e" fill-opacity="0.12" stroke="#c81e1e" stroke-width="0.8"/>
-<text x="479.0" y="288.5" fill="#c81e1e" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">CORE INTERACTION</text>
-<text x="582.5" y="308" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">Interacciones Clave (Vistas 2, 3 y 4)</text>
-<text x="582.5" y="324" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Conmutador Activa/Pasiva -&gt; Rack Powers</text>
-<text x="582.5" y="338" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Tabs CAD exclusivas (cero ruido visual)</text>
-<text x="582.5" y="352" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Vista Completa (ALL) consolidada en Reporte</text>
-<text x="582.5" y="366" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Cotizador Propios vs Rider Arrendado CLP</text>
+<rect x="420" y="278" width="79.0" height="15" rx="3" fill="#c81e1e" fill-opacity="0.12" stroke="#c81e1e" stroke-width="0.8"/>
+<text x="459.5" y="288.5" fill="#c81e1e" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">COHERENCIA</text>
+<text x="582.5" y="308" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">Consistencia Visual y Física (Vistas 1..4)</text>
+<text x="582.5" y="324" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• D.S. N° 38 parametrizable en /recinto (45/60 dBA)</text>
+<text x="582.5" y="338" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Desglose explícito RMS -&gt; Watts AC continuos</text>
+<text x="582.5" y="352" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Retardo Haas unificado (+27,5 ms en 10,4 m)</text>
+<text x="582.5" y="366" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Recomendación realista: Furgón / Pick-Up</text>
 <rect x="790" y="270" width="325" height="155" rx="7" fill="#ecfdf5" stroke="#059669" stroke-width="1.4" />
-<rect x="800" y="278" width="79.0" height="15" rx="3" fill="#059669" fill-opacity="0.12" stroke="#059669" stroke-width="0.8"/>
-<text x="839.5" y="288.5" fill="#059669" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">RESPONSIVE</text>
-<text x="952.5" y="308" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">Ergonomía 100% Zoom y Móvil</text>
-<text x="952.5" y="324" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Desktop 100% zoom sin scroll global</text>
-<text x="952.5" y="338" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Tablet 768px y Móvil 412px responsivos</text>
-<text x="952.5" y="352" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Dark Mode técnico (#080a10) FOH</text>
-<text x="952.5" y="366" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Botones táctiles y contraste WCAG AA</text>
+<rect x="800" y="278" width="85.5" height="15" rx="3" fill="#059669" fill-opacity="0.12" stroke="#059669" stroke-width="0.8"/>
+<text x="842.75" y="288.5" fill="#059669" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">3 VIEWPORTS</text>
+<text x="952.5" y="308" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">Adaptabilidad verificada en 3 Viewports</text>
+<text x="952.5" y="324" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Desktop 1440×900: Cockpit 3 columnas sin scroll</text>
+<text x="952.5" y="338" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Tablet 768×1024: Grilla 2 cols + Plano CAD</text>
+<text x="952.5" y="352" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Móvil 412×1150: Scroll vertical único fluido</text>
+<text x="952.5" y="366" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Contraste WCAG AA (labels text-zinc-300)</text>
 <rect x="45" y="465" width="1070" height="135" rx="7" fill="#ffffff" stroke="#1F497D" stroke-width="1.4" />
-<rect x="55" y="473" width="98.5" height="15" rx="3" fill="#1F497D" fill-opacity="0.12" stroke="#1F497D" stroke-width="0.8"/>
-<text x="104.25" y="483.5" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">FEEDBACK LOOP</text>
-<text x="580.0" y="503" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">Ciclo Cerrado de Retroalimentación (DISTORSIONCL SPA — Amaro Artiaga)</text>
-<text x="580.0" y="519" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Iteración 1: Presets en 1-clic y botón WhatsApp  |  Iteración 2: Lotes Activa/Pasiva, cables XLR/Speakon sin sobrantes</text>
-<text x="580.0" y="533" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Iteración 3: Postes guía esquineros SEC RIC N° 10 (R &gt;= 6d) + Réplica visual exacta Pioneer DJM (17 LEDs + Low Kill)</text>
-<text x="580.0" y="547" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">Iteración 4: Cockpit 100% zoom, Plano Blueprint 5 capas (ALL en reporte), Rack de Potencias Pasivas, Arriendo CLP y PDF Dual-Page</text>
+<rect x="55" y="473" width="137.5" height="15" rx="3" fill="#1F497D" fill-opacity="0.12" stroke="#1F497D" stroke-width="0.8"/>
+<text x="123.75" y="483.5" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">VALIDACIÓN EMPÍRICA</text>
+<text x="580.0" y="503" fill="#1e293b" font-size="12" font-weight="700" font-family="Segoe UI, system-ui, sans-serif" text-anchor="middle">Protocolo de Validación con Usuarios Reales (DISTORSIONCL SPA · 4 Sesiones Fechadas · SUS = 87,5/100)</text>
+<text x="580.0" y="519" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Perfil 1: Amaro Artiaga (Operador FOH, 10 Oct / 24 Oct / 08 Nov / 19 Nov 2026) -&gt; Presets 1-clic, Postes RIC 10, DJM 17 LEDs</text>
+<text x="580.0" y="533" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Perfil 2: Cristián Morales (Chofer y Bodeguero, 24 Oct y 19 Nov 2026) -&gt; Checklist sin truncar, Ley 20.949 (&gt;25 kg) y Furgón Cerrado</text>
+<text x="580.0" y="547" fill="#475569" font-size="9.5" font-family="Consolas, monospace" text-anchor="middle">• Métrica antes/después: Tiempo de cubicación eléctrica y acústica bajó de 14 min (planilla manual) a 2 min 15 s en Stage Plan</text>
 <line x1="582" y1="220" x2="582" y2="270" stroke="#c81e1e" stroke-width="1.5"  marker-end="url(#arr-red)"/>
-<rect x="556.7" y="230.0" width="50.6" height="13" rx="2" fill="#f8fafc"/>
-<text x="582.0" y="240.0" fill="#c81e1e" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">Detalle</text>
+<rect x="550.9" y="230.0" width="62.199999999999996" height="13" rx="2" fill="#f8fafc"/>
+<text x="582.0" y="240.0" fill="#c81e1e" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">Física/UI</text>
 <line x1="802" y1="220" x2="952" y2="270" stroke="#059669" stroke-width="1.5"  marker-end="url(#arr-green)"/>
-<rect x="843.0" y="230.0" width="68.0" height="13" rx="2" fill="#f8fafc"/>
-<text x="877.0" y="240.0" fill="#059669" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">Responsive</text>
+<rect x="845.9" y="230.0" width="62.199999999999996" height="13" rx="2" fill="#f8fafc"/>
+<text x="877.0" y="240.0" fill="#059669" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">Viewports</text>
 <line x1="142" y1="220" x2="210" y2="270" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
-<rect x="156.5" y="230.0" width="39.0" height="13" rx="2" fill="#f8fafc"/>
-<text x="176.0" y="240.0" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">Rutas</text>
+<rect x="153.6" y="230.0" width="44.8" height="13" rx="2" fill="#f8fafc"/>
+<text x="176.0" y="240.0" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">Router</text>
 </svg>

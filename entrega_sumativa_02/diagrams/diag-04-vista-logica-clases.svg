@@ -19,125 +19,144 @@
 </defs>
 
 <rect width="100%" height="100%" fill="#f8fafc"/>
-<rect x="30" y="30" width="235" height="132" rx="5" fill="#ffffff" stroke="#1F497D" stroke-width="1.4"/>
-<rect x="30" y="30" width="235" height="26" rx="4" fill="#1F497D"/>
-<text x="147.5" y="47" fill="#ffffff" font-size="11" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">Usuario (Auth / Prisma)</text>
-<text x="38" y="72" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- id: UUID</text>
-<text x="38" y="86" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- correo: String</text>
-<text x="38" y="100" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- rol: String</text>
-<text x="38" y="114" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- claveHash: String</text>
-<line x1="30" y1="124" x2="265" y2="124" stroke="#cbd5e1" stroke-width="1"/>
-<text x="38" y="139" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ login(): JWT (12h)</text>
-<text x="38" y="153" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ checkLock423(): Bool</text>
-<rect x="30" y="225" width="235" height="146" rx="5" fill="#ffffff" stroke="#1F497D" stroke-width="1.4"/>
-<rect x="30" y="225" width="235" height="26" rx="4" fill="#1F497D"/>
-<text x="147.5" y="242" fill="#ffffff" font-size="11" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">Recinto (Venue)</text>
-<text x="38" y="267" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- id: UUID</text>
-<text x="38" y="281" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- anchoMetros: Float</text>
-<text x="38" y="295" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- largoMetros: Float</text>
-<text x="38" y="309" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- distElectricaMetros: Float</text>
-<text x="38" y="323" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- tipoEntorno: EnvEnum</text>
-<line x1="30" y1="333" x2="265" y2="333" stroke="#cbd5e1" stroke-width="1"/>
-<text x="38" y="348" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ getAreaM2(): Float</text>
-<text x="38" y="362" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ estimateNoiseDS38(): Db</text>
-<rect x="30" y="440" width="235" height="132" rx="5" fill="#ffffff" stroke="#1F497D" stroke-width="1.4"/>
-<rect x="30" y="440" width="235" height="26" rx="4" fill="#1F497D"/>
-<text x="147.5" y="457" fill="#ffffff" font-size="11" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">SpeakerBatchInput</text>
-<text x="38" y="482" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- category: TOP | SUB</text>
-<text x="38" y="496" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- systemType: ACTIVE|PASSIVE</text>
-<text x="38" y="510" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- rmsWatts / peakWatts: Int</text>
-<text x="38" y="524" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- impedanceOhms: 4|8|16</text>
-<line x1="30" y1="534" x2="265" y2="534" stroke="#cbd5e1" stroke-width="1"/>
-<text x="38" y="549" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ isSpeakOnSafe(): Bool</text>
-<text x="38" y="563" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ getTotalWatts(): Int</text>
-<rect x="345" y="30" width="305" height="118" rx="5" fill="#ffffff" stroke="#c81e1e" stroke-width="1.4"/>
-<rect x="345" y="30" width="305" height="26" rx="4" fill="#c81e1e"/>
-<text x="497.5" y="47" fill="#ffffff" font-size="11" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">CalculationEngine (Shared Kernel)</text>
-<text x="353" y="72" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- engineVersion: String = &#x27;4.0.0&#x27;</text>
-<text x="353" y="86" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- MAX_VOLTAGE_DROP: Float = 3.0</text>
-<line x1="345" y1="96" x2="650" y2="96" stroke="#cbd5e1" stroke-width="1"/>
-<text x="353" y="111" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ runFullAudit(venue, lots): Result</text>
-<text x="353" y="125" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ calcPowerAmpSizing(batches): AmpRack</text>
-<text x="353" y="139" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ validateWithZod(input): Boolean</text>
-<rect x="345" y="200" width="305" height="118" rx="5" fill="#ffffff" stroke="#1F497D" stroke-width="1.4"/>
-<rect x="345" y="200" width="305" height="26" rx="4" fill="#1F497D"/>
-<text x="497.5" y="217" fill="#ffffff" font-size="11" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">ElectricalSECValidator</text>
-<text x="353" y="242" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- COPPER_RHO: Float = 0.0175</text>
-<text x="353" y="256" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- SAFETY_MARGIN: Float = 1.20</text>
-<line x1="345" y1="266" x2="650" y2="266" stroke="#cbd5e1" stroke-width="1"/>
-<text x="353" y="281" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ calculateCableSizing(params): Cable</text>
-<text x="353" y="295" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ splitLinesL1L2L3(loads): Circuits</text>
-<text x="353" y="309" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ validateCircuitCapacity(): Alert</text>
-<rect x="345" y="380" width="305" height="104" rx="5" fill="#ffffff" stroke="#1F497D" stroke-width="1.4"/>
-<rect x="345" y="380" width="305" height="26" rx="4" fill="#1F497D"/>
-<text x="497.5" y="397" fill="#ffffff" font-size="11" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">StageAcousticEngine</text>
-<text x="353" y="422" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- SOUND_SPEED_20C: Float = 343.4</text>
-<line x1="345" y1="432" x2="650" y2="432" stroke="#cbd5e1" stroke-width="1"/>
-<text x="353" y="447" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ calcClusterGainDb(subs): Float</text>
-<text x="353" y="461" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ calcDelayHaasMs(distM): Float</text>
-<text x="353" y="475" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ computeSplHeatMap(): ZoneMap</text>
-<rect x="345" y="530" width="305" height="90" rx="5" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
-<rect x="345" y="530" width="305" height="26" rx="4" fill="#059669"/>
-<text x="497.5" y="547" fill="#ffffff" font-size="11" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">LightingDmxCalculator</text>
-<text x="353" y="572" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- DMX_MAX_CH: Int = 512</text>
-<line x1="345" y1="582" x2="650" y2="582" stroke="#cbd5e1" stroke-width="1"/>
-<text x="353" y="597" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ calcSingleUnitsX1(fixtures): Int</text>
-<text x="353" y="611" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ calcDmxCableMeters(cabina, z): Float</text>
-<rect x="735" y="30" width="385" height="146" rx="5" fill="#ffffff" stroke="#1F497D" stroke-width="1.4"/>
-<rect x="735" y="30" width="385" height="26" rx="4" fill="#1F497D"/>
-<text x="927.5" y="47" fill="#ffffff" font-size="11" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">CalculoRider (Persist. Híbrida)</text>
-<text x="743" y="72" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- id: UUID</text>
-<text x="743" y="86" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- recintoId: UUID</text>
-<text x="743" y="100" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- entradaRider: JSON</text>
-<text x="743" y="114" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- resultadosCalculados: JSON</text>
-<text x="743" y="128" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- alertasSnapshot: JSON</text>
-<line x1="735" y1="138" x2="1120" y2="138" stroke="#cbd5e1" stroke-width="1"/>
-<text x="743" y="153" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ persistAtomically(): CalculoRider</text>
-<text x="743" y="167" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ toDualPagePdfPayload(): PdfReport</text>
-<rect x="735" y="240" width="385" height="132" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
-<rect x="735" y="240" width="385" height="26" rx="4" fill="#d97706"/>
-<text x="927.5" y="257" fill="#ffffff" font-size="11" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">DjSetupAndGainSimulator</text>
-<text x="743" y="282" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- ch1LowActive: Boolean</text>
-<text x="743" y="296" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- ch2LowActive: Boolean</text>
-<text x="743" y="310" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- masterPos: 12_OCLOCK|2_OCLOCK|MAX</text>
-<line x1="735" y1="320" x2="1120" y2="320" stroke="#cbd5e1" stroke-width="1"/>
-<text x="743" y="335" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ calcMasterOutputDb(): Float</text>
-<text x="743" y="349" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ getLedMeterSegments(): LedState[]</text>
-<text x="743" y="363" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ buildCableChecklist(): AudioRoute[]</text>
-<rect x="735" y="435" width="385" height="118" rx="5" fill="#ffffff" stroke="#1F497D" stroke-width="1.4"/>
-<rect x="735" y="435" width="385" height="26" rx="4" fill="#1F497D"/>
-<text x="927.5" y="452" fill="#ffffff" font-size="11" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">LogisticsAndRentalService</text>
-<text x="743" y="477" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- maxSackWeightKg: Int = 25</text>
-<text x="743" y="491" fill="#334155" font-size="8.8" font-family="Consolas, monospace">- isRentalMode: Boolean</text>
-<line x1="735" y1="501" x2="1120" y2="501" stroke="#cbd5e1" stroke-width="1"/>
-<text x="743" y="516" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ checkLeyDelSaco20949(kg): Alert</text>
-<text x="743" y="530" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ calcRentalSummaryClp(): CostClp</text>
-<text x="743" y="544" fill="#1F497D" font-size="8.8" font-family="Consolas, monospace">+ exportCadPng300Dpi(): DataURL</text>
-<line x1="265" y1="95" x2="345" y2="80" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
-<rect x="288.4" y="72.5" width="33.2" height="13" rx="2" fill="#f8fafc"/>
-<text x="305.0" y="82.5" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">1..*</text>
-<line x1="265" y1="285" x2="345" y2="110" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
-<rect x="285.5" y="182.5" width="39.0" height="13" rx="2" fill="#f8fafc"/>
-<text x="305.0" y="192.5" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">input</text>
-<line x1="265" y1="500" x2="345" y2="260" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
-<rect x="285.5" y="365.0" width="39.0" height="13" rx="2" fill="#f8fafc"/>
-<text x="305.0" y="375.0" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">loads</text>
-<line x1="650" y1="95" x2="735" y2="95" stroke="#c81e1e" stroke-width="1.5"  marker-end="url(#arr-red)"/>
-<rect x="664.3" y="80.0" width="56.4" height="13" rx="2" fill="#f8fafc"/>
-<text x="692.5" y="90.0" fill="#c81e1e" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">persiste</text>
-<line x1="495" y1="155" x2="495" y2="200" stroke="#c81e1e" stroke-width="1.5"  marker-end="url(#arr-red)"/>
-<rect x="469.7" y="162.5" width="50.6" height="13" rx="2" fill="#f8fafc"/>
-<text x="495.0" y="172.5" fill="#c81e1e" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">usa SEC</text>
-<line x1="495" y1="345" x2="495" y2="380" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
-<rect x="466.8" y="347.5" width="56.4" height="13" rx="2" fill="#f8fafc"/>
-<text x="495.0" y="357.5" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">usa Haas</text>
-<line x1="495" y1="500" x2="495" y2="530" stroke="#059669" stroke-width="1.5"  marker-end="url(#arr-green)"/>
-<rect x="469.7" y="500.0" width="50.6" height="13" rx="2" fill="#f8fafc"/>
-<text x="495.0" y="510.0" fill="#059669" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">usa DMX</text>
-<line x1="650" y1="430" x2="735" y2="310" stroke="#d97706" stroke-width="1.5"  marker-end="url(#arr)"/>
-<rect x="670.1" y="355.0" width="44.8" height="13" rx="2" fill="#f8fafc"/>
-<text x="692.5" y="365.0" fill="#d97706" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">simula</text>
-<line x1="650" y1="120" x2="735" y2="485" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
-<rect x="667.2" y="287.5" width="50.6" height="13" rx="2" fill="#f8fafc"/>
-<text x="692.5" y="297.5" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">exporta</text>
+<rect x="25" y="25" width="245" height="137" rx="5" fill="#ffffff" stroke="#1F497D" stroke-width="1.4"/>
+<rect x="25" y="25" width="245" height="24" rx="4" fill="#1F497D"/>
+<text x="147.5" y="41" fill="#ffffff" font-size="10.5" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">Usuario (Entidad Prisma)</text>
+<text x="33" y="64" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- id: UUID</text>
+<text x="33" y="77" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- correo: String</text>
+<text x="33" y="90" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- rol: OPERADOR_FOH|ADMIN|CHOFER</text>
+<text x="33" y="103" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- claveHash: String (bcrypt 12)</text>
+<text x="33" y="116" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- intentosFallidos: Int (0..5)</text>
+<line x1="25" y1="126" x2="270" y2="126" stroke="#cbd5e1" stroke-width="1"/>
+<text x="33" y="140" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ login(): JWT (12h)</text>
+<text x="33" y="153" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ verificarBloqueo423(): Bool</text>
+<rect x="25" y="225" width="245" height="137" rx="5" fill="#ffffff" stroke="#1F497D" stroke-width="1.4"/>
+<rect x="25" y="225" width="245" height="24" rx="4" fill="#1F497D"/>
+<text x="147.5" y="241" fill="#ffffff" font-size="10.5" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">Recinto (Entidad Prisma)</text>
+<text x="33" y="264" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- id: UUID</text>
+<text x="33" y="277" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- usuarioId: UUID (FK)</text>
+<text x="33" y="290" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- anchoMetros / largoMetros: Float</text>
+<text x="33" y="303" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- distElectricaMetros: Float</text>
+<text x="33" y="316" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- tipoEntorno: EnvEnum</text>
+<line x1="25" y1="326" x2="270" y2="326" stroke="#cbd5e1" stroke-width="1"/>
+<text x="33" y="340" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ getAreaM2(): Float</text>
+<text x="33" y="353" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ evaluarRuidoDS38(): NoiseAudit</text>
+<rect x="25" y="430" width="245" height="124" rx="5" fill="#ffffff" stroke="#1F497D" stroke-width="1.4"/>
+<rect x="25" y="430" width="245" height="24" rx="4" fill="#1F497D"/>
+<text x="147.5" y="446" fill="#ffffff" font-size="10.5" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">SpeakerBatchInput (ValueObj)</text>
+<text x="33" y="469" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- category: TOP | SUB</text>
+<text x="33" y="482" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- systemType: ACTIVE | PASSIVE</text>
+<text x="33" y="495" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- rmsWatts / peakWatts: Int</text>
+<text x="33" y="508" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- impedanceOhms: 4 | 8 | 16</text>
+<line x1="25" y1="518" x2="270" y2="518" stroke="#cbd5e1" stroke-width="1"/>
+<text x="33" y="532" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ isSpeakOnSafe(): Bool</text>
+<text x="33" y="545" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ getTotalRmsWatts(): Int</text>
+<rect x="345" y="25" width="310" height="111" rx="5" fill="#ffffff" stroke="#c81e1e" stroke-width="1.4"/>
+<rect x="345" y="25" width="310" height="24" rx="4" fill="#c81e1e"/>
+<text x="500.0" y="41" fill="#ffffff" font-size="10.5" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">CalculationEngine (Shared Kernel)</text>
+<text x="353" y="64" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- engineVersion: String = &#x27;4.0.0&#x27;</text>
+<text x="353" y="77" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- MAX_VOLTAGE_DROP_PCT: Float = 3.0</text>
+<line x1="345" y1="87" x2="655" y2="87" stroke="#cbd5e1" stroke-width="1"/>
+<text x="353" y="101" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ runFullAudit(venue, lots): Result</text>
+<text x="353" y="114" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ calcPowerAmpSizing(batches): AmpRack</text>
+<text x="353" y="127" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ validateWithZod(input): Boolean</text>
+<rect x="345" y="195" width="310" height="111" rx="5" fill="#ffffff" stroke="#1F497D" stroke-width="1.4"/>
+<rect x="345" y="195" width="310" height="24" rx="4" fill="#1F497D"/>
+<text x="500.0" y="211" fill="#ffffff" font-size="10.5" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">ElectricalSECValidator</text>
+<text x="353" y="234" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- COPPER_RHO_20C: Float = 0.0175</text>
+<text x="353" y="247" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- SAFETY_MARGIN: Float = 1.20</text>
+<line x1="345" y1="257" x2="655" y2="257" stroke="#cbd5e1" stroke-width="1"/>
+<text x="353" y="271" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ calculateCableSizing(params): Cable</text>
+<text x="353" y="284" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ splitLinesL1L2L3(loads): Circuits</text>
+<text x="353" y="297" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ validateCircuitCapacity(): Alert</text>
+<rect x="345" y="370" width="310" height="98" rx="5" fill="#ffffff" stroke="#1F497D" stroke-width="1.4"/>
+<rect x="345" y="370" width="310" height="24" rx="4" fill="#1F497D"/>
+<text x="500.0" y="386" fill="#ffffff" font-size="10.5" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">StageAcousticEngine</text>
+<text x="353" y="409" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- SOUND_SPEED_20C: Float = 343.2</text>
+<line x1="345" y1="419" x2="655" y2="419" stroke="#cbd5e1" stroke-width="1"/>
+<text x="353" y="433" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ calcClusterGainDb(subs): Float</text>
+<text x="353" y="446" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ calcDelayHaasMs(distM): Float</text>
+<text x="353" y="459" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ computeSplCoverage(): SplMap</text>
+<rect x="345" y="515" width="310" height="85" rx="5" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
+<rect x="345" y="515" width="310" height="24" rx="4" fill="#059669"/>
+<text x="500.0" y="531" fill="#ffffff" font-size="10.5" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">LightingDmxCalculator</text>
+<text x="353" y="554" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- DMX_MAX_CHANNELS: Int = 512</text>
+<line x1="345" y1="564" x2="655" y2="564" stroke="#cbd5e1" stroke-width="1"/>
+<text x="353" y="578" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ calcSingleUnitsX1(fixtures): Int</text>
+<text x="353" y="591" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ calcDmxCableMeters(cabina, z): Float</text>
+<rect x="735" y="25" width="395" height="137" rx="5" fill="#ffffff" stroke="#1F497D" stroke-width="1.4"/>
+<rect x="735" y="25" width="395" height="24" rx="4" fill="#1F497D"/>
+<text x="932.5" y="41" fill="#ffffff" font-size="10.5" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">CalculoRider (Entidad Híbrida)</text>
+<text x="743" y="64" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- id: UUID</text>
+<text x="743" y="77" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- usuarioId / recintoId: UUID (FK)</text>
+<text x="743" y="90" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- entradaRider / parametrosUsados: JSON</text>
+<text x="743" y="103" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- resultadosCalculados: JSON</text>
+<text x="743" y="116" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- alertasSnapshot: JSON</text>
+<line x1="735" y1="126" x2="1130" y2="126" stroke="#cbd5e1" stroke-width="1"/>
+<text x="743" y="140" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ persistAtomically(): CalculoRider</text>
+<text x="743" y="153" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ buildReportPayload(): ReportDTO</text>
+<rect x="735" y="210" width="395" height="137" rx="5" fill="#ffffff" stroke="#059669" stroke-width="1.4"/>
+<rect x="735" y="210" width="395" height="24" rx="4" fill="#059669"/>
+<text x="932.5" y="226" fill="#ffffff" font-size="10.5" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">EnlaceCompartido (Entidad Prisma)</text>
+<text x="743" y="249" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- id: UUID</text>
+<text x="743" y="262" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- usuarioId / calculoRiderId: UUID (FK)</text>
+<text x="743" y="275" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- tokenHashSha256: String (UNIQUE)</text>
+<text x="743" y="288" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- fechaExpiracion: DateTime</text>
+<text x="743" y="301" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- estaRevocado: Boolean</text>
+<line x1="735" y1="311" x2="1130" y2="311" stroke="#cbd5e1" stroke-width="1"/>
+<text x="743" y="325" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ verificarVigencia(): Boolean</text>
+<text x="743" y="338" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ revocarEnlace(): Void</text>
+<rect x="735" y="385" width="395" height="98" rx="5" fill="#ffffff" stroke="#d97706" stroke-width="1.4"/>
+<rect x="735" y="385" width="395" height="24" rx="4" fill="#d97706"/>
+<text x="932.5" y="401" fill="#ffffff" font-size="10.5" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">DjSetupAndGainSimulator</text>
+<text x="743" y="424" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- ch1LowActive / ch2LowActive: Bool</text>
+<text x="743" y="437" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- masterPos: 12_OCLOCK|2_OCLOCK|MAX</text>
+<line x1="735" y1="447" x2="1130" y2="447" stroke="#cbd5e1" stroke-width="1"/>
+<text x="743" y="461" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ calcMasterOutputDb(): Float</text>
+<text x="743" y="474" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ getLedMeterSegments(): LedState[]</text>
+<rect x="735" y="515" width="395" height="111" rx="5" fill="#ffffff" stroke="#1F497D" stroke-width="1.4"/>
+<rect x="735" y="515" width="395" height="24" rx="4" fill="#1F497D"/>
+<text x="932.5" y="531" fill="#ffffff" font-size="10.5" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">LogisticsAndRentalService</text>
+<text x="743" y="554" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- maxSackWeightKg: Int = 25</text>
+<text x="743" y="567" fill="#334155" font-size="8.5" font-family="Consolas, monospace">- isRentalMode: Boolean</text>
+<line x1="735" y1="577" x2="1130" y2="577" stroke="#cbd5e1" stroke-width="1"/>
+<text x="743" y="591" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ checkLeyDelSaco20949(kg): Alert</text>
+<text x="743" y="604" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ calcRentalSummaryClp(): CostClp</text>
+<text x="743" y="617" fill="#1F497D" font-size="8.5" font-family="Consolas, monospace">+ evaluateVehicleType(): VehicleEnum</text>
+<line x1="147" y1="175" x2="147" y2="225" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
+<rect x="95.6" y="185.0" width="102.8" height="13" rx="2" fill="#f8fafc"/>
+<text x="147.0" y="195.0" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">1 --&gt; 0..* posee</text>
+<line x1="147" y1="375" x2="147" y2="430" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
+<rect x="95.6" y="387.5" width="102.8" height="13" rx="2" fill="#f8fafc"/>
+<text x="147.0" y="397.5" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">1 --&gt; 1..* lotes</text>
+<line x1="270" y1="275" x2="345" y2="95" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
+<rect x="276.4" y="170.0" width="62.199999999999996" height="13" rx="2" fill="#f8fafc"/>
+<text x="307.5" y="180.0" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">evalua en</text>
+<path d="M 270 250 L 305 250 L 305 15 L 930 15 L 930 25" fill="none" stroke="#059669" stroke-width="1.5"  marker-end="url(#arr-green)"/>
+<rect x="545.7" y="3" width="108.6" height="13" rx="2" fill="#f8fafc"/>
+<text x="600" y="13" fill="#059669" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">1 --&gt; 0..* genera</text>
+<line x1="270" y1="495" x2="345" y2="260" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
+<rect x="279.3" y="362.5" width="56.4" height="13" rx="2" fill="#f8fafc"/>
+<text x="307.5" y="372.5" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">alimenta</text>
+<line x1="655" y1="95" x2="735" y2="95" stroke="#c81e1e" stroke-width="1.5"  marker-end="url(#arr-red)"/>
+<rect x="663.9" y="80.0" width="62.199999999999996" height="13" rx="2" fill="#f8fafc"/>
+<text x="695.0" y="90.0" fill="#c81e1e" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">instancía</text>
+<line x1="932" y1="175" x2="932" y2="210" stroke="#059669" stroke-width="1.5"  marker-end="url(#arr-green)"/>
+<rect x="871.9" y="177.5" width="120.2" height="13" rx="2" fill="#f8fafc"/>
+<text x="932.0" y="187.5" fill="#059669" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">1 --&gt; 0..* comparte</text>
+<line x1="495" y1="150" x2="495" y2="195" stroke="#c81e1e" stroke-width="1.5"  marker-end="url(#arr-red)"/>
+<rect x="469.7" y="157.5" width="50.6" height="13" rx="2" fill="#f8fafc"/>
+<text x="495.0" y="167.5" fill="#c81e1e" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">usa SEC</text>
+<line x1="495" y1="335" x2="495" y2="370" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
+<rect x="466.8" y="337.5" width="56.4" height="13" rx="2" fill="#f8fafc"/>
+<text x="495.0" y="347.5" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">usa Haas</text>
+<line x1="495" y1="485" x2="495" y2="515" stroke="#059669" stroke-width="1.5"  marker-end="url(#arr-green)"/>
+<rect x="469.7" y="485.0" width="50.6" height="13" rx="2" fill="#f8fafc"/>
+<text x="495.0" y="495.0" fill="#059669" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">usa DMX</text>
+<line x1="655" y1="430" x2="735" y2="430" stroke="#d97706" stroke-width="1.5"  marker-end="url(#arr)"/>
+<rect x="672.6" y="415.0" width="44.8" height="13" rx="2" fill="#f8fafc"/>
+<text x="695.0" y="425.0" fill="#d97706" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">simula</text>
+<line x1="655" y1="130" x2="735" y2="555" stroke="#1F497D" stroke-width="1.5"  marker-end="url(#arr-navy)"/>
+<rect x="663.9" y="327.5" width="62.199999999999996" height="13" rx="2" fill="#f8fafc"/>
+<text x="695.0" y="337.5" fill="#1F497D" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">logística</text>
 </svg>

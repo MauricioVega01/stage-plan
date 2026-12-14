@@ -47,14 +47,13 @@ export function errorHandler(
     }
   }
 
-  // 3. Fallo genérico / no capturado
+  // 3. Fallo genérico / no capturado (nunca exponer stack traces ni rutas internas al cliente HTTP)
   console.error('[Error de Servidor No Capturado]:', err);
 
   const statusCode = typeof err.status === 'number' ? err.status : (typeof err.statusCode === 'number' ? err.statusCode : 500);
-  const isProduction = process.env.NODE_ENV === 'production';
 
   res.status(statusCode).json({
-    error: isProduction ? 'Ha ocurrido un error interno en el servidor.' : (err.message || 'Error interno del servidor'),
-    ...(isProduction ? {} : { stack: err.stack }),
+    error: 'Ha ocurrido un error interno en el servidor.',
+    code: 'INTERNAL_SERVER_ERROR',
   });
 }

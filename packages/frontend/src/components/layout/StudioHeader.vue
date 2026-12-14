@@ -37,7 +37,7 @@
         <span class="text-xs">{{ step.icon }}</span>
         <span>{{ step.shortLabel }}</span>
         <span
-          v-if="isStepCompleted(step.id) && currentStep !== step.id"
+          v-if="isStepCompleted(step.id) && currentStep !== step.id && currentStep > 0"
           class="text-emerald-400 text-[10px] font-bold"
         >
           ✓
@@ -48,31 +48,29 @@
     <!-- Credencial de Operador y Control de Sesión -->
     <div class="flex items-center gap-2">
       <div
-        v-if="operator.isLogged"
+        v-if="operator.isLogged && currentStep > 0"
         class="flex items-center gap-2 bg-[#10131d] border border-zinc-700/60 px-2.5 py-1 rounded-md text-[11px] font-mono"
       >
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span class="text-zinc-200 font-bold truncate max-w-[110px] lg:max-w-[160px]">
-          {{ operator.name || 'Mauricio Vega' }}
+        <span class="text-zinc-200 font-bold whitespace-nowrap">
+          {{ operator.name || 'Mauricio Vega Castillo' }}
         </span>
         <button
           type="button"
           @click="handleLogout"
-          class="ml-1 text-zinc-500 hover:text-red-400 text-[10px] uppercase font-bold transition cursor-pointer"
+          class="ml-1 text-zinc-400 hover:text-red-400 text-[10px] uppercase font-bold transition cursor-pointer"
           title="Cerrar Sesión"
         >
           Salir
         </button>
       </div>
-      <button
+      <div
         v-else
-        type="button"
-        @click="goToStep(0)"
-        class="flex items-center gap-1.5 bg-red-600/20 hover:bg-red-600/30 border border-red-500/60 px-2.5 py-1 rounded-md text-[11px] font-mono transition text-red-300 font-bold cursor-pointer"
+        class="flex items-center gap-1.5 bg-zinc-900 border border-zinc-700/70 px-2.5 py-1 rounded-md text-[10px] font-mono text-zinc-300 font-bold"
       >
-        <span class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
-        <span>Login</span>
-      </button>
+        <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+        <span>Sesión no iniciada</span>
+      </div>
     </div>
   </header>
 </template>

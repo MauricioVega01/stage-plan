@@ -19,76 +19,84 @@
 </defs>
 
 <rect width="100%" height="100%" fill="#f8fafc"/>
-<rect x="20" y="18" width="1120" height="290" rx="9" fill="rgba(31,73,125,0.03)" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="6,4"/>
-<text x="34" y="36" fill="#475569" font-size="9.5" font-weight="700" font-family="Consolas, monospace" letter-spacing="0.06em">CRONOGRAMA SCRUMBAN + PSP (4 SPRINTS FIJOS DE 14 DÍAS · RUTA CRÍTICA EN ROJO)</text>
-<rect x="240" y="42" width="170" height="22" rx="4" fill="#1F497D"/>
-<text x="325" y="57" fill="#ffffff" font-size="10" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">S1 (Sem 1-2)</text>
-<rect x="416" y="42" width="170" height="22" rx="4" fill="#1F497D"/>
-<text x="501" y="57" fill="#ffffff" font-size="10" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">S2 (Sem 3-4)</text>
-<rect x="592" y="42" width="170" height="22" rx="4" fill="#1F497D"/>
-<text x="677" y="57" fill="#ffffff" font-size="10" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">S3 (Sem 5-6)</text>
-<rect x="768" y="42" width="170" height="22" rx="4" fill="#1F497D"/>
-<text x="853" y="57" fill="#ffffff" font-size="10" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">S4 (Sem 7-8)</text>
-<rect x="944" y="42" width="170" height="22" rx="4" fill="#1F497D"/>
-<text x="1029" y="57" fill="#ffffff" font-size="10" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">Cierre U2</text>
-<text x="34" y="94" fill="#1e293b" font-size="10.5" font-weight="700" font-family="Segoe UI, sans-serif">T01-T04 Diagnostico & Zod</text>
-<rect x="240" y="78" width="170" height="26" rx="5" fill="#1F497D" fill-opacity="0.9"/>
-<text x="325.0" y="95" fill="#ffffff" font-size="9.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">CRITICA</text>
-<text x="34" y="136" fill="#1e293b" font-size="10.5" font-weight="700" font-family="Segoe UI, sans-serif">T05-T08 Motor SEC + Haas + 81 Tests</text>
-<rect x="416" y="120" width="220" height="26" rx="5" fill="#c81e1e" fill-opacity="0.9"/>
-<text x="526.0" y="137" fill="#ffffff" font-size="9.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">CRITICA</text>
-<text x="34" y="178" fill="#1e293b" font-size="10.5" font-weight="700" font-family="Segoe UI, sans-serif">T09-T12 Backend Express + Prisma + JWT</text>
-<rect x="560" y="162" width="180" height="26" rx="5" fill="#1F497D" fill-opacity="0.9"/>
-<text x="650.0" y="179" fill="#ffffff" font-size="9.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">CRITICA</text>
-<text x="34" y="220" fill="#1e293b" font-size="10.5" font-weight="700" font-family="Segoe UI, sans-serif">T13-T16 Cockpit 100% + Blueprint + DJM</text>
-<rect x="720" y="204" width="220" height="26" rx="5" fill="#c81e1e" fill-opacity="0.9"/>
-<text x="830.0" y="221" fill="#ffffff" font-size="9.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">CRITICA</text>
-<text x="34" y="262" fill="#1e293b" font-size="10.5" font-weight="700" font-family="Segoe UI, sans-serif">T17-T20 OWASP + Benchmark + Entrega U2</text>
-<rect x="910" y="246" width="200" height="26" rx="5" fill="#059669" fill-opacity="0.9"/>
-<text x="1010.0" y="263" fill="#ffffff" font-size="9.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">HITO FINAL</text>
-<text x="34" y="294" fill="#c81e1e" font-size="9.5" font-weight="700" font-family="Consolas, monospace">Ruta Crítica: T01 → T02 → T04 → T05 → T06 → T08 → T09 → T10 → T12 → T13 → T15 → T18 → T20 (holgura 0 días)</text>
-<rect x="20" y="326" width="1120" height="316" rx="9" fill="rgba(31,73,125,0.03)" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="6,4"/>
-<text x="34" y="344" fill="#475569" font-size="9.5" font-weight="700" font-family="Consolas, monospace" letter-spacing="0.06em">TABLERO KANBAN Y POLÍTICA WIP (SOLO-DEVELOPER MAURICIO VEGA · SECCIÓN C1 · GRUPO G10)</text>
-<rect x="36" y="354" width="206" height="272" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
-<rect x="36" y="354" width="206" height="36" rx="7" fill="#64748b"/>
-<text x="139" y="370" fill="#ffffff" font-size="10" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">BACKLOG (U3)</text>
-<text x="139" y="384" fill="#f1f5f9" font-size="8.5" font-family="Consolas, monospace" text-anchor="middle">Sin límite</text>
-<rect x="46" y="402" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-<text x="139" y="432" fill="#1e293b" font-size="9.5" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">Despliegue VPS PostgreSQL 16</text>
-<rect x="46" y="466" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-<text x="139" y="496" fill="#1e293b" font-size="9.5" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">Migración audit_logs &amp; PG GIN</text>
-<rect x="254" y="354" width="206" height="272" rx="7" fill="#ffffff" stroke="#1F497D" stroke-width="1.3"/>
-<rect x="254" y="354" width="206" height="36" rx="7" fill="#1F497D"/>
-<text x="357" y="370" fill="#ffffff" font-size="10" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">SELECTED FOR DEV</text>
-<text x="357" y="384" fill="#f1f5f9" font-size="8.5" font-family="Consolas, monospace" text-anchor="middle">WIP Max: 3</text>
-<rect x="264" y="402" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-<text x="357" y="432" fill="#1e293b" font-size="9.5" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">Pruebas carga k6 (U3)</text>
-<rect x="264" y="466" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-<text x="357" y="496" fill="#1e293b" font-size="9.5" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">Escaneo OWASP ZAP VPS (U3)</text>
-<rect x="472" y="354" width="206" height="272" rx="7" fill="#ffffff" stroke="#c81e1e" stroke-width="1.3"/>
-<rect x="472" y="354" width="206" height="36" rx="7" fill="#c81e1e"/>
-<text x="575" y="370" fill="#ffffff" font-size="10" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">IN PROGRESS</text>
-<text x="575" y="384" fill="#f1f5f9" font-size="8.5" font-family="Consolas, monospace" text-anchor="middle">WIP Max: 1</text>
-<rect x="482" y="402" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-<text x="575" y="432" fill="#1e293b" font-size="9.5" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">T20 Cierre Informe U2</text>
-<rect x="482" y="466" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-<text x="575" y="496" fill="#1e293b" font-size="9.5" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">(Foco exclusivo WIP=1)</text>
-<rect x="690" y="354" width="206" height="272" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
-<rect x="690" y="354" width="206" height="36" rx="7" fill="#d97706"/>
-<text x="793" y="370" fill="#ffffff" font-size="10" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">TESTING / TDD</text>
-<text x="793" y="384" fill="#f1f5f9" font-size="8.5" font-family="Consolas, monospace" text-anchor="middle">WIP Max: 2</text>
-<rect x="700" y="402" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-<text x="793" y="432" fill="#1e293b" font-size="9.5" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">11 suites Vitest (81/81 OK)</text>
-<rect x="700" y="466" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-<text x="793" y="496" fill="#1e293b" font-size="9.5" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">vue-tsc + vite build OK</text>
-<rect x="908" y="354" width="206" height="272" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.3"/>
-<rect x="908" y="354" width="206" height="36" rx="7" fill="#059669"/>
-<text x="1011" y="370" fill="#ffffff" font-size="10" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">DONE (DoD 100%)</text>
-<text x="1011" y="384" fill="#f1f5f9" font-size="8.5" font-family="Consolas, monospace" text-anchor="middle">Completado</text>
-<rect x="918" y="402" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-<text x="1011" y="432" fill="#1e293b" font-size="9.5" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">Motor SEC + Rack Pasivos</text>
-<rect x="918" y="466" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-<text x="1011" y="496" fill="#1e293b" font-size="9.5" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">Cockpit 100% + Blueprint 2D</text>
-<rect x="918" y="530" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-<text x="1011" y="560" fill="#1e293b" font-size="9.5" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">Cotizador + PDF Dual-Page</text>
+<rect x="20" y="16" width="1120" height="304" rx="9" fill="rgba(31,73,125,0.03)" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="6,4"/>
+<text x="34" y="34" fill="#475569" font-size="9.5" font-weight="700" font-family="Consolas, monospace" letter-spacing="0.06em">CRONOGRAMA SCRUMBAN + PSP (4 SPRINTS EXACTOS DE 14 DÍAS = 56 DÍAS · RUTA CRÍTICA CPM EN ROJO SIN SOLAPAMIENTO)</text>
+<rect x="250" y="38" width="212" height="22" rx="4" fill="#1F497D"/>
+<text x="356" y="53" fill="#ffffff" font-size="9.5" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">S1: 01-14 Oct (14 días · 44h)</text>
+<rect x="468" y="38" width="212" height="22" rx="4" fill="#1F497D"/>
+<text x="574" y="53" fill="#ffffff" font-size="9.5" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">S2: 15-28 Oct (14 días · 46h)</text>
+<rect x="686" y="38" width="212" height="22" rx="4" fill="#1F497D"/>
+<text x="792" y="53" fill="#ffffff" font-size="9.5" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">S3: 29 Oct-11 Nov (14 días · 44h)</text>
+<rect x="904" y="38" width="212" height="22" rx="4" fill="#1F497D"/>
+<text x="1010" y="53" fill="#ffffff" font-size="9.5" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">S4: 12-25 Nov (14 días · 46h)</text>
+<text x="32" y="83" fill="#1e293b" font-size="9.5" font-weight="700" font-family="Segoe UI, sans-serif">S1 Crítica: T01-&gt;T02-&gt;T04 (Holgura 0d)</text>
+<rect x="250" y="68" width="212" height="21" rx="4" fill="#c81e1e" fill-opacity="0.92"/>
+<text x="356.0" y="82" fill="#ffffff" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">T01(4d) -&gt; T02(5d) -&gt; T04(5d) [H=0d]</text>
+<text x="32" y="110" fill="#1e293b" font-size="9.5" font-weight="700" font-family="Segoe UI, sans-serif">S1 Paralela: T03 Benchmark (Should)</text>
+<rect x="315" y="95" width="85" height="21" rx="4" fill="#1F497D" fill-opacity="0.92"/>
+<text x="357.5" y="109" fill="#ffffff" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">T03 (3d · H=2d)</text>
+<text x="32" y="137" fill="#1e293b" font-size="9.5" font-weight="700" font-family="Segoe UI, sans-serif">S2 Crítica: T05-&gt;T07-&gt;T08 (Holgura 0d)</text>
+<rect x="468" y="122" width="212" height="21" rx="4" fill="#c81e1e" fill-opacity="0.92"/>
+<text x="574.0" y="136" fill="#ffffff" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">T05(4d) -&gt; T07(6d) -&gt; T08(4d) [H=0d]</text>
+<text x="32" y="164" fill="#1e293b" font-size="9.5" font-weight="700" font-family="Segoe UI, sans-serif">S2 Paralela: T06 Acústica/DMX (Must)</text>
+<rect x="530" y="149" width="82" height="21" rx="4" fill="#1F497D" fill-opacity="0.92"/>
+<text x="571.0" y="163" fill="#ffffff" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">T06 (3d · H=3d)</text>
+<text x="32" y="191" fill="#1e293b" font-size="9.5" font-weight="700" font-family="Segoe UI, sans-serif">S3 Crítica: T09-&gt;T10-&gt;T12 (Holgura 0d)</text>
+<rect x="686" y="176" width="212" height="21" rx="4" fill="#c81e1e" fill-opacity="0.92"/>
+<text x="792.0" y="190" fill="#ffffff" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">T09(5d) -&gt; T10(5d) -&gt; T12(4d) [H=0d]</text>
+<text x="32" y="218" fill="#1e293b" font-size="9.5" font-weight="700" font-family="Segoe UI, sans-serif">S3 Paralela: T11 SQL PG16 (Should)</text>
+<rect x="760" y="203" width="75" height="21" rx="4" fill="#1F497D" fill-opacity="0.92"/>
+<text x="797.5" y="217" fill="#ffffff" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">T11 (2d · H=3d)</text>
+<text x="32" y="245" fill="#1e293b" font-size="9.5" font-weight="700" font-family="Segoe UI, sans-serif">S4 Crítica: T13-&gt;T15-&gt;T16..T20 (H=0d)</text>
+<rect x="904" y="230" width="212" height="21" rx="4" fill="#c81e1e" fill-opacity="0.92"/>
+<text x="1010.0" y="244" fill="#ffffff" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">T13-&gt;T15-&gt;T16-&gt;T17-&gt;T18-&gt;T19-&gt;T20</text>
+<text x="32" y="272" fill="#1e293b" font-size="9.5" font-weight="700" font-family="Segoe UI, sans-serif">S4 Paralela: T14 DJM (Should · H=3d)</text>
+<rect x="904" y="257" width="78" height="21" rx="4" fill="#d97706" fill-opacity="0.92"/>
+<text x="943.0" y="271" fill="#ffffff" font-size="8.5" font-weight="700" font-family="Consolas, monospace" text-anchor="middle">T14 (2d · H=3d)</text>
+<path d="M 462 77 L 468 77 L 468 120" fill="none" stroke="#c81e1e" stroke-width="1.5"  marker-end="url(#arr-red)"/>
+<path d="M 680 131 L 686 131 L 686 174" fill="none" stroke="#c81e1e" stroke-width="1.5"  marker-end="url(#arr-red)"/>
+<path d="M 898 185 L 904 185 L 904 228" fill="none" stroke="#c81e1e" stroke-width="1.5"  marker-end="url(#arr-red)"/>
+<text x="32" y="305" fill="#c81e1e" font-size="9.2" font-weight="700" font-family="Consolas, monospace">Ruta Crítica CPM (Holgura = 0d): T01 -> T02 -> T04 -> T05 -> T07 -> T08 -> T09 -> T10 -> T12 -> T13 -> T15 -> T16 -> T17 -> T18 -> T19 -> T20 (56 días)</text>
+<rect x="20" y="330" width="1120" height="312" rx="9" fill="rgba(31,73,125,0.03)" stroke="#94a3b8" stroke-width="1.1" stroke-dasharray="6,4"/>
+<text x="34" y="348" fill="#475569" font-size="9.5" font-weight="700" font-family="Consolas, monospace" letter-spacing="0.06em">TABLERO KANBAN Y POLÍTICA WIP (MAURICIO VEGA 180H + CONTRAPARTE AMARO ARTIAGA 8H · SECCIÓN C1 · GRUPO G10)</text>
+<rect x="36" y="356" width="206" height="270" rx="7" fill="#ffffff" stroke="#64748b" stroke-width="1.3"/>
+<rect x="36" y="356" width="206" height="36" rx="7" fill="#64748b"/>
+<text x="139" y="372" fill="#ffffff" font-size="10" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">BACKLOG (U3)</text>
+<text x="139" y="386" fill="#f1f5f9" font-size="8.5" font-family="Consolas, monospace" text-anchor="middle">Sin límite</text>
+<rect x="46" y="404" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="139" y="434" fill="#1e293b" font-size="9.2" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">Despliegue VPS Ubuntu 24.04 LTS</text>
+<rect x="46" y="468" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="139" y="498" fill="#1e293b" font-size="9.2" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">Migración Etapa 2 (12 tablas PG16)</text>
+<rect x="254" y="356" width="206" height="270" rx="7" fill="#ffffff" stroke="#1F497D" stroke-width="1.3"/>
+<rect x="254" y="356" width="206" height="36" rx="7" fill="#1F497D"/>
+<text x="357" y="372" fill="#ffffff" font-size="10" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">SELECTED FOR DEV</text>
+<text x="357" y="386" fill="#f1f5f9" font-size="8.5" font-family="Consolas, monospace" text-anchor="middle">WIP Max: 3</text>
+<rect x="264" y="404" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="357" y="434" fill="#1e293b" font-size="9.2" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">Pruebas carga k6 en VPS (U3)</text>
+<rect x="264" y="468" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="357" y="498" fill="#1e293b" font-size="9.2" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">Cookies HttpOnly + CSRF (U3)</text>
+<rect x="472" y="356" width="206" height="270" rx="7" fill="#ffffff" stroke="#c81e1e" stroke-width="1.3"/>
+<rect x="472" y="356" width="206" height="36" rx="7" fill="#c81e1e"/>
+<text x="575" y="372" fill="#ffffff" font-size="10" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">IN PROGRESS</text>
+<text x="575" y="386" fill="#f1f5f9" font-size="8.5" font-family="Consolas, monospace" text-anchor="middle">WIP Max: 1</text>
+<rect x="482" y="404" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="575" y="434" fill="#1e293b" font-size="9.2" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">T20 Cierre Informe U2 (M. Vega)</text>
+<rect x="690" y="356" width="206" height="270" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.3"/>
+<rect x="690" y="356" width="206" height="36" rx="7" fill="#d97706"/>
+<text x="793" y="372" fill="#ffffff" font-size="10" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">TESTING / TDD</text>
+<text x="793" y="386" fill="#f1f5f9" font-size="8.5" font-family="Consolas, monospace" text-anchor="middle">WIP Max: 2</text>
+<rect x="700" y="404" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="793" y="434" fill="#1e293b" font-size="9.2" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">T18 Pruebas HTTP + 81/81 Vitest</text>
+<rect x="700" y="468" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="793" y="498" fill="#1e293b" font-size="9.2" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">T19 Capturas 1440/768/412px OK</text>
+<rect x="908" y="356" width="206" height="270" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.3"/>
+<rect x="908" y="356" width="206" height="36" rx="7" fill="#059669"/>
+<text x="1011" y="372" fill="#ffffff" font-size="10" font-weight="700" font-family="Segoe UI, sans-serif" text-anchor="middle">DONE (DoD 100%)</text>
+<text x="1011" y="386" fill="#f1f5f9" font-size="8.5" font-family="Consolas, monospace" text-anchor="middle">Completado</text>
+<rect x="918" y="404" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1011" y="434" fill="#1e293b" font-size="9.2" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">T13/T15 Cockpit + PDF Dual-Page</text>
+<rect x="918" y="468" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1011" y="498" fill="#1e293b" font-size="9.2" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">T16 Validación UX (M.Vega+A.Artiaga)</text>
+<rect x="918" y="532" width="186" height="52" rx="5" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="1011" y="562" fill="#1e293b" font-size="9.2" font-weight="600" font-family="Segoe UI, sans-serif" text-anchor="middle">T17 Ajustes UI post-validación</text>
 </svg>
