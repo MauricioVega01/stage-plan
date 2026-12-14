@@ -323,9 +323,21 @@
           </text>
         </g>
 
-        <!-- CAPA 5: ZAPATILLAS MULTICONTACTO (DESACOPLADAS, SIN SOLAPAMIENTO) -->
+        <!-- CAPA 5: ZAPATILLAS MULTICONTACTO Y CABLES DE PODER IEC/POWERCON -->
         <g v-if="showPowerStrips">
           <g v-for="zNode in powerStripNodes" :key="zNode.id">
+            <!-- Cable de Poder IEC/PowerCON desde Zapatilla hacia Cajas/Cabina -->
+            <line
+              :x1="zNode.x"
+              :y1="zNode.y - 11"
+              :x2="zNode.x"
+              :y2="zNode.y - 30"
+              stroke="#34d399"
+              stroke-width="1.5"
+              stroke-dasharray="3 2"
+              stroke-opacity="0.85"
+            />
+            <circle :cx="zNode.x" :cy="zNode.y - 30" r="2.2" fill="#34d399" />
             <!-- Rectángulo de la Zapatilla -->
             <rect
               :x="zNode.x - 29"
