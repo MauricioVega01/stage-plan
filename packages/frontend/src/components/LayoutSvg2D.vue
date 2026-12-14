@@ -509,7 +509,7 @@
       <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-[10.5px]">
         <div><span class="text-red-400 font-bold">1.</span> Ubica el <strong>Tablero / Generador (⚡)</strong> y tira <strong>L1 (Rojo)</strong> directo a <strong>Sub Bajos</strong>.</div>
         <div><span class="text-amber-400 font-bold">2.</span> Tira <strong>L2 (Amarillo)</strong> hacia <strong>Cajas Top y Cabina DJ</strong> (línea separada).</div>
-        <div><span class="text-emerald-400 font-bold">3.</span> Usa <strong>Alargador Extensión</strong> para tramos largos y <strong>Zapatillas (Z1..Z)</strong> en el punto.</div>
+        <div><span class="text-emerald-400 font-bold">3.</span> Usa <strong>Alargador Extensión</strong> para tramos largos, <strong>Zapatillas (Z1..Z)</strong> en el punto y <strong>Cables de Poder (IEC/PowerCON)</strong> a cada Sub Bajo y Caja Top.</div>
         <div><span class="text-cyan-400 font-bold">4.</span> Tira <strong>Audio XLR (Celeste)</strong> separado de la fuerza para evitar zumbido (hum).</div>
       </div>
     </div>
