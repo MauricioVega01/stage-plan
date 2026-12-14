@@ -268,8 +268,14 @@
               class="w-full py-1.5 px-2 rounded-lg bg-blue-950/60 hover:bg-blue-900/70 border border-blue-600/60 text-blue-200 font-mono font-bold text-[10px] transition flex items-center justify-center gap-1.5 cursor-pointer shadow-md"
               title="Descargar plano en formato imagen PNG de alta resolución"
             >
-              <span>🖼️</span>
-              <span>Descargar Plano CAD (PNG 300 DPI)</span>
+              <span>🖼️ Descargar Plano 2D PNG</span>
+            </button>
+            <button
+              type="button"
+              @click="showSuccessCelebration = true"
+              class="w-full mt-2 py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-black text-[11px] uppercase tracking-wider transition flex items-center justify-center gap-1.5 cursor-pointer shadow-lg shadow-emerald-950/60"
+            >
+              <span>✅ Finalizar Flujo</span>
             </button>
           </div>
         </div>
@@ -337,13 +343,59 @@
         </div>
       </div>
     </div>
+    <!-- Vista Final de Éxito con Confeti y Descarga PDF -->
+    <div
+      v-if="showSuccessCelebration"
+      class="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-sm p-4 overflow-hidden"
+    >
+      <!-- Chayas / Confeti animado en CSS puro -->
+      <div class="pointer-events-none fixed inset-0 overflow-hidden">
+        <span
+          v-for="n in 28"
+          :key="n"
+          class="confetti-piece"
+          :style="{
+            left: `${(n * 3.5) % 100}%`,
+            animationDelay: `${(n % 7) * 0.22}s`,
+            backgroundColor: ['#ef4444', '#f59e0b', '#10b981', '#3b82f6', '#ec4899'][n % 5],
+          }"
+        ></span>
+      </div>
+
+      <div class="relative bg-[#0c0f18] border-2 border-emerald-500 rounded-2xl max-w-md w-full p-6 text-center shadow-2xl space-y-4">
+        <div class="text-4xl">🎉</div>
+        <h2 class="text-lg font-black uppercase tracking-wider text-white">
+          ¡Planificación Completada con Éxito!
+        </h2>
+        <p class="text-xs font-mono text-zinc-300">
+          Tu cálculo eléctrico SEC, acústica, plano 2D y presupuesto están listos para terreno.
+        </p>
+        <button
+          type="button"
+          @click="() => downloadPdf()"
+          class="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-mono font-black text-xs uppercase tracking-wider transition cursor-pointer shadow-lg shadow-red-950/60"
+        >
+          📄 Descargar Reporte PDF (Dual-Page)
+        </button>
+        <button
+          type="button"
+          @click="showSuccessCelebration = false"
+          class="w-full py-2 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-mono text-xs transition cursor-pointer"
+        >
+          Volver al Resumen
+        </button>
+      </div>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import { ref } from 'vue';
 import LayoutSvg2D from '../components/LayoutSvg2D.vue';
 import { useStagePlanState } from '../composables/useStagePlanState';
+
+const showSuccessCelebration = ref(false);
 
 const {
   venue,
@@ -376,3 +428,26 @@ const recommendedVehicleRealistic = computed(() => {
   return loadLogistics.value.recommendedVehicle;
 });
 </script>
+
+<style scoped>
+.confetti-piece {
+  position: absolute;
+  top: -12px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0.9;
+  animation: confetti-fall 2.6s linear infinite;
+}
+
+@keyframes confetti-fall {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(105vh) rotate(540deg);
+    opacity: 0;
+  }
+}
+</style>
