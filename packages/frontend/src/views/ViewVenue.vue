@@ -148,42 +148,6 @@
               </div>
             </div>
 
-            <!-- Parámetros Normativa Ruido Vecinal D.S. N° 38 MMA -->
-            <div class="p-2.5 rounded-lg bg-[#10131d] border border-zinc-800/90 space-y-2">
-              <div class="flex items-center justify-between">
-                <span class="text-[9.5px] font-mono font-bold text-amber-300 uppercase">
-                  🔊 Control Emisión Ruido Vecinal (D.S. N° 38 MMA)
-                </span>
-                <span class="text-[9px] font-mono text-zinc-300">
-                  Límite: {{ venue.scheduleShift === 'NIGHTTIME_21_07' ? '45 dBA (Nocturno)' : '60 dBA (Diurno)' }}
-                </span>
-              </div>
-              <div class="grid grid-cols-2 gap-2.5">
-                <div>
-                  <label class="cockpit-label">Dist. Vivienda Vecina (m)</label>
-                  <input
-                    v-model.number="venue.neighborDistanceMeters"
-                    @input="resetValidation"
-                    type="number"
-                    min="5"
-                    max="500"
-                    placeholder="30"
-                    class="w-full cockpit-input font-bold text-cyan-300"
-                  />
-                </div>
-                <div>
-                  <label class="cockpit-label">Horario / Zona D.S. 38</label>
-                  <select
-                    v-model="venue.scheduleShift"
-                    @change="resetValidation"
-                    class="w-full cockpit-input cursor-pointer"
-                  >
-                    <option value="NIGHTTIME_21_07">🌙 Nocturno 21-07h (45 dBA Zona II)</option>
-                    <option value="DAYTIME_07_21">☀️ Diurno 07-21h (60 dBA Zona II)</option>
-                  </select>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
