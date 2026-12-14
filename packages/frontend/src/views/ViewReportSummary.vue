@@ -95,42 +95,81 @@
               </div>
             </div>
 
-            <!-- Desglose de Inversión Arriendo -->
-            <div v-if="rentalConfig.isRentalMode" class="space-y-1 font-mono text-[9px]">
-              <div class="flex justify-between text-zinc-300">
-                <span>Tops ({{ totalTopsCount }}x):</span>
-                <span class="font-bold text-white">${{ rentalCostSummary.topsCost.toLocaleString('es-CL') }}</span>
+            <!-- Desglose de Inversión Arriendo (Tarifas Editables por Proveedor) -->
+            <div v-if="rentalConfig.isRentalMode" class="space-y-1.5 font-mono text-[9px]">
+              <div class="flex items-center justify-between gap-2 text-zinc-300">
+                <span>Cajas Top ({{ totalTopsCount }}x) $/u:</span>
+                <div class="flex items-center gap-1.5">
+                  <input
+                    v-model.number="rentalConfig.topBoxDailyRateClp"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    class="w-16 bg-[#10131d] border border-zinc-700 rounded px-1.5 py-0.5 text-right text-cyan-300 font-bold"
+                  />
+                  <span class="font-bold text-white w-16 text-right">${{ rentalCostSummary.topsCost.toLocaleString('es-CL') }}</span>
+                </div>
               </div>
-              <div class="flex justify-between text-zinc-300">
-                <span>Subs ({{ totalSubsCount }}x):</span>
-                <span class="font-bold text-white">${{ rentalCostSummary.subsCost.toLocaleString('es-CL') }}</span>
+              <div class="flex items-center justify-between gap-2 text-zinc-300">
+                <span>Sub Bajos ({{ totalSubsCount }}x) $/u:</span>
+                <div class="flex items-center gap-1.5">
+                  <input
+                    v-model.number="rentalConfig.subDailyRateClp"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    class="w-16 bg-[#10131d] border border-zinc-700 rounded px-1.5 py-0.5 text-right text-cyan-300 font-bold"
+                  />
+                  <span class="font-bold text-white w-16 text-right">${{ rentalCostSummary.subsCost.toLocaleString('es-CL') }}</span>
+                </div>
               </div>
-              <div class="flex justify-between text-zinc-300">
-                <span>Potencias/Racks:</span>
-                <span class="font-bold text-white">${{ rentalCostSummary.ampsCost.toLocaleString('es-CL') }}</span>
+              <div class="flex items-center justify-between gap-2 text-zinc-300">
+                <span>Potencias/Racks $/u:</span>
+                <div class="flex items-center gap-1.5">
+                  <input
+                    v-model.number="rentalConfig.powerAmpDailyRateClp"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    class="w-16 bg-[#10131d] border border-zinc-700 rounded px-1.5 py-0.5 text-right text-cyan-300 font-bold"
+                  />
+                  <span class="font-bold text-white w-16 text-right">${{ rentalCostSummary.ampsCost.toLocaleString('es-CL') }}</span>
+                </div>
               </div>
-              <div v-if="powerSource.type !== 'GRID_220V'" class="flex justify-between text-zinc-300">
-                <span>Generador:</span>
-                <span class="font-bold text-white">${{ rentalCostSummary.generatorCost.toLocaleString('es-CL') }}</span>
-              </div>
-              <div class="flex justify-between text-zinc-300">
-                <span>Luminarias ({{ lightingDmxAnalysis?.totalFixtureUnits || 0 }}x):</span>
-                <span class="font-bold text-white">${{ rentalCostSummary.lightingCost.toLocaleString('es-CL') }}</span>
+              <div v-if="powerSource.type !== 'GRID_220V'" class="flex items-center justify-between gap-2 text-zinc-300">
+                <span>Generador $/día:</span>
+                <div class="flex items-center gap-1.5">
+                  <input
+                    v-model.number="rentalConfig.generatorDailyRateClp"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    class="w-16 bg-[#10131d] border border-zinc-700 rounded px-1.5 py-0.5 text-right text-cyan-300 font-bold"
+                  />
+                  <span class="font-bold text-white w-16 text-right">${{ rentalCostSummary.generatorCost.toLocaleString('es-CL') }}</span>
+                </div>
               </div>
               <div class="flex justify-between items-center text-zinc-300 pt-1 border-t border-zinc-800">
-                <span>Personal ({{ rentalConfig.techniciansCount }} téc.):</span>
+                <span>Personal ({{ rentalConfig.techniciansCount }} téc.) $/u:</span>
                 <div class="flex items-center gap-1">
                   <button
                     type="button"
                     @click="rentalConfig.techniciansCount = Math.max(1, rentalConfig.techniciansCount - 1)"
                     class="px-1 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded text-[9px]"
                   >-</button>
-                  <span class="font-bold text-white">${{ rentalCostSummary.laborCost.toLocaleString('es-CL') }}</span>
                   <button
                     type="button"
                     @click="rentalConfig.techniciansCount++"
                     class="px-1 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 rounded text-[9px]"
                   >+</button>
+                  <input
+                    v-model.number="rentalConfig.technicianDailyRateClp"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    class="w-16 bg-[#10131d] border border-zinc-700 rounded px-1.5 py-0.5 text-right text-cyan-300 font-bold"
+                  />
+                  <span class="font-bold text-white w-16 text-right">${{ rentalCostSummary.laborCost.toLocaleString('es-CL') }}</span>
                 </div>
               </div>
               <div class="flex justify-between text-[11px] font-bold text-purple-400 pt-1 border-t border-zinc-700">
