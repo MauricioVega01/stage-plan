@@ -113,7 +113,7 @@ def add_img(path, caption):
 
 
 add_h1("Lista de Figuras")
-add_p("Figura 1. Mosaico de pantallas principales implementadas (Login, Recinto, Audio/DMX, Simulador DJM, Plano 2D y Reporte PDF).")
+add_p("Figura 1. Mosaico de pantallas principales implementadas (Login, Recinto, Audio/Potencias, Simulador DJM, Plano 2D y Reporte PDF).")
 add_p("Figura 2. Diagrama de Arquitectura 4+1 y Despliegue de STAGE PLAN.")
 add_p("Figura 3. Vista de Desarrollo y Componentes del Monorepo TypeScript.")
 add_p("Figura 4. Vista de Procesos de Negocio (BPMN) del flujo operativo.")
@@ -138,7 +138,6 @@ add_table(
         ["BPMN", "Business Process Model and Notation"],
         ["CAD", "Computer-Aided Design (Plano Técnico 2D Vectorial)"],
         ["DER", "Diagrama Entidad-Relación"],
-        ["DMX", "Digital Multiplex (Protocolo de control de iluminación escénica)"],
         ["FOH", "Front of House (Operador de sonido principal en sala)"],
         ["JWT", "JSON Web Token"],
         ["MVC", "Modelo-Vista-Controlador"],
@@ -219,7 +218,7 @@ add_table(
     ],
 )
 add_h3("5.1.2. Diseño de Interfaces (Wireframes, Bocetos y Evaluación de Usabilidad)")
-add_img(r"entrega_sumativa_02\prototipo\capturas\prototipo-mosaico-stageplan.png", "Figura 1. Mosaico de pantallas principales implementadas (Login, Recinto, Audio/DMX, Simulador DJM, Plano 2D y Reporte PDF).")
+add_img(r"entrega_sumativa_02\prototipo\capturas\prototipo-mosaico-stageplan.png", "Figura 1. Mosaico de pantallas principales implementadas (Login, Recinto, Audio/Potencias, Simulador DJM, Plano 2D y Reporte PDF).")
 add_h3("5.1.3. Implementación de Interfaces (Tecnologías Frontend y Accesibilidad)")
 add_p(
     "Implementado con Vue 3, Vite 6.4, Vue Router 4 y Tailwind CSS, cumpliendo contraste WCAG AA, etiquetas semánticas y adaptabilidad "
@@ -319,7 +318,6 @@ add_table(
         ["routing-and-gaffer.spec.ts", "Ruteo de señal y cinta gaffer", "10", "APROBADO"],
         ["hybrid-roster.spec.ts", "Sistemas activos/pasivos y rack de potencias", "8", "APROBADO"],
         ["power-distribution.spec.ts", "Distribución trifásica L1/L2/L3 SEC RIC N° 03", "8", "APROBADO"],
-        ["lighting-dmx.spec.ts", "Carga eléctrica L3 y canales DMX512", "8", "APROBADO"],
         ["contingency-logistics.spec.ts", "Contingencia eléctrica y cubicaje", "6", "APROBADO"],
         ["qa-gap-branches.spec.ts", "Ramas de borde y casos límite", "5", "APROBADO"],
         ["stage-acoustic-engine.spec.ts", "Motor acústico de escenario", "5", "APROBADO"],

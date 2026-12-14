@@ -474,30 +474,26 @@
     </div>
 
     <!-- Leyenda de Capas de Cableado y Equipos -->
-    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-2 pt-1 text-[11px] font-mono">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 pt-1 text-[11px] font-mono">
       <div class="flex items-center space-x-2 bg-[#141418] p-2 rounded-lg border border-zinc-800">
         <span class="w-4 h-1.5 bg-red-500 rounded shrink-0"></span>
-        <span class="text-zinc-200 font-bold">L1 Fuerza Subs</span>
+        <span class="text-zinc-200 font-bold">L1 Sub Bajos</span>
       </div>
       <div class="flex items-center space-x-2 bg-[#141418] p-2 rounded-lg border border-zinc-800">
         <span class="w-4 h-1.5 bg-amber-400 rounded shrink-0"></span>
-        <span class="text-zinc-200 font-bold">L2 Tops/Cabina</span>
-      </div>
-      <div class="flex items-center space-x-2 bg-[#141418] p-2 rounded-lg border border-zinc-800">
-        <span class="w-4 h-1.5 bg-orange-500 rounded shrink-0"></span>
-        <span class="text-zinc-200 font-bold">L3 Luces/Humo</span>
+        <span class="text-zinc-200 font-bold">L2 Cajas Top/Cabina</span>
       </div>
       <div class="flex items-center space-x-2 bg-[#141418] p-2 rounded-lg border border-zinc-800">
         <span class="w-4 h-1.5 bg-cyan-400 rounded shrink-0"></span>
         <span class="text-zinc-200 font-bold">Audio XLR</span>
       </div>
       <div class="flex items-center space-x-2 bg-[#141418] p-2 rounded-lg border border-zinc-800">
-        <span class="w-4 h-1.5 bg-fuchsia-400 rounded shrink-0"></span>
-        <span class="text-zinc-200 font-bold">Cadena DMX</span>
+        <span class="w-4 h-0.5 border-t-2 border-dashed border-orange-400 shrink-0"></span>
+        <span class="text-zinc-200 font-bold">Alargador Extensión</span>
       </div>
       <div class="flex items-center space-x-2 bg-[#141418] p-2 rounded-lg border border-zinc-800">
         <span class="w-3.5 h-3.5 bg-emerald-700 border border-emerald-400 rounded-sm shrink-0"></span>
-        <span class="text-zinc-200 font-bold">Zapatillas Z1..Z</span>
+        <span class="text-zinc-200 font-bold">Zapatillas (Z1..Z)</span>
       </div>
       <div class="flex items-center space-x-2 bg-[#141418] p-2 rounded-lg border border-zinc-800">
         <span class="w-3.5 h-3.5 rounded-full border border-sky-400 bg-sky-950 flex items-center justify-center text-[9px] text-sky-300 font-bold">📍</span>

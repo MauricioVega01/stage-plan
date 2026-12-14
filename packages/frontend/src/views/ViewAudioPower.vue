@@ -263,8 +263,8 @@
         </div>
       </div>
 
-      <!-- Configuración de Impedancia Speakon e Iluminación DMX512 -->
-      <div class="cockpit-card p-2.5 sm:p-3 shadow-xl grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-[10px] border border-zinc-800/90">
+      <!-- Configuración de Impedancia Speakon -->
+      <div class="cockpit-card p-2.5 sm:p-3 shadow-xl grid grid-cols-1 gap-2.5 font-mono text-[10px] border border-zinc-800/90">
         <div class="bg-[#10131d] p-2 rounded-lg border border-zinc-800">
           <span class="text-zinc-400 font-bold uppercase text-[8.5px] block mb-1">🔌 Modo Cableado Speakon & Impedancia</span>
           <select
@@ -274,15 +274,6 @@
             <option value="INDEPENDENT_CHANNELS">Canales Independientes (8 Ω seguro)</option>
             <option value="PARALLEL_SPEAKON_LINK">Paralelo Speakon NL4 (4 Ω · Alerta &lt; 3,2 Ω)</option>
           </select>
-        </div>
-        <div class="bg-[#10131d] p-2 rounded-lg border border-zinc-800 flex flex-col justify-between">
-          <div class="flex items-center justify-between">
-            <span class="text-zinc-400 font-bold uppercase text-[8.5px]">💡 Iluminación DMX512 (Conteo x1)</span>
-            <span class="text-purple-300 font-bold text-[9px]">4 Focos PAR LED (120W)</span>
-          </div>
-          <span class="text-zinc-300 text-[9px] mt-1">
-            Universo DMX 1 (16 canales) · Línea L3 aislada de audio
-          </span>
         </div>
       </div>
     </div>
