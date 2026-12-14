@@ -348,18 +348,19 @@ const estimatedCrowd = computed(() => {
   return Math.round(calculatedArea.value * 0.72 * 2.2);
 });
 
-// Coordenadas reactivas para el SVG
-const widthM = computed(() => venue.widthMeters || 12);
-const depthM = computed(() => venue.depthMeters || 18);
+// Coordenadas reactivas con auto-ajuste (Fit) para que recintos pequeños (ej. 5x4m) se vean nítidos
+const widthM = computed(() => Math.max(1, venue.widthMeters || 12));
+const depthM = computed(() => Math.max(1, venue.depthMeters || 18));
 
-const rectW = computed(() => widthM.value * 5);
-const rectH = computed(() => depthM.value * 5);
-const rectX = computed(() => 20);
-const rectY = computed(() => 20);
+const fitScale = computed(() => Math.min(220 / widthM.value, 150 / depthM.value));
+const rectW = computed(() => Math.round(widthM.value * fitScale.value));
+const rectH = computed(() => Math.round(depthM.value * fitScale.value));
+const rectX = computed(() => 24);
+const rectY = computed(() => 24);
 
 const svgViewBox = computed(() => {
-  const totalW = rectW.value + 60;
-  const totalH = rectH.value + 50;
-  return `0 0 ${Math.max(120, totalW)} ${Math.max(120, totalH)}`;
+  const totalW = rectW.value + 64;
+  const totalH = rectH.value + 54;
+  return `0 0 ${totalW} ${totalH}`;
 });
 </script>
