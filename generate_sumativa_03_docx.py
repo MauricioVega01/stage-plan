@@ -214,7 +214,7 @@ add_table(
         ["RF-01", "Autenticación segura de operadores FOH", "5 pts", "Dado un operador registrado, Cuando ingresa credenciales válidas, Entonces recibe JWT (12h) y si falla 5 veces la cuenta se bloquea 15 min (HTTP 423)."],
         ["RF-02", "Configuración geométrica de recinto y aforo", "3 pts", "Dado un recinto con dimensiones positivas (ancho, largo, altura) y modo indoor/outdoor, Cuando se valida con Zod, Entonces persiste en BD; si son <= 0 retorna HTTP 400."],
         ["RF-03", "Cálculo eléctrico SEC RIC N° 03 y audio activo/pasivo", "8 pts", "Dado un rider técnico, Cuando se ejecuta POST /calculate, Entonces responde en < 100 ms promedio y alerta caída de tensión > 3%."],
-        ["RF-04", "Plano CAD 2D interactivo y reporte PDF dual-page", "5 pts", "Dado un cálculo completado, Cuando el usuario solicita PDF, Entonces se genera en memoria del cliente sin bloquear por red."],
+        ["RF-04", "Plano CAD 2D interactivo, guía de montaje y reporte PDF dual-page", "5 pts", "Dado un cálculo completado, Cuando el operario revisa el plano 2D o solicita PDF, Entonces visualiza la cadena completa (Tablero -> Alargador Extensión L1/L2 -> Zapatillas Z1..Z -> Cables de Poder IEC/PowerCON) y descarga el PDF sin bloquear por red."],
     ],
 )
 add_h3("5.1.2. Diseño de Interfaces (Wireframes, Bocetos y Evaluación de Usabilidad)")
