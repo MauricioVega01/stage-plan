@@ -326,13 +326,22 @@
         >
           🖼️ Descargar Plano 2D (PNG)
         </button>
-        <button
-          type="button"
-          @click="showSuccessCelebration = false"
-          class="w-full py-2 px-4 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-mono text-xs transition cursor-pointer"
-        >
-          Volver al Resumen
-        </button>
+        <div class="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            @click="showSuccessCelebration = false"
+            class="w-full py-2 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-mono text-xs transition cursor-pointer"
+          >
+            ← Volver al Resumen
+          </button>
+          <button
+            type="button"
+            @click="startAnotherEvent"
+            class="w-full py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-mono font-bold text-xs transition cursor-pointer"
+          >
+            🔄 Calcular Otro Evento
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -343,6 +352,12 @@ import { computed } from 'vue';
 import LayoutSvg2D from '../components/LayoutSvg2D.vue';
 import InfoBadge from '../components/InfoBadge.vue';
 import { useStagePlanState } from '../composables/useStagePlanState';
+
+const startAnotherEvent = () => {
+  showSuccessCelebration.value = false;
+  localStorage.clear();
+  window.location.href = '/recinto';
+};
 
 const {
   showSuccessCelebration,
