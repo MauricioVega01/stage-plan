@@ -263,9 +263,9 @@
         </div>
       </div>
 
-      <!-- Configuración de Impedancia Speakon -->
+      <!-- Configuración de Impedancia Speakon (Solo cuando hay cajas pasivas) -->
       <div class="cockpit-card p-2.5 sm:p-3 shadow-xl grid grid-cols-1 gap-2.5 font-mono text-[10px] border border-zinc-800/90">
-        <div class="bg-[#10131d] p-2 rounded-lg border border-zinc-800">
+        <div v-if="hasPassiveSpeakers" class="bg-[#10131d] p-2 rounded-lg border border-zinc-800">
           <span class="text-zinc-400 font-bold uppercase text-[8.5px] flex items-center mb-1">
             🔌 Modo Cableado Speakon & Impedancia
             <InfoBadge
@@ -281,6 +281,11 @@
             <option value="INDEPENDENT_CHANNELS">Canales Independientes (8 Ω seguro)</option>
             <option value="PARALLEL_SPEAKON_LINK">Paralelo Speakon NL4 (4 Ω · Alerta &lt; 3,2 Ω)</option>
           </select>
+        </div>
+        <div v-else class="bg-emerald-950/20 p-2 rounded-lg border border-emerald-800/40 flex items-center justify-between gap-2">
+          <span class="text-emerald-300 font-bold text-[9.5px]">
+            ✓ Sistema 100% Activo: Señal de línea XLR/TRS (Impedancia Speakon no aplica)
+          </span>
         </div>
       </div>
     </div>
@@ -405,7 +410,7 @@
             <span class="text-zinc-300 font-bold uppercase text-[10px]">Carga Eléctrica Estimada:</span>
             <span
               class="px-2 py-0.5 rounded font-black text-[9px] uppercase tracking-wider"
-              :class="isOverloadOrCritical ? 'bg-red-950 text-red-300 border border-red-600 animate-pulse' : loadPercentage > 80 ? 'bg-amber-950 text-amber-300 border border-amber-600' : 'bg-emerald-950 text-emerald-300 border border-emerald-700'"
+              :class="isOverloadOrCritical ? 'bg-red-950 text-red-300 border border-red-600 animate-pulse' : isWarningOrHighLoad ? 'bg-amber-950 text-amber-300 border border-amber-500' : 'bg-emerald-950 text-emerald-300 border border-emerald-700'"
             >
               {{ statusLabelEs }}
             </span>
@@ -416,14 +421,14 @@
             <div class="w-full h-2.5 bg-zinc-900 rounded-full overflow-hidden flex border border-zinc-800">
               <div
                 class="h-full transition-all duration-300"
-                :class="isOverloadOrCritical ? 'bg-red-500' : loadPercentage > 80 ? 'bg-amber-400' : 'bg-emerald-500'"
+                :class="isOverloadOrCritical ? 'bg-red-500' : isWarningOrHighLoad ? 'bg-amber-400' : 'bg-emerald-500'"
                 :style="{ width: `${Math.min(100, loadPercentage)}%` }"
               ></div>
             </div>
             <div class="flex justify-between text-[9px] text-zinc-400 mt-1 font-mono">
               <span>0%</span>
-              <span :class="isOverloadOrCritical ? 'text-red-300 font-bold' : 'text-zinc-200 font-bold'">
-                Demanda Continua: {{ loadPercentage }}% de capacidad ({{ isOverloadOrCritical ? 'Picos superan fuente' : 'Estable' }})
+              <span :class="isOverloadOrCritical ? 'text-red-300 font-bold' : isWarningOrHighLoad ? 'text-amber-300 font-bold' : 'text-zinc-200 font-bold'">
+                Demanda Continua: {{ loadPercentage }}% de capacidad segura ({{ isOverloadOrCritical ? 'Sobrecarga' : isWarningOrHighLoad ? 'Al límite' : 'Estable' }})
               </span>
               <span>100%</span>
             </div>
@@ -487,9 +492,19 @@ const {
   resetValidation,
 } = useStagePlanState();
 
+const hasPassiveSpeakers = computed(() =>
+  [...topBatches.value, ...subBatches.value].some((b) => b.systemType === 'PASSIVE')
+);
+
 const isOverloadOrCritical = computed(() => {
   const st = String(powerFeasibility.value.status || '');
   return st.includes('CRITICAL') || st.includes('TRIP') || powerAlertLevel.value === 'CRITICAL' || loadPercentage.value > 95;
+});
+
+const isWarningOrHighLoad = computed(() => {
+  if (isOverloadOrCritical.value) return false;
+  const st = String(powerFeasibility.value.status || '');
+  return st.includes('WARNING') || loadPercentage.value > 80;
 });
 
 const statusLabelEs = computed(() => {
@@ -501,13 +516,17 @@ const statusLabelEs = computed(() => {
 
 const loadPercentage = computed(() => {
   const demand = powerFeasibility.value.totalSystemDemandWatts || 0;
-  let capacity = 3520; // 16A * 220V
+  const safeCap = (powerFeasibility.value as any).continuousCapacityWatts;
+  if (typeof safeCap === 'number' && safeCap > 0) {
+    return Math.round((demand / safeCap) * 100);
+  }
+  let capacity = 2816; // 16A * 220V * 0.8
   if (powerSource.type === 'GRID_220V') {
-    capacity = Number(powerSource.circuitBreakerAmps || 16) * 220;
+    capacity = Number(powerSource.circuitBreakerAmps || 16) * 220 * 0.8;
   } else if (powerSource.type === 'GENERATOR_WATTS') {
-    capacity = powerSource.generatorSurgeWatts || 3500;
+    capacity = (powerSource.generatorNominalWatts || 2800) * 0.765;
   } else {
-    capacity = Math.round((powerSource.apparentPowerKva || 5) * 1000 * (powerSource.powerFactor || 0.8));
+    capacity = Math.round((powerSource.apparentPowerKva || 5) * 1000 * (powerSource.powerFactor || 0.8) * 0.8);
   }
   return Math.round((demand / Math.max(1, capacity)) * 100);
 });

@@ -49,24 +49,14 @@
       </div>
     </div>
 
-    <!-- ÁREA CENTRAL DE TRABAJO CAD (VISOR 2D CON PANORÁMICA Y SCROLL BIDIRECCIONAL) -->
+    <!-- ÁREA CENTRAL DE TRABAJO CAD (VISOR 2D CON ZOOM NATIVO) -->
     <div
       ref="cadViewportRef"
-      @wheel="handleViewportWheel"
-      class="flex-1 w-full min-h-0 bg-[#06070a] border border-zinc-800/90 rounded-xl my-1.5 relative overflow-auto shadow-2xl cad-scroll-container select-none"
+      class="flex-1 w-full min-h-0 bg-[#06070a] border border-zinc-800/90 rounded-xl my-1.5 relative overflow-auto shadow-2xl cad-scroll-container"
     >
-      <!-- Canvas Wrapper con escala reactiva -->
-      <div
-        class="min-h-full flex items-start justify-center p-1 sm:p-2 transition-all duration-150"
-        :class="{
-          'w-full': zoomMode === 'fit',
-          'w-max h-max mx-auto': zoomMode === 'custom'
-        }"
-      >
-        <div
-          class="transition-all duration-150"
-          :style="canvasStyle"
-        >
+      <!-- Canvas Wrapper centrado a escala natural -->
+      <div class="min-h-full w-full flex items-start justify-center p-1 sm:p-2">
+        <div class="w-full max-w-5xl">
           <LayoutSvg2D
             :venue-width="venue.widthMeters || 10"
             :venue-depth="venue.depthMeters || 16"
@@ -83,10 +73,7 @@
       <!-- HUD Flotante en la esquina inferior con guía de navegación -->
       <div class="absolute bottom-2.5 left-3 pointer-events-none hidden sm:flex items-center gap-2 bg-black/80 backdrop-blur-md border border-zinc-800/80 px-2.5 py-0.5 rounded text-[9px] text-zinc-400 font-mono shadow-lg">
         <span class="text-zinc-500 font-bold">TIP:</span>
-        <span>Ctrl + Rueda para Zoom · Desliza con el ratón o táctil para explorar en 2D</span>
-        <span v-if="zoomMode === 'custom' && zoomPercent > 100" class="text-amber-400 font-bold">
-          [Modo Detalle {{ zoomPercent }}%]
-        </span>
+        <span>Ctrl + Rueda del mouse (PC) o pellizco con dos dedos (celular) para hacer zoom</span>
       </div>
     </div>
 

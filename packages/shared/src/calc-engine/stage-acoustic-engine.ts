@@ -321,7 +321,7 @@ export class PowerSourceValidator {
         maxRecommendedGainDb: -3,
         technicalDiagnosis:
           source.type === 'GENERATOR'
-            ? `Generador al límite (${loadPct}% de los ${Math.round(continuousCapacity)} W seguros para audio). En los drops de Techno, el regulador AVR puede sufrir caídas bajo 195V y apagar las cajas. Mantén las cajas en 0 dB Unity (12:00) o escala a un generador de ≥ 5.000 W (5 kVA).`
+            ? `Generador al límite (${loadPct}% de los ${Math.round(continuousCapacity)} W seguros para audio). En los drops de Techno, el regulador AVR puede sufrir caídas bajo 195V y apagar las cajas. Mantén las cajas en 0 dB Unity (12:00) o escala a un generador de ≥ 5.000 W (6,25 kVA, cos φ = 0.8).`
             : `Enchufe al límite térmico (${loadPct}% de los ${Math.round(continuousCapacity)} W continuos seguros). Aunque el automático Curva C soporta los picos del bombo, tras 35–45 minutos al máximo puede calentarse y saltar. Se sugiere atenuar -3 dB o pasar a un circuito de 16A.`,
       };
     } else {
