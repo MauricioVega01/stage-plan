@@ -499,19 +499,32 @@ export function useStagePlanState() {
         return;
       } else {
         const err = await res.json().catch(() => ({}));
-        if (operator.email === 'mauricio.vega@distorsioncl.cl' && operator.password === 'password123') {
+        const isInacapUser = operator.email.trim().toLowerCase() === 'inacap@inacap.cl' && operator.password === '1234!';
+        if ((operator.email === 'mauricio.vega@distorsioncl.cl' && operator.password === 'password123') || isInacapUser) {
           operator.isLogged = true;
           operator.token = 'demo_jwt_session_token';
+          if (isInacapUser) {
+            operator.name = 'Comisión Evaluadora INACAP';
+            operator.role = 'Docente Evaluador';
+            operator.organization = 'INACAP Sede Maipú';
+          }
           goToStep(1);
           return;
         }
         loginError.value = err.error || 'Credenciales incorrectas.';
       }
     } catch (_netErr) {
-      if (operator.email.includes('@') && operator.password.length >= 6) {
+      const isInacapUser = operator.email.trim().toLowerCase() === 'inacap@inacap.cl' && operator.password === '1234!';
+      if (isInacapUser || (operator.email.includes('@') && operator.password.length >= 6)) {
         operator.isLogged = true;
         operator.token = 'local_session_token_' + Date.now();
-        if (!operator.name?.trim()) operator.name = 'Mauricio Vega Castillo';
+        if (isInacapUser) {
+          operator.name = 'Comisión Evaluadora INACAP';
+          operator.role = 'Docente Evaluador';
+          operator.organization = 'INACAP Sede Maipú';
+        } else if (!operator.name?.trim()) {
+          operator.name = 'Mauricio Vega Castillo';
+        }
         if (operator.rememberMe) {
           localStorage.setItem('stageplan_token', operator.token);
           localStorage.setItem('stageplan_operator', JSON.stringify({
