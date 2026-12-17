@@ -1,5 +1,5 @@
 <template>
-  <div class="h-full w-full p-2.5 sm:p-3 lg:p-4 flex flex-col justify-between overflow-y-auto lg:overflow-hidden font-sans text-xs">
+  <div class="min-h-full lg:h-full w-full p-2.5 sm:p-3 lg:p-4 flex flex-col justify-between overflow-y-auto lg:overflow-hidden font-sans text-xs pb-6 lg:pb-4">
     <!-- FILA SUPERIOR: 4 CARDS DE KPIS EJECUTIVOS (Cockpit Titanium) -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 flex-none mb-2">
       <!-- KPI 1: Demanda Eléctrica -->

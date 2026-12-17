@@ -1,7 +1,7 @@
 <template>
-  <div class="h-full w-full p-2.5 sm:p-3 lg:p-4 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 overflow-hidden font-sans">
+  <div class="min-h-full lg:h-full w-full p-2.5 sm:p-3 lg:p-4 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 lg:overflow-hidden font-sans pb-6 lg:pb-4">
     <!-- PANEL IZQUIERDO: FORMULARIO Y PRESETS (Cockpit Ergonómico a Zoom 100%) -->
-    <div class="lg:col-span-5 h-full flex flex-col space-y-2.5 overflow-y-auto pr-0.5">
+    <div class="lg:col-span-5 lg:h-full flex flex-col space-y-2.5 lg:overflow-y-auto pr-0.5">
       <!-- Selector de Casos Cotidianos Rápido (Preset Rack) -->
       <div class="cockpit-card p-3 shadow-lg">
         <div class="flex items-center justify-between mb-1.5">

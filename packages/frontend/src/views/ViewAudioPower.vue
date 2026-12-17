@@ -1,7 +1,7 @@
 <template>
-  <div class="h-full w-full p-2.5 sm:p-3 lg:p-4 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 overflow-hidden font-sans">
+  <div class="min-h-full lg:h-full w-full p-2.5 sm:p-3 lg:p-4 grid grid-cols-1 lg:grid-cols-12 gap-3 lg:gap-4 lg:overflow-hidden font-sans pb-6 lg:pb-4">
     <!-- PANEL IZQUIERDO: RACK MODULAR DE AUDIO (Cajas Tops & Sub-Bajos) -->
-    <div class="lg:col-span-7 h-full flex flex-col space-y-2.5 overflow-y-auto pr-0.5">
+    <div class="lg:col-span-7 lg:h-full flex flex-col space-y-2.5 lg:overflow-y-auto pr-0.5">
       <!-- Sección Tops (Rack 19" Azul Audio) -->
       <div class="cockpit-card p-3 shadow-xl space-y-2 relative overflow-hidden">
         <div class="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
