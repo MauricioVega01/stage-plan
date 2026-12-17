@@ -13,7 +13,7 @@
     </main>
 
     <!-- BARRA INFERIOR DE TELEMETRÍA Y NAVEGACIÓN (52px) -->
-    <StudioFooter v-if="currentStep > 0" />
+    <StudioFooter v-if="currentStep >0" />
   </div>
 </template>
 
@@ -29,7 +29,7 @@ const route = useRoute();
 
 // Sincronizar reactivamente el indicador activo con la URL actual
 watch(
-  () => route.meta?.stepId,
+  () =>route.meta?.stepId,
   (stepId) => {
     if (typeof stepId === 'number') {
       currentStep.value = stepId as WizardStepId;

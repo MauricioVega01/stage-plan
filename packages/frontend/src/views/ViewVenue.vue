@@ -6,7 +6,7 @@
       <div class="cockpit-card p-3 shadow-lg">
         <div class="flex items-center justify-between mb-1.5">
           <span class="text-[10px] font-sans font-bold text-zinc-400 uppercase tracking-wider flex items-center gap-1.5">
-            <span class="text-amber-400">⚡</span>
+            <span class="text-amber-400"></span>
             <span>Presets Rápidos (8 Escalas de Evento)</span>
           </span>
           <span v-if="storageFeedbackMsg" class="text-[10px] text-emerald-400 font-mono font-bold animate-pulse">
@@ -116,8 +116,8 @@
                   @change="resetValidation"
                   class="w-full cockpit-input cursor-pointer"
                 >
-                  <option value="INDOOR">🏛️ Salón Cerrado</option>
-                  <option value="OUTDOOR_PARCELA">🌲 Parcela / Aire Libre</option>
+                  <option value="INDOOR">Salón Cerrado</option>
+                  <option value="OUTDOOR_PARCELA">Parcela / Aire Libre</option>
                 </select>
               </div>
             </div>
@@ -164,7 +164,7 @@
               <span class="text-zinc-400 font-normal text-[11px] ml-1">(~{{ estimatedCrowd }} personas)</span>
             </span>
           </div>
-          <span class="text-base text-zinc-400">📐</span>
+          <span class="text-base text-zinc-400"></span>
         </div>
       </div>
     </div>
@@ -184,7 +184,7 @@
           </span>
         </div>
         <div class="text-zinc-400 font-bold bg-[#10131d] px-2 py-0.5 rounded border border-zinc-800">
-          📐 {{ venue.widthMeters || 10 }}m × {{ venue.depthMeters || 15 }}m
+           {{ venue.widthMeters || 10 }}m × {{ venue.depthMeters || 15 }}m
         </div>
       </div>
 
@@ -236,7 +236,7 @@
             font-weight="bold"
             text-anchor="middle"
           >
-            🎧 ESCENARIO & CABINA DJ
+             ESCENARIO & CABINA DJ
           </text>
 
           <!-- Pista de Baile / Zona de Audiencia -->
@@ -260,7 +260,7 @@
             font-weight="bold"
             text-anchor="middle"
           >
-            💃 PISTA DE BAILE (~{{ calculatedArea }} m²)
+             PISTA DE BAILE (~{{ calculatedArea }} m²)
           </text>
 
           <!-- Cota Superior: Ancho -->
@@ -316,14 +316,14 @@
         </div>
         <div class="p-1.5 rounded bg-[#10131d] border border-zinc-800/80 text-zinc-300">
           <span class="text-zinc-500 block text-[8px] uppercase">Alargador SEC</span>
-          <span class="font-bold truncate block" :class="(venue.electricalDistanceMeters || 10) > 30 ? 'text-red-400' : 'text-emerald-400'">
-            {{ (venue.electricalDistanceMeters || 10) > 30 ? 'Requiere 4.0mm²' : 'Estándar 2.5mm²' }}
+          <span class="font-bold truncate block" :class="(venue.electricalDistanceMeters || 10) >30 ? 'text-red-400' : 'text-emerald-400'">
+            {{ (venue.electricalDistanceMeters || 10) >30 ? 'Requiere 4.0mm²' : 'Estándar 2.5mm²' }}
           </span>
         </div>
         <div class="p-1.5 rounded bg-[#10131d] border border-zinc-800/80 text-zinc-300">
           <span class="text-zinc-500 block text-[8px] uppercase">Línea Delay</span>
-          <span class="font-bold truncate block" :class="(venue.depthMeters || 15) > 18 ? 'text-amber-400' : 'text-zinc-400'">
-            {{ (venue.depthMeters || 15) > 18 ? 'Recomendada (>18m)' : 'No requerida' }}
+          <span class="font-bold truncate block" :class="(venue.depthMeters || 15) >18 ? 'text-amber-400' : 'text-zinc-400'">
+            {{ (venue.depthMeters || 15) >18 ? 'Recomendada (>18m)' : 'No requerida' }}
           </span>
         </div>
       </div>
@@ -347,7 +347,7 @@ const {
 
 function onPresetChange(e: Event) {
   const target = e.target as HTMLSelectElement;
-  const preset = demoPresets.find((p) => p.id === target.value);
+  const preset = demoPresets.find((p) =>p.id === target.value);
   if (preset) applyDemoPreset(preset);
 }
 
@@ -360,14 +360,14 @@ const estimatedCrowd = computed(() => {
 });
 
 // Coordenadas reactivas con auto-ajuste (Fit) para que recintos pequeños (ej. 5x4m) se vean nítidos
-const widthM = computed(() => Math.max(1, venue.widthMeters || 12));
-const depthM = computed(() => Math.max(1, venue.depthMeters || 18));
+const widthM = computed(() =>Math.max(1, venue.widthMeters || 12));
+const depthM = computed(() =>Math.max(1, venue.depthMeters || 18));
 
-const fitScale = computed(() => Math.min(220 / widthM.value, 150 / depthM.value));
-const rectW = computed(() => Math.round(widthM.value * fitScale.value));
-const rectH = computed(() => Math.round(depthM.value * fitScale.value));
-const rectX = computed(() => 24);
-const rectY = computed(() => 24);
+const fitScale = computed(() =>Math.min(220 / widthM.value, 150 / depthM.value));
+const rectW = computed(() =>Math.round(widthM.value * fitScale.value));
+const rectH = computed(() =>Math.round(depthM.value * fitScale.value));
+const rectX = computed(() =>24);
+const rectY = computed(() =>24);
 
 const svgViewBox = computed(() => {
   const totalW = rectW.value + 64;

@@ -4,7 +4,7 @@
     <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5 bg-[#111116] p-2.5 rounded-xl border border-zinc-800">
       <div class="flex items-center gap-2">
         <span class="text-xs font-black uppercase text-red-400 tracking-wider">
-          🎛️ SIMULADOR HARDWARE PIONEER DJM
+           SIMULADOR HARDWARE PIONEER DJM
         </span>
         <span class="text-[11px] text-zinc-400 hidden sm:inline">
           · Estructura de Ganancia, Low EQ Kill y Salida Master FOH
@@ -20,7 +20,7 @@
             ? 'bg-emerald-950 text-emerald-300 border-emerald-500 shadow-md shadow-emerald-950/50'
             : 'bg-zinc-900 text-zinc-400 border-zinc-700 hover:text-white'"
         >
-          🎧 1 Bajo Activo (12:00)
+           1 Bajo Activo (12:00)
         </button>
         <button
           type="button"
@@ -30,7 +30,7 @@
             ? 'bg-red-950 text-red-300 border-red-500 shadow-md shadow-red-950 animate-pulse'
             : 'bg-zinc-900 text-zinc-400 border-zinc-700 hover:text-white'"
         >
-          🚨 Error: 2 Bajos Arriba
+           Error: 2 Bajos Arriba
         </button>
         <button
           type="button"
@@ -40,7 +40,7 @@
             ? 'bg-orange-950 text-orange-300 border-orange-500 shadow-md shadow-orange-950'
             : 'bg-zinc-900 text-zinc-400 border-zinc-700 hover:text-white'"
         >
-          ⚠️ Master forzado (&gt; 2:00)
+           Master forzado (&gt; 2:00)
         </button>
       </div>
     </div>
@@ -218,7 +218,7 @@
               ? 'bg-emerald-700 hover:bg-emerald-600 text-white border-emerald-400 shadow-md shadow-emerald-950'
               : 'bg-zinc-800 hover:bg-zinc-700 text-zinc-400 border-zinc-600'"
           >
-            {{ ch1Low ? '🔊 Bajo Activo (12:00)' : '🔇 Low EQ Kill (-∞)' }}
+            {{ ch1Low ? 'Bajo Activo (12:00)' : 'Low EQ Kill (-∞)' }}
           </button>
         </div>
 
@@ -238,7 +238,7 @@
                   ? 'bg-red-600 text-white border-red-400 shadow-[0_0_12px_#ef4444] animate-pulse'
                   : 'bg-emerald-950 text-emerald-300 border-emerald-600'"
               >
-                {{ isMasterClipping ? '🔴 CLIP (+12 dBu)' : '🟢 LIMPIO (+4 dBu)' }}
+                {{ isMasterClipping ? 'CLIP (+12 dBu)' : 'LIMPIO (+4 dBu)' }}
               </span>
             </div>
 
@@ -317,7 +317,7 @@
                 class="px-2 py-0.5 rounded font-black font-mono text-xs"
                 :class="isMasterClipping ? 'bg-red-950 text-red-300 border border-red-500' : 'bg-emerald-950 text-emerald-300 border border-emerald-600'"
               >
-                {{ masterDb > 0 ? `+${masterDb.toFixed(1)}` : masterDb.toFixed(1) }} dB
+                {{ masterDb >0 ? `+${masterDb.toFixed(1)}` : masterDb.toFixed(1) }} dB
               </span>
             </div>
 
@@ -520,7 +520,7 @@
               ? 'bg-cyan-700 hover:bg-cyan-600 text-white border-cyan-400 shadow-md shadow-cyan-950'
               : 'bg-red-700 hover:bg-red-600 text-white border-red-400 shadow-md shadow-red-950 animate-pulse'"
           >
-            {{ !ch2Low ? '🔇 Mantener Low Kill (-∞)' : '🚨 Activar 2do Bajo (Simular Error)' }}
+            {{ !ch2Low ? 'Mantener Low Kill (-∞)' : 'Activar 2do Bajo (Simular Error)' }}
           </button>
         </div>
 
@@ -534,16 +534,16 @@
           : 'bg-emerald-950/40 border-emerald-600 text-emerald-200'"
       >
         <div class="font-black text-sm uppercase flex items-center gap-2">
-          <span>{{ isMasterClipping ? '🚨 ALERTA ROJA EN FOH: DISTORSIÓN ARMÓNICA POR SATURACIÓN' : '✅ ESTRUCTURA DE GANANCIA PROFESIONAL CERTIFICADA' }}</span>
+          <span>{{ isMasterClipping ? 'ALERTA ROJA EN FOH: DISTORSIÓN ARMÓNICA POR SATURACIÓN' : 'ESTRUCTURA DE GANANCIA PROFESIONAL CERTIFICADA' }}</span>
         </div>
         <p v-if="!isMasterClipping" class="text-zinc-200">
-          <strong>Transición Limpia (Bass Swap Activo):</strong> Con solo 1 bajo activo en 12:00 (0 dB) y el segundo canal en Low Kill (-∞), los medios y agudos se suman sinérgicamente (+1.5 a +2.5 dB) mientras el rango de sub-graves (30–120 Hz) permanece bajo control absoluto. Con la perilla Master entre las <strong>12:00 (Unity)</strong> y las <strong>2:00 (+3.5 dB)</strong>, el Master se mantiene en <strong>+{{ masterDb.toFixed(1) }} dB</strong> (zona ámbar segura), entregando pegada contundente y protegiendo bobinas de subwoofers y etapas de potencia.
+          <strong>Transición Limpia (Bass Swap Activo):</strong>Con solo 1 bajo activo en 12:00 (0 dB) y el segundo canal en Low Kill (-∞), los medios y agudos se suman sinérgicamente (+1.5 a +2.5 dB) mientras el rango de sub-graves (30–120 Hz) permanece bajo control absoluto. Con la perilla Master entre las <strong>12:00 (Unity)</strong>y las <strong>2:00 (+3.5 dB)</strong>, el Master se mantiene en <strong>+{{ masterDb.toFixed(1) }} dB</strong> (zona ámbar segura), entregando pegada contundente y protegiendo bobinas de subwoofers y etapas de potencia.
         </p>
         <p v-else-if="ch1Low && ch2Low" class="text-zinc-200">
-          <strong>Error Crítico (2 Bajos Arriba Simultáneos):</strong> Al sonar dos bombos/bajos a la vez, se produce una suma incontrolada de hasta <strong>+6 dB en bajas frecuencias</strong>. Esto <strong>cuadruplica la demanda de potencia de pico</strong> en los amplificadores ($P = V^2 / R$), satura el bus Master a <strong>+{{ masterDb.toFixed(1) }} dB CLIP ROJO</strong>, y activa los limitadores del procesador, recalentando bobinas por compresión dinámica destructiva.
+          <strong>Error Crítico (2 Bajos Arriba Simultáneos):</strong>Al sonar dos bombos/bajos a la vez, se produce una suma incontrolada de hasta <strong>+6 dB en bajas frecuencias</strong>. Esto <strong>cuadruplica la demanda de potencia de pico</strong>en los amplificadores ($P = V^2 / R$), satura el bus Master a <strong>+{{ masterDb.toFixed(1) }} dB CLIP ROJO</strong>, y activa los limitadores del procesador, recalentando bobinas por compresión dinámica destructiva.
         </p>
         <p v-else class="text-zinc-200">
-          <strong>Error en FOH (Perilla Master Forzada &gt; 2:00):</strong> Aunque los canales individuales estén bien calibrados, girar la perilla Master más allá de las 2:00 sobreexcita los preamplificadores de salida del mixer, enviando señal recortada (onda cuadrada) a los amplificadores y quemando drivers de agudos.
+          <strong>Error en FOH (Perilla Master Forzada &gt; 2:00):</strong>Aunque los canales individuales estén bien calibrados, girar la perilla Master más allá de las 2:00 sobreexcita los preamplificadores de salida del mixer, enviando señal recortada (onda cuadrada) a los amplificadores y quemando drivers de agudos.
         </p>
       </div>
     </div>
@@ -605,14 +605,14 @@ const masterDb = computed(() => {
   } else if (masterPos.value === '2_OCLOCK') {
     return base + 2.5; // Empuje limpio a cabina (+2.5 dB)
   } else {
-    return base + 8.0; // Overdrive forzado (> 2:00)
+    return base + 8.0; // Overdrive forzado (>2:00)
   }
 });
 
 // Condiciones de Clip
-const ch1IsClipping = computed(() => ch1Db.value >= 12.0);
-const ch2IsClipping = computed(() => ch2Db.value >= 12.0);
-const isMasterClipping = computed(() => masterDb.value >= 7.5);
+const ch1IsClipping = computed(() =>ch1Db.value >= 12.0);
+const ch2IsClipping = computed(() =>ch2Db.value >= 12.0);
+const isMasterClipping = computed(() =>masterDb.value >= 7.5);
 
 // Función para obtener las clases CSS de cada segmento LED según su estado
 function getLedClass(currentDb: number, seg: { label: string; db: number; colorType: string }) {

@@ -5,7 +5,7 @@
 
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="text-xs font-mono font-black uppercase px-3 py-1 rounded-full bg-red-950/80 text-red-300 border border-red-700">
-          🛡️ Sesión Segura Anti-IDOR · JWT / Bcrypt
+           Sesión Segura Anti-IDOR · JWT / Bcrypt
         </span>
         <span class="text-xs font-mono text-zinc-400">VISTA 0 · AUTENTICACIÓN</span>
       </div>
@@ -21,7 +21,7 @@
 
       <!-- Alerta de Error de Autenticación -->
       <div v-if="loginError" class="p-3.5 bg-red-950/80 border-2 border-red-500 rounded-xl flex items-start gap-3 text-red-200 text-sm">
-        <span class="text-lg">⚠️</span>
+        <span class="text-lg"></span>
         <div class="flex-1">
           <p class="font-bold font-mono">{{ loginError }}</p>
         </div>
@@ -43,7 +43,7 @@
               placeholder="ejemplo@distorsioncl.cl"
               class="w-full bg-[#18181f] border-2 border-zinc-700 rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-red-500 font-mono transition"
             />
-            <span class="absolute left-3.5 top-3.5 text-zinc-400 text-sm">✉️</span>
+            <span class="absolute left-3.5 top-3.5 text-zinc-400 text-sm"></span>
           </div>
         </div>
 
@@ -60,7 +60,7 @@
               placeholder="••••••••••••"
               class="w-full bg-[#18181f] border-2 border-zinc-700 rounded-xl pl-11 pr-16 py-3 text-sm text-white placeholder:text-zinc-500 focus:outline-none focus:border-red-500 font-mono transition"
             />
-            <span class="absolute left-3.5 top-3.5 text-zinc-400 text-sm">🔒</span>
+            <span class="absolute left-3.5 top-3.5 text-zinc-400 text-sm"></span>
             <button
               type="button"
               @click="showPassword = !showPassword"
@@ -139,8 +139,8 @@
           </button>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-zinc-300 bg-[#0b0b0f] p-2.5 rounded-lg border border-zinc-800">
-          <div><span class="text-zinc-500">Correo:</span> mauricio.vega@distorsioncl.cl</div>
-          <div><span class="text-zinc-500">Clave:</span> password123</div>
+          <div><span class="text-zinc-500">Correo:</span>mauricio.vega@distorsioncl.cl</div>
+          <div><span class="text-zinc-500">Clave:</span>password123</div>
         </div>
       </div>
     </div>

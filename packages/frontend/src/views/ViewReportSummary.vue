@@ -73,7 +73,7 @@
           <div class="p-2.5 rounded-lg bg-[#10131d] border border-zinc-800/80 mb-2.5">
             <div class="flex items-center justify-between pb-1.5 border-b border-zinc-800 mb-2">
               <span class="text-[10px] font-mono font-bold text-white uppercase flex items-center gap-1">
-                <span>💰</span> Modalidad de Producción
+                <span></span>Modalidad de Producción
               </span>
               <div class="flex items-center gap-1 bg-black/50 p-0.5 rounded border border-zinc-800 text-[9px] font-mono">
                 <button
@@ -195,15 +195,15 @@
 
           <!-- Alerta Ley del Saco -->
           <div
-            v-if="loadLogistics.heavyItemsRequiringTwoPeople.length > 0"
+            v-if="loadLogistics.heavyItemsRequiringTwoPeople.length >0"
             class="p-2 rounded-lg bg-amber-950/40 border border-amber-700/60 text-amber-200 text-[9px]"
           >
             <div class="flex items-center gap-1 font-bold">
-              <span>⚠️</span>
+              <span></span>
               <span>Ley N° 20.949 (Ley del Saco):</span>
             </div>
             <p class="text-amber-300 text-[8.5px] mt-0.5">
-              {{ loadLogistics.heavyItemsRequiringTwoPeople.length === 1 ? '1 bulto > 25 kg requiere' : `${loadLogistics.heavyItemsRequiringTwoPeople.length} bultos > 25 kg requieren` }} manipulación entre 2 personas.
+              {{ loadLogistics.heavyItemsRequiringTwoPeople.length === 1 ? '1 bulto >25 kg requiere' : `${loadLogistics.heavyItemsRequiringTwoPeople.length} bultos >25 kg requieren` }} manipulación entre 2 personas.
             </p>
           </div>
           <div v-else class="p-2 rounded-lg bg-emerald-950/40 border border-emerald-700/60 text-emerald-200 text-[9px]">
@@ -214,7 +214,7 @@
         <!-- Indicador Rack Pasivo si aplica -->
         <div v-if="powerAmpSizing.hasPassiveUnits" class="p-2 rounded bg-indigo-950/40 border border-indigo-700/60 text-indigo-300 text-[9px] font-mono">
           <div class="font-bold flex items-center gap-1">
-            <span>🎛️</span>
+            <span></span>
             <span>Rack Potencias: {{ powerAmpSizing.totalAmplifiersCount }}x Amp (+{{ powerAmpSizing.totalAdditionalAcPowerWatts }}W AC)</span>
           </div>
         </div>
@@ -241,7 +241,7 @@
       <div class="lg:col-span-6 h-auto lg:h-full bg-[#0c0e15] border border-zinc-800/90 rounded-xl p-3 flex flex-col justify-between shadow-xl lg:overflow-y-auto">
         <div class="space-y-2.5">
           <div class="flex items-center gap-1.5 pb-1.5 border-b border-zinc-800">
-            <span class="text-base">📋</span>
+            <span class="text-base"></span>
             <h3 class="font-bold text-white uppercase tracking-wider text-[11px] font-mono flex items-center">
               Checklist & Despacho Oficial
               <InfoBadge
@@ -278,7 +278,7 @@
             @click="copyWhatsAppSummary"
             class="w-full py-1.5 px-3 rounded-lg bg-[#182030] hover:bg-[#202b40] border border-zinc-700 text-white font-mono font-bold text-[10px] transition flex items-center justify-center gap-1.5 cursor-pointer shadow-md"
           >
-            <span>📱</span>
+            <span></span>
             <span>{{ whatsappCopied ? '✓ ¡Copiado al Portapapeles!' : 'Copiar Resumen WhatsApp' }}</span>
           </button>
         </div>
@@ -305,7 +305,7 @@
       </div>
 
       <div class="relative bg-[#0c0f18] border-2 border-emerald-500 rounded-2xl max-w-md w-full p-6 text-center shadow-2xl space-y-4">
-        <div class="text-4xl">🎉</div>
+        <div class="text-4xl"></div>
         <h2 class="text-lg font-black uppercase tracking-wider text-white">
           ¡Planificación Completada con Éxito!
         </h2>
@@ -314,17 +314,17 @@
         </p>
         <button
           type="button"
-          @click="() => downloadPdf()"
+          @click="() =>downloadPdf()"
           class="w-full py-3 px-4 rounded-xl bg-red-600 hover:bg-red-500 text-white font-mono font-black text-xs uppercase tracking-wider transition cursor-pointer shadow-lg shadow-red-950/60"
         >
-          📄 Descargar Reporte PDF (Dual-Page)
+           Descargar Reporte PDF (Dual-Page)
         </button>
         <button
           type="button"
           @click="downloadCadPng"
           class="w-full py-2.5 px-4 rounded-xl bg-blue-700 hover:bg-blue-600 text-white font-mono font-bold text-xs uppercase tracking-wider transition cursor-pointer shadow-lg shadow-blue-950/60"
         >
-          🖼️ Descargar Plano 2D (PNG)
+           Descargar Plano 2D (PNG)
         </button>
         <div class="grid grid-cols-2 gap-2">
           <button
@@ -339,7 +339,7 @@
             @click="startAnotherEvent"
             class="w-full py-2 px-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-mono font-bold text-xs transition cursor-pointer"
           >
-            🔄 Calcular Otro Evento
+             Calcular Otro Evento
           </button>
         </div>
       </div>

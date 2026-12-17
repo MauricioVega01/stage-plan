@@ -37,7 +37,7 @@
         <span class="text-xs">{{ step.icon }}</span>
         <span>{{ step.shortLabel }}</span>
         <span
-          v-if="isStepCompleted(step.id) && currentStep !== step.id && currentStep > 0"
+          v-if="isStepCompleted(step.id) && currentStep !== step.id && currentStep >0"
           class="text-emerald-400 text-[10px] font-bold"
         >
           ✓
@@ -52,19 +52,19 @@
         :class="isApiOnline ? 'bg-emerald-950/60 border-emerald-700/60 text-emerald-300' : 'bg-zinc-900 border-zinc-700 text-zinc-400'"
         title="Estado de conexión con Backend Express"
       >
-        <span>{{ isApiOnline ? '🟢 API Online' : '🔴 Modo Local' }}</span>
+        <span>{{ isApiOnline ? 'API Online' : 'Modo Local' }}</span>
       </span>
       <button
-        v-if="currentStep > 0"
+        v-if="currentStep >0"
         type="button"
         @click="resetNewEvent"
         class="px-2 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-zinc-300 hover:text-white text-[10px] font-mono font-bold transition cursor-pointer"
         title="Limpiar datos del evento actual y comenzar uno nuevo"
       >
-        🗑️ Nuevo Evento
+         Nuevo Evento
       </button>
       <div
-        v-if="operator.isLogged && currentStep > 0"
+        v-if="operator.isLogged && currentStep >0"
         class="flex items-center gap-2 bg-[#10131d] border border-zinc-700/60 px-2.5 py-1 rounded-md text-[11px] font-mono"
       >
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>

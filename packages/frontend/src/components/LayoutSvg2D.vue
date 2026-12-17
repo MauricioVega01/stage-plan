@@ -30,7 +30,7 @@
       <!-- Medidas del Recinto + Botón Pantalla Completa -->
       <div class="flex items-center gap-2">
         <div class="text-[10px] text-zinc-300 font-mono bg-[#10131d] px-2.5 py-1 rounded border border-zinc-800 font-bold">
-          📏 {{ venueWidth }}m × {{ venueDepth }}m
+           {{ venueWidth }}m × {{ venueDepth }}m
         </div>
         <button
           type="button"
@@ -42,7 +42,7 @@
               : 'bg-[#10131d] hover:bg-zinc-800 text-cyan-300 border-zinc-700'
           "
         >
-          <span>{{ isFullscreen ? '✕ Salir' : '⛶ Pantalla Completa' }}</span>
+          <span>{{ isFullscreen ? '✕ Salir' : 'Pantalla Completa' }}</span>
         </button>
       </div>
     </div>
@@ -102,7 +102,7 @@
             rx="5"
           />
           <circle
-            v-for="(top, idx) in topPositions.filter((t) => t.isDelay)"
+            v-for="(top, idx) in topPositions.filter((t) =>t.isDelay)"
             :key="`heat-delay-${idx}`"
             :cx="top.x"
             :cy="top.y + 28"
@@ -215,7 +215,7 @@
         <!-- BANDA 1: TABLERO ELÉCTRICO SEC (ESQUINA SUPERIOR IZQUIERDA DESPEJADA) -->
         <g :transform="`translate(${boardPoint.x - 32}, ${boardPoint.y - 14})`">
           <rect width="64" height="28" fill="#450a0a" stroke="#dc2626" stroke-width="2" rx="4" />
-          <text x="32" y="11" fill="#fca5a5" font-size="7.5" font-weight="900" font-family="monospace" text-anchor="middle">⚡ 220V SEC</text>
+          <text x="32" y="11" fill="#fca5a5" font-size="7.5" font-weight="900" font-family="monospace" text-anchor="middle">220V SEC</text>
           <text x="32" y="21" fill="#fde047" font-size="6" font-weight="900" font-family="monospace" text-anchor="middle">
             L1 SUB / L2 TOP
           </text>
@@ -260,7 +260,7 @@
         </g>
 
         <!-- SUBWOOFERS A PISO EN MONO CLUSTER CENTRAL (BAJO LA CABINA CON SEPARACIÓN) -->
-        <g v-if="subPositions.length > 0">
+        <g v-if="subPositions.length >0">
           <rect
             :x="contentWidth / 2 + margin - (subPositions.length * 18 + 14)"
             :y="subsBaseY - 17"
@@ -369,7 +369,7 @@
               rx="4"
             />
             <text :x="zNode.x" :y="zNode.y - 1" fill="#ffffff" font-size="6.3" font-weight="900" font-family="monospace" text-anchor="middle">
-              🔌 {{ zNode.id }} ({{ zNode.ratingAmps }}A)
+               {{ zNode.id }} ({{ zNode.ratingAmps }}A)
             </text>
             <text :x="zNode.x" :y="zNode.y + 7.5" fill="#d1fae5" font-size="5.4" font-weight="800" font-family="monospace" text-anchor="middle">
               {{ zNode.usedSockets }}/{{ zNode.totalSockets }} bocas · {{ zNode.loadWatts }}W
@@ -539,7 +539,7 @@
         <span class="text-zinc-200 font-bold">Cable de Poder (IEC)</span>
       </div>
       <div class="flex items-center space-x-2 bg-[#141418] p-2 rounded-lg border border-zinc-800">
-        <span class="w-3.5 h-3.5 rounded-full border border-sky-400 bg-sky-950 flex items-center justify-center text-[9px] text-sky-300 font-bold">📍</span>
+        <span class="w-3.5 h-3.5 rounded-full border border-sky-400 bg-sky-950 flex items-center justify-center text-[9px] text-sky-300 font-bold"></span>
         <span class="text-zinc-200 font-bold truncate">Postes Guía (SEC)</span>
       </div>
     </div>
@@ -547,13 +547,13 @@
     <!-- Guía Rápida de Montaje para Operario en Terreno -->
     <div class="bg-[#0d1017] border border-zinc-800/90 rounded-lg p-3 text-[11px] font-mono text-zinc-300 space-y-1.5">
       <div class="text-amber-400 font-bold uppercase tracking-wider text-[10px]">
-        🛠️ Guía Rápida de Montaje en Terreno (4 Pasos)
+         Guía Rápida de Montaje en Terreno (4 Pasos)
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-[10.5px]">
-        <div><span class="text-red-400 font-bold">1.</span> Ubica el <strong>Tablero / Generador (⚡)</strong> y tira <strong>L1 (Rojo)</strong> directo a <strong>Sub Bajos</strong>.</div>
-        <div><span class="text-amber-400 font-bold">2.</span> Tira <strong>L2 (Amarillo)</strong> hacia <strong>Cajas Top y Cabina DJ</strong> (línea separada).</div>
-        <div><span class="text-emerald-400 font-bold">3.</span> Usa <strong>Alargador Extensión</strong> para tramos largos, <strong>Zapatillas (Z1..Z)</strong> en el punto y <strong>Cables de Poder (IEC/PowerCON)</strong> a cada Sub Bajo y Caja Top.</div>
-        <div><span class="text-cyan-400 font-bold">4.</span> Tira <strong>Audio XLR (Celeste)</strong> separado de la fuerza para evitar zumbido (hum).</div>
+        <div><span class="text-red-400 font-bold">1.</span>Ubica el <strong>Tablero / Generador ()</strong>y tira <strong>L1 (Rojo)</strong>directo a <strong>Sub Bajos</strong>.</div>
+        <div><span class="text-amber-400 font-bold">2.</span>Tira <strong>L2 (Amarillo)</strong>hacia <strong>Cajas Top y Cabina DJ</strong> (línea separada).</div>
+        <div><span class="text-emerald-400 font-bold">3.</span>Usa <strong>Alargador Extensión</strong>para tramos largos, <strong>Zapatillas (Z1..Z)</strong>en el punto y <strong>Cables de Poder (IEC/PowerCON)</strong>a cada Sub Bajo y Caja Top.</div>
+        <div><span class="text-cyan-400 font-bold">4.</span>Tira <strong>Audio XLR (Celeste)</strong>separado de la fuerza para evitar zumbido (hum).</div>
       </div>
     </div>
   </div>
@@ -597,7 +597,7 @@ const props = withDefaults(
     topsSystemType: 'ACTIVE',
     subsSystemType: 'ACTIVE',
     temperatureCelsius: 20,
-    rosterNodes: () => [],
+    rosterNodes: () =>[],
     powerPlan: null,
     lightingAnalysis: null,
     initialLayer: 'AUDIO_ARCH',
@@ -608,7 +608,7 @@ const isFullscreen = ref(false);
 const activeLayer = ref<CadLayerId>(props.initialLayer || 'AUDIO_ARCH');
 
 watch(
-  () => props.initialLayer,
+  () =>props.initialLayer,
   (newVal) => {
     if (newVal) {
       activeLayer.value = newVal;
@@ -617,23 +617,23 @@ watch(
 );
 
 const layerOptions = [
-  { id: 'AUDIO_ARCH' as const, icon: '📐', label: 'Arquitectura & Audio' },
-  { id: 'ACOUSTIC_SPL' as const, icon: '🎯', label: 'Cobertura SPL' },
-  { id: 'POWER_SEC' as const, icon: '⚡', label: 'Fuerza SEC L1/L2' },
-  { id: 'SIGNAL' as const, icon: '🎛️', label: 'Señal Audio XLR' },
-  { id: 'ALL' as const, icon: '👁️', label: 'Vista Completa' },
+  { id: 'AUDIO_ARCH'as const, icon: '', label: 'Arquitectura & Audio' },
+  { id: 'ACOUSTIC_SPL'as const, icon: '', label: 'Cobertura SPL' },
+  { id: 'POWER_SEC'as const, icon: '', label: 'Fuerza SEC L1/L2' },
+  { id: 'SIGNAL'as const, icon: '', label: 'Señal Audio XLR' },
+  { id: 'ALL'as const, icon: '', label: 'Vista Completa' },
 ];
 
 function setLayer(id: CadLayerId) {
   activeLayer.value = id;
 }
 
-const showHeatmap = computed(() => activeLayer.value === 'ACOUSTIC_SPL' || activeLayer.value === 'ALL');
-const showPowerCables = computed(() => activeLayer.value === 'POWER_SEC' || activeLayer.value === 'ALL');
-const showPowerStrips = computed(() => activeLayer.value === 'POWER_SEC' || activeLayer.value === 'ALL');
-const showAudioSignal = computed(() => activeLayer.value === 'SIGNAL' || activeLayer.value === 'ALL');
-const showDmxCables = computed(() => activeLayer.value === 'SIGNAL' || activeLayer.value === 'ALL');
-const showCornerGuides = computed(() => activeLayer.value === 'POWER_SEC' || activeLayer.value === 'ALL');
+const showHeatmap = computed(() =>activeLayer.value === 'ACOUSTIC_SPL' || activeLayer.value === 'ALL');
+const showPowerCables = computed(() =>activeLayer.value === 'POWER_SEC' || activeLayer.value === 'ALL');
+const showPowerStrips = computed(() =>activeLayer.value === 'POWER_SEC' || activeLayer.value === 'ALL');
+const showAudioSignal = computed(() =>activeLayer.value === 'SIGNAL' || activeLayer.value === 'ALL');
+const showDmxCables = computed(() =>activeLayer.value === 'SIGNAL' || activeLayer.value === 'ALL');
+const showCornerGuides = computed(() =>activeLayer.value === 'POWER_SEC' || activeLayer.value === 'ALL');
 
 // -------------------------------------------------------------
 // RELACIÓN DE ASPECTO Y ESCALA PROPORCIONAL AL RECINTO REAL
@@ -650,17 +650,17 @@ const viewBoxHeight = computed(() => {
   return Math.round(viewBoxWidth * clampedRatio);
 });
 
-const contentWidth = computed(() => viewBoxWidth - margin * 2);
-const contentHeight = computed(() => viewBoxHeight.value - margin * 2);
+const contentWidth = computed(() =>viewBoxWidth - margin * 2);
+const contentHeight = computed(() =>viewBoxHeight.value - margin * 2);
 
 // Puntos clave de referencia en el escenario
 const boardPoint = computed(() => ({ x: margin + 40, y: margin + 46 }));
 const boothPoint = computed(() => ({ x: contentWidth.value / 2 + margin, y: margin + 46 }));
-const subsBaseY = computed(() => margin + 112);
+const subsBaseY = computed(() =>margin + 112);
 
-const powerStrips = computed(() => props.powerPlan?.powerStrips ?? []);
-const hasLighting = computed(() => (props.lightingAnalysis?.totalFixtureUnits ?? 0) > 0);
-const dmxCablesCount = computed(() => props.lightingAnalysis?.totalDmxCablesCount ?? 0);
+const powerStrips = computed(() =>props.powerPlan?.powerStrips ?? []);
+const hasLighting = computed(() => (props.lightingAnalysis?.totalFixtureUnits ?? 0) >0);
+const dmxCablesCount = computed(() =>props.lightingAnalysis?.totalDmxCablesCount ?? 0);
 
 const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
 
@@ -668,8 +668,8 @@ const LETTERS = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J'];
 // POSICIONES DE SUBWOOFERS (CLUSTER CENTRAL A PISO)
 // -------------------------------------------------------------
 const subPositions = computed(() => {
-  const customSubs = (props.rosterNodes || []).filter((n) => n.category === 'sub_bass');
-  const count = customSubs.length > 0 ? customSubs.length : props.subsCount || 0;
+  const customSubs = (props.rosterNodes || []).filter((n) =>n.category === 'sub_bass');
+  const count = customSubs.length >0 ? customSubs.length : props.subsCount || 0;
   if (count <= 0) return [];
 
   const positions = [];
@@ -695,8 +695,8 @@ const subPositions = computed(() => {
 // POSICIONES DE CAJAS TOPS (PA FRONTAL A Y B + TORRES DE DELAY)
 // -------------------------------------------------------------
 const topPositions = computed(() => {
-  const customTops = (props.rosterNodes || []).filter((n) => n.category === 'top_box');
-  const count = customTops.length > 0 ? customTops.length : props.topsCount || 0;
+  const customTops = (props.rosterNodes || []).filter((n) =>n.category === 'top_box');
+  const count = customTops.length >0 ? customTops.length : props.topsCount || 0;
   if (count <= 0) return [];
 
   const depth = Math.max(8, props.venueDepth || 16);
@@ -752,8 +752,8 @@ const topPositions = computed(() => {
 
 // Anillos de retraso para torres de delay
 const delayRings = computed(() => {
-  const customTops = (props.rosterNodes || []).filter((n) => n.category === 'top_box');
-  const count = customTops.length > 0 ? customTops.length : props.topsCount || 0;
+  const customTops = (props.rosterNodes || []).filter((n) =>n.category === 'top_box');
+  const count = customTops.length >0 ? customTops.length : props.topsCount || 0;
   if (count <= 2) return [];
 
   const depth = Math.max(8, props.venueDepth || 16);
@@ -828,28 +828,28 @@ const lightingZoneNodes = computed(() => {
   return zones.map((z) => {
     let x = cx;
     let y = margin + 175;
-    let icon = '💡';
+    let icon = '';
     let shortTitle = 'LUCES';
 
     if (z.zone === 'TRUSS_LEFT') {
       x = margin + 55;
       y = margin + 175;
-      icon = '💡';
+      icon = '';
       shortTitle = 'TRUSS IZQ';
     } else if (z.zone === 'TRUSS_RIGHT') {
       x = contentWidth.value + margin - 55;
       y = margin + 175;
-      icon = '💡';
+      icon = '';
       shortTitle = 'TRUSS DER';
     } else if (z.zone === 'CENTER_BOOTH') {
       x = cx - 110;
       y = margin + 46;
-      icon = '✨';
+      icon = '';
       shortTitle = 'FRENTE DJ';
     } else if (z.zone === 'FLOOR') {
       x = cx - 85;
       y = subsBaseY.value + 42;
-      icon = '🌫️';
+      icon = '';
       shortTitle = z.hasThermalLoad ? 'HUMO/FX' : 'PISO FX';
     }
 
@@ -894,7 +894,7 @@ const cornerGuidePosts = computed<CornerGuidePost[]>(() => {
     y: topRailY,
     labelX: margin + 40,
     labelY: topRailY + 16,
-    label: '📍 POSTE GUÍA 1',
+    label: 'POSTE GUÍA 1',
     type: 'POSTE_ESQUINA',
     description: 'Poste Guía Pasacables Esquinero Izquierdo (Radio Curvatura SEC RIC 10)',
   });
@@ -906,13 +906,13 @@ const cornerGuidePosts = computed<CornerGuidePost[]>(() => {
     y: topRailY,
     labelX: W + margin - 55,
     labelY: topRailY + 16,
-    label: '📍 POSTE GUÍA 2',
+    label: 'POSTE GUÍA 2',
     type: 'POSTE_ESQUINA',
     description: 'Poste Guía Pasacables Esquinero Derecho (Radio Curvatura SEC RIC 10)',
   });
 
   // 3. Esquinas Laterales para Torres de Delay (si aplican) o retorno de fondo
-  const hasDelay = topPositions.value.some((t) => t.isDelay);
+  const hasDelay = topPositions.value.some((t) =>t.isDelay);
   if (hasDelay) {
     list.push({
       id: 'post-lat-l',
@@ -920,7 +920,7 @@ const cornerGuidePosts = computed<CornerGuidePost[]>(() => {
       y: margin + H * 0.46,
       labelX: margin + 35,
       labelY: margin + H * 0.46 - 8,
-      label: '📍 GUÍA DELAY IZQ',
+      label: 'GUÍA DELAY IZQ',
       type: 'PASACABLES_CODO',
       description: 'Pasacables Codo Esquinero 90° Lateral Izquierdo',
     });
@@ -930,7 +930,7 @@ const cornerGuidePosts = computed<CornerGuidePost[]>(() => {
       y: margin + H * 0.46,
       labelX: W + margin - 35,
       labelY: margin + H * 0.46 - 8,
-      label: '📍 GUÍA DELAY DER',
+      label: 'GUÍA DELAY DER',
       type: 'PASACABLES_CODO',
       description: 'Pasacables Codo Esquinero 90° Lateral Derecho',
     });
@@ -962,8 +962,8 @@ const powerCablePaths = computed(() => {
   const topPowerRailY = margin + 8;
 
   // 1. Troncal L2 hacia Cabina DJ (Z1)
-  const boothExt = exts.find((e) => e.zone === 'DJ_BOOTH');
-  const zBooth = powerStripNodes.value.find((z) => z.zone === 'DJ_BOOTH');
+  const boothExt = exts.find((e) =>e.zone === 'DJ_BOOTH');
+  const zBooth = powerStripNodes.value.find((z) =>z.zone === 'DJ_BOOTH');
   if (boothExt && zBooth) {
     paths.push({
       id: 'pwr-booth',
@@ -978,8 +978,8 @@ const powerCablePaths = computed(() => {
   }
 
   // 2. Troncal L1 hacia Cluster de Subs (Z2)
-  const subExt = exts.find((e) => e.zone === 'SUB_CLUSTER');
-  const zSub = powerStripNodes.value.find((z) => z.zone === 'SUB_CLUSTER');
+  const subExt = exts.find((e) =>e.zone === 'SUB_CLUSTER');
+  const zSub = powerStripNodes.value.find((z) =>z.zone === 'SUB_CLUSTER');
   if (subExt && zSub) {
     paths.push({
       id: 'pwr-sub',
@@ -996,7 +996,7 @@ const powerCablePaths = computed(() => {
   // 3. Alimentación Tops Activos
   for (const top of topPositions.value) {
     if (top.systemType !== 'ACTIVE') continue;
-    const ext = exts.find((e) => e.to.includes(top.tag));
+    const ext = exts.find((e) =>e.to.includes(top.tag));
     if (!top.isDelay) {
       if (top.isLeft) {
         paths.push({
@@ -1040,8 +1040,8 @@ const powerCablePaths = computed(() => {
   }
 
   // 4. Troncales Línea 3 hacia Iluminación
-  const l3Exts = exts.filter((e) => e.line === 'LINE_3_LIGHTING_FX');
-  const zLights = powerStripNodes.value.filter((z) => z.line === 'LINE_3_LIGHTING_FX');
+  const l3Exts = exts.filter((e) =>e.line === 'LINE_3_LIGHTING_FX');
+  const zLights = powerStripNodes.value.filter((z) =>z.line === 'LINE_3_LIGHTING_FX');
   l3Exts.forEach((ext, idx) => {
     const zTarget = zLights[idx] || zLights[0];
     if (!zTarget) return;
@@ -1103,12 +1103,12 @@ const dmxPaths = computed(() => {
 
   const startX = boothPoint.value.x + 51;
   const startY = boothPoint.value.y + 18;
-  const dmxZones = lightingZoneNodes.value.filter((z) => z.dmxCount > 0);
+  const dmxZones = lightingZoneNodes.value.filter((z) =>z.dmxCount >0);
   const paths: Array<{ id: string; points: string; labelX: number; labelY: number; label: string }> = [];
 
   if (analysis.needsDmxSplitter) {
     for (const lz of dmxZones) {
-      const trunkRun = analysis.dmxRuns.find((r) => r.zone === lz.zone && r.kind === 'TRUNK');
+      const trunkRun = analysis.dmxRuns.find((r) =>r.zone === lz.zone && r.kind === 'TRUNK');
       const len = trunkRun?.lengthMeters ?? 5;
       paths.push({
         id: `dmx-split-${lz.zone}`,
@@ -1122,7 +1122,7 @@ const dmxPaths = computed(() => {
     let prevX = startX;
     let prevY = startY;
     for (const lz of dmxZones) {
-      const trunkRun = analysis.dmxRuns.find((r) => r.zone === lz.zone && r.kind === 'TRUNK');
+      const trunkRun = analysis.dmxRuns.find((r) =>r.zone === lz.zone && r.kind === 'TRUNK');
       const len = trunkRun?.lengthMeters ?? 5;
       paths.push({
         id: `dmx-chain-${lz.zone}`,

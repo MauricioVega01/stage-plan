@@ -25,8 +25,8 @@
           @click="showMixerModal = true"
           class="px-2.5 py-1 rounded-md bg-red-600/20 hover:bg-red-600/30 border border-red-500/50 text-red-300 font-bold transition flex items-center gap-1 cursor-pointer text-[10px] font-mono"
         >
-          <span>🎛️</span>
-          <span class="hidden sm:inline">Mixer</span> DJM
+          <span></span>
+          <span class="hidden sm:inline">Mixer</span>DJM
         </button>
 
         <button
@@ -34,7 +34,7 @@
           @click="showPlanBModal = true"
           class="px-2.5 py-1 rounded-md bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/50 text-amber-300 font-bold transition flex items-center gap-1 cursor-pointer text-[10px] font-mono"
         >
-          <span>🚨</span>
+          <span></span>
           <span>Plan B</span>
         </button>
 
@@ -44,7 +44,7 @@
           class="px-2 py-1 rounded-md bg-sky-950 hover:bg-sky-900 border border-sky-700 text-sky-300 font-bold transition cursor-pointer text-[10px] font-mono"
           title="Ver Guía de Postes y Curvatura SEC RIC 10"
         >
-          📍 RIC 10
+           RIC 10
         </button>
       </div>
     </div>
@@ -85,7 +85,7 @@
       <div class="bg-[#0c0e15] border-2 border-red-600/80 rounded-2xl max-w-4xl w-full p-2.5 sm:p-3 shadow-2xl space-y-1.5 font-mono my-auto">
         <div class="flex items-center justify-between border-b border-zinc-800 pb-1">
           <div class="flex items-center gap-2">
-            <span class="text-sm">🎛️</span>
+            <span class="text-sm"></span>
             <h3 class="text-xs font-black uppercase text-white tracking-wider">
               Simulador Hardware Pioneer DJM · Gain Staging & Vúmetros
             </h3>
@@ -112,7 +112,7 @@
       <div class="bg-[#0c0e15] border-2 border-amber-600/80 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto p-4 sm:p-5 shadow-2xl space-y-3 font-mono">
         <div class="flex items-center justify-between border-b border-zinc-800 pb-2">
           <div class="flex items-center gap-2">
-            <span class="text-lg">🚨</span>
+            <span class="text-lg"></span>
             <h3 class="text-xs font-black uppercase text-white tracking-wider">
               Simulador "Plan B" ante Falla en Plena Fiesta (HU08 / CU-07)
             </h3>
@@ -169,7 +169,7 @@
       <div class="bg-[#0b1018] border-2 border-sky-600 rounded-2xl max-w-2xl w-full p-4 sm:p-5 shadow-2xl space-y-3 font-mono">
         <div class="flex items-center justify-between border-b border-sky-900 pb-2">
           <h3 class="text-xs font-black uppercase text-sky-400 tracking-wider flex items-center gap-1.5">
-            <span>📍</span>
+            <span></span>
             <span>Soportes de Esquina y Radio de Curvatura (SEC RIC N° 10)</span>
           </h3>
           <button
@@ -182,7 +182,7 @@
 
         <div class="text-zinc-300 text-xs space-y-2.5 leading-relaxed">
           <p>
-            En eventos profesionales, en las esquinas y aristas del trazado perimetral se instalan <strong>Postes Guía Pasacables (Tótems de amarre)</strong> si el tendido va perimetral elevado, o <strong>Pasacables Esquineros a 90° (Codos pasacables)</strong> si va por el suelo. Sirven para dar el radio de doblez suave al cable, evitando que quede tirante o expuesto a machacamiento.
+            En eventos profesionales, en las esquinas y aristas del trazado perimetral se instalan <strong>Postes Guía Pasacables (Tótems de amarre)</strong>si el tendido va perimetral elevado, o <strong>Pasacables Esquineros a 90° (Codos pasacables)</strong>si va por el suelo. Sirven para dar el radio de doblez suave al cable, evitando que quede tirante o expuesto a machacamiento.
           </p>
           <div class="p-2.5 bg-sky-950/60 border border-sky-800 rounded-lg text-sky-200 text-[11px]">
             <strong>Exigencia SEC RIC N° 10 (Radio de Curvatura R ≥ 6d):</strong>
@@ -218,10 +218,10 @@ const showPlanBModal = ref(false);
 const showSecModal = ref(false);
 
 const contingencyScenarios: Record<ContingencyScenario, string> = {
-  GENERATOR_FAIL_TO_10A: '⚡ Murió Generador → Respaldo 10A Domicilio',
-  TOP_BOX_FAILURE: '🔊 Murió 1 Caja Top en Vivo',
-  SUB_FAILURE: '🎛️ Falla de Subwoofer en Vivo',
-  LIGHTING_BREAKER_TRIP: '🔥 Disparo Térmico Línea Iluminación',
+  GENERATOR_FAIL_TO_10A: 'Murió Generador → Respaldo 10A Domicilio',
+  TOP_BOX_FAILURE: 'Murió 1 Caja Top en Vivo',
+  SUB_FAILURE: 'Falla de Subwoofer en Vivo',
+  LIGHTING_BREAKER_TRIP: 'Disparo Térmico Línea Iluminación',
 };
 
 // ----------------------------------------------------------------------------

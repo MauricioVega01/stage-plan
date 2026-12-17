@@ -7,7 +7,7 @@
         <div class="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
         <div class="flex items-center justify-between border-b border-zinc-800/80 pb-1.5">
           <div class="flex items-center gap-1.5">
-            <span class="text-xs">🔊</span>
+            <span class="text-xs"></span>
             <h3 class="text-[11px] font-black tracking-wider text-white uppercase font-mono">
               Cajas Acústicas Medios/Agudos (Tops)
             </h3>
@@ -17,7 +17,7 @@
             @click="addTopBatch"
             class="px-2 py-0.5 rounded bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 font-mono text-[10px] font-bold transition flex items-center gap-1 cursor-pointer"
           >
-            <span>+</span> Agregar Lote
+            <span>+</span>Agregar Lote
           </button>
         </div>
 
@@ -54,18 +54,18 @@
                 @change="resetValidation"
                 class="bg-zinc-900 border border-zinc-700/80 rounded-md px-1.5 h-7 text-white font-bold text-[10px] cursor-pointer"
               >
-                <option value="ACTIVE">⚡ Activa</option>
-                <option value="PASSIVE">🔌 Pasiva</option>
+                <option value="ACTIVE">Activa</option>
+                <option value="PASSIVE">Pasiva</option>
               </select>
             </div>
 
             <!-- Modelo / Cono + Preset Rápido -->
             <div class="col-span-6 sm:col-span-4 space-y-1">
               <select
-                @change="(e) => applySpeakerPreset(batch, (e.target as HTMLSelectElement).value, 'top', e.target as HTMLSelectElement)"
+                @change="(e) =>applySpeakerPreset(batch, (e.target as HTMLSelectElement).value, 'top', e.target as HTMLSelectElement)"
                 class="w-full bg-zinc-950 border border-blue-900/50 rounded px-1.5 h-5 text-[9px] text-blue-300 font-bold cursor-pointer focus:outline-none focus:border-blue-500"
               >
-                <option value="">⚡ Plantilla rápida Top…</option>
+                <option value="">Plantilla rápida Top…</option>
                 <option value="top12_500">Top 12" · 500W RMS / 1000W Peak</option>
                 <option value="top15_800">Top 15" · 800W RMS / 1600W Peak</option>
                 <option value="line_array_1000">Line Array · 1000W RMS / 2000W Peak</option>
@@ -105,7 +105,7 @@
             <!-- Eliminar Lote -->
             <div class="col-span-1 text-right">
               <button
-                v-if="topBatches.length > 1"
+                v-if="topBatches.length >1"
                 type="button"
                 @click="removeTopBatch(idx)"
                 class="text-zinc-500 hover:text-red-400 font-bold px-1 text-xs cursor-pointer"
@@ -119,7 +119,7 @@
 
         <!-- Telemetría Tops -->
         <div class="flex items-center justify-between text-[10px] font-mono text-zinc-400 pt-1 border-t border-zinc-800/60">
-          <span>Total Tops: <strong class="text-white">{{ totalTopsCount }}</strong> cajas</span>
+          <span>Total Tops: <strong class="text-white">{{ totalTopsCount }}</strong>cajas</span>
           <span>Potencia: <strong class="text-blue-400">{{ totalTopsRmsWatts }}W RMS</strong> / {{ totalTopsPeakWatts }}W Peak</span>
         </div>
       </div>
@@ -129,7 +129,7 @@
         <div class="absolute top-0 left-0 w-1 h-full bg-amber-500"></div>
         <div class="flex items-center justify-between border-b border-zinc-800/80 pb-1.5">
           <div class="flex items-center gap-1.5">
-            <span class="text-xs">🎛️</span>
+            <span class="text-xs"></span>
             <h3 class="text-[11px] font-black tracking-wider text-white uppercase font-mono">
               Subwoofers / Graves (Subs)
             </h3>
@@ -139,7 +139,7 @@
             @click="addSubBatch"
             class="px-2 py-0.5 rounded bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-300 font-mono text-[10px] font-bold transition flex items-center gap-1 cursor-pointer"
           >
-            <span>+</span> Agregar Lote
+            <span>+</span>Agregar Lote
           </button>
         </div>
 
@@ -176,18 +176,18 @@
                 @change="resetValidation"
                 class="bg-zinc-900 border border-zinc-700/80 rounded-md px-1.5 h-7 text-white font-bold text-[10px] cursor-pointer"
               >
-                <option value="ACTIVE">⚡ Activo</option>
-                <option value="PASSIVE">🔌 Pasivo</option>
+                <option value="ACTIVE">Activo</option>
+                <option value="PASSIVE">Pasivo</option>
               </select>
             </div>
 
             <!-- Modelo / Cono + Preset Rápido -->
             <div class="col-span-7 sm:col-span-5 space-y-1">
               <select
-                @change="(e) => applySpeakerPreset(batch, (e.target as HTMLSelectElement).value, 'sub', e.target as HTMLSelectElement)"
+                @change="(e) =>applySpeakerPreset(batch, (e.target as HTMLSelectElement).value, 'sub', e.target as HTMLSelectElement)"
                 class="w-full bg-zinc-950 border border-amber-900/50 rounded px-1.5 h-5 text-[9px] text-amber-300 font-bold cursor-pointer focus:outline-none focus:border-amber-500"
               >
-                <option value="">⚡ Plantilla rápida Sub…</option>
+                <option value="">Plantilla rápida Sub…</option>
                 <option value="sub15_600">Sub 15" · 600W RMS / 1200W Peak</option>
                 <option value="sub18_800">Sub 18" · 800W RMS / 1600W Peak</option>
                 <option value="sub18_1000">Sub 18" Pro · 1000W RMS / 2000W Peak</option>
@@ -228,7 +228,7 @@
             <!-- Eliminar Lote -->
             <div class="col-span-1 text-right">
               <button
-                v-if="subBatches.length > 1"
+                v-if="subBatches.length >1"
                 type="button"
                 @click="removeSubBatch(idx)"
                 class="text-zinc-500 hover:text-red-400 font-bold px-1 text-xs cursor-pointer"
@@ -242,7 +242,7 @@
 
         <!-- Telemetría Subs -->
         <div class="flex items-center justify-between text-[10px] font-mono text-zinc-400 pt-1 border-t border-zinc-800/60">
-          <span>Total Subs: <strong class="text-white">{{ totalSubsCount }}</strong> bajos</span>
+          <span>Total Subs: <strong class="text-white">{{ totalSubsCount }}</strong>bajos</span>
           <span>Potencia: <strong class="text-amber-400">{{ totalSubsRmsWatts }}W RMS</strong> / {{ totalSubsPeakWatts }}W Peak</span>
         </div>
       </div>
@@ -255,7 +255,7 @@
         <div class="absolute top-0 left-0 w-1 h-full bg-indigo-500"></div>
         <div class="flex items-center justify-between border-b border-indigo-800/60 pb-1">
           <div class="flex items-center gap-1.5">
-            <span class="text-xs">⚡🎛️</span>
+            <span class="text-xs"></span>
             <h3 class="text-[11px] font-black tracking-wider text-indigo-300 uppercase font-mono">
               Rack de Potencias Sugerido (Cajas Pasivas)
             </h3>
@@ -286,7 +286,7 @@
       <div class="cockpit-card p-2.5 sm:p-3 shadow-xl grid grid-cols-1 gap-2.5 font-mono text-[10px] border border-zinc-800/90">
         <div v-if="hasPassiveSpeakers" class="bg-[#10131d] p-2 rounded-lg border border-zinc-800">
           <span class="text-zinc-400 font-bold uppercase text-[8.5px] flex items-center mb-1">
-            🔌 Modo Cableado Speakon & Impedancia
+             Modo Cableado Speakon & Impedancia
             <InfoBadge
               title="Cableado Speakon & Impedancia"
               simpleExplanation="Define si las cajas pasivas van en canales separados (8 Ω) o en paralelo (4 Ω) para evitar sobrecargar el amplificador."
@@ -336,9 +336,9 @@
               @change="resetValidation"
               class="w-full cockpit-input cursor-pointer font-bold"
             >
-              <option value="GRID_220V">🔌 Red Eléctrica 220V Fija (Enchufe Domiciliario / Comercial)</option>
-              <option value="GENERATOR_WATTS">⚡ Generador a Gasolina (Potencia en Watts)</option>
-              <option value="GENERATOR_KVA">🏭 Generador Diésel / Industrial (Potencia en kVA)</option>
+              <option value="GRID_220V">Red Eléctrica 220V Fija (Enchufe Domiciliario / Comercial)</option>
+              <option value="GENERATOR_WATTS">Generador a Gasolina (Potencia en Watts)</option>
+              <option value="GENERATOR_KVA">Generador Diésel / Industrial (Potencia en kVA)</option>
             </select>
           </div>
 
@@ -365,9 +365,9 @@
                 @change="resetValidation"
                 class="w-full cockpit-input font-bold cursor-pointer"
               >
-                <option value="MAX_TECHNO_1_3">🔥 Techno / Drop Máximo</option>
-                <option value="STANDARD_CLUB_1_5">🎵 Club Estándar</option>
-                <option value="MODERATE_1_8">🍸 Moderado / Cóctel</option>
+                <option value="MAX_TECHNO_1_3">Techno / Drop Máximo</option>
+                <option value="STANDARD_CLUB_1_5">Club Estándar</option>
+                <option value="MODERATE_1_8">Moderado / Cóctel</option>
               </select>
             </div>
           </div>
@@ -392,8 +392,8 @@
                   @change="resetValidation"
                   class="w-full cockpit-input font-bold cursor-pointer"
                 >
-                  <option value="MAX_TECHNO_1_3">🔥 Techno / Drop Máximo</option>
-                  <option value="STANDARD_CLUB_1_5">🎵 Club Estándar</option>
+                  <option value="MAX_TECHNO_1_3">Techno / Drop Máximo</option>
+                  <option value="STANDARD_CLUB_1_5">Club Estándar</option>
                 </select>
               </div>
             </div>
@@ -483,12 +483,12 @@
             </div>
             <div class="bg-[#0b0d14] border border-zinc-800/80 rounded px-1.5 py-1">
               <span class="text-zinc-500 block text-[7.5px] uppercase">Protección SEC</span>
-              <strong class="text-amber-300">{{ ((powerFeasibility.totalSystemDemandWatts || 0) / 220) > 12 ? '20A' : '16A' }} Curva C</strong>
+              <strong class="text-amber-300">{{ ((powerFeasibility.totalSystemDemandWatts || 0) / 220) >12 ? '20A' : '16A' }} Curva C</strong>
               <span class="text-zinc-500"> + Dif. 30mA</span>
             </div>
             <div class="bg-[#0b0d14] border border-zinc-800/80 rounded px-1.5 py-1">
               <span class="text-zinc-500 block text-[7.5px] uppercase">Alargador Mín.</span>
-              <strong class="text-emerald-300">{{ ((powerFeasibility.totalSystemDemandWatts || 0) / 220) > 14 ? '3×4.0 mm²' : '3×2.5 mm²' }}</strong>
+              <strong class="text-emerald-300">{{ ((powerFeasibility.totalSystemDemandWatts || 0) / 220) >14 ? '3×4.0 mm²' : '3×2.5 mm²' }}</strong>
             </div>
           </div>
         </div>
@@ -497,7 +497,7 @@
       <!-- Resumen Diagnóstico SEC -->
       <div class="p-2.5 rounded-lg bg-[#10131d] border border-zinc-800/80 space-y-1 text-[10px] mt-2">
         <div class="flex items-center gap-1.5 text-zinc-300 font-bold">
-          <span>⚡</span>
+          <span></span>
           <span>Diagnóstico Eléctrico SEC:</span>
         </div>
         <p class="text-zinc-400 leading-snug">
@@ -557,31 +557,31 @@ function applySpeakerPreset(batch: any, key: string, _kind: 'top' | 'sub', selec
 }
 
 const hasPassiveSpeakers = computed(() =>
-  [...topBatches.value, ...subBatches.value].some((b) => b.systemType === 'PASSIVE')
+  [...topBatches.value, ...subBatches.value].some((b) =>b.systemType === 'PASSIVE')
 );
 
 const isOverloadOrCritical = computed(() => {
   const st = String(powerFeasibility.value.status || '');
-  return st.includes('CRITICAL') || st.includes('TRIP') || powerAlertLevel.value === 'CRITICAL' || loadPercentage.value > 95;
+  return st.includes('CRITICAL') || st.includes('TRIP') || powerAlertLevel.value === 'CRITICAL' || loadPercentage.value >95;
 });
 
 const isWarningOrHighLoad = computed(() => {
   if (isOverloadOrCritical.value) return false;
   const st = String(powerFeasibility.value.status || '');
-  return st.includes('WARNING') || loadPercentage.value > 80;
+  return st.includes('WARNING') || loadPercentage.value >80;
 });
 
 const statusLabelEs = computed(() => {
   const st = String(powerFeasibility.value.status || '');
-  if (st.includes('CRITICAL') || st.includes('TRIP')) return '⚠️ RIESGO CORTE / SOBRECARGA SEC';
-  if (st.includes('WARNING') || loadPercentage.value > 80) return '⚡ PRECAUCIÓN: CARGA EXIGIDA';
+  if (st.includes('CRITICAL') || st.includes('TRIP')) return 'RIESGO CORTE / SOBRECARGA SEC';
+  if (st.includes('WARNING') || loadPercentage.value >80) return 'PRECAUCIÓN: CARGA EXIGIDA';
   return '✓ OPERACIÓN SEGURA SEC';
 });
 
 const loadPercentage = computed(() => {
   const demand = powerFeasibility.value.totalSystemDemandWatts || 0;
   const safeCap = (powerFeasibility.value as any).continuousCapacityWatts;
-  if (typeof safeCap === 'number' && safeCap > 0) {
+  if (typeof safeCap === 'number' && safeCap >0) {
     return Math.round((demand / safeCap) * 100);
   }
   let capacity = 2816; // 16A * 220V * 0.8

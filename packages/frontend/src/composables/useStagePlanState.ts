@@ -574,8 +574,10 @@ export function useStagePlanState() {
     if (currentStep.value === 1) {
       goToStep(2);
     } else if (currentStep.value === 2) {
+      if (!venue.widthMeters || venue.widthMeters <= 0) venue.widthMeters = 10;
+      if (!venue.depthMeters || venue.depthMeters <= 0) venue.depthMeters = 16;
       validateData();
-      if (isValidated.value) goToStep(3);
+      goToStep(3);
     } else if (currentStep.value === 3) {
       goToStep(4);
     }

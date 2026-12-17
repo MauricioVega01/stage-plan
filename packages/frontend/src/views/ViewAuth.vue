@@ -5,7 +5,7 @@
 
       <div class="flex flex-wrap items-center justify-between gap-2">
         <span class="text-[10px] font-mono font-black uppercase px-2 py-0.5 rounded-full bg-red-950/80 text-red-300 border border-red-700/60">
-          🛡️ Acceso Operador · JWT / Bcrypt
+           Acceso Operador · JWT / Bcrypt
         </span>
         <span class="text-[10px] font-mono text-zinc-500">CONSOLA TÉCNICA</span>
       </div>
@@ -21,7 +21,7 @@
 
       <!-- Alerta de Error de Autenticación -->
       <div v-if="loginError" class="p-2.5 bg-red-950/80 border border-red-500 rounded-lg flex items-start gap-2 text-red-200 text-xs font-mono">
-        <span class="text-sm">⚠️</span>
+        <span class="text-sm"></span>
         <div class="flex-1">
           <p class="font-bold">{{ loginError }}</p>
         </div>
@@ -40,7 +40,7 @@
               placeholder="ejemplo@distorsioncl.cl"
               class="w-full cockpit-input pl-9 font-mono"
             />
-            <span class="absolute left-3 top-2 text-zinc-400 text-xs pointer-events-none">✉️</span>
+            <span class="absolute left-3 top-2 text-zinc-400 text-xs pointer-events-none"></span>
           </div>
         </div>
 
@@ -54,7 +54,7 @@
               placeholder="••••••••••••"
               class="w-full cockpit-input pl-9 pr-14 font-mono"
             />
-            <span class="absolute left-3 top-2 text-zinc-400 text-xs pointer-events-none">🔒</span>
+            <span class="absolute left-3 top-2 text-zinc-400 text-xs pointer-events-none"></span>
             <button
               type="button"
               @click="showPassword = !showPassword"
@@ -102,11 +102,11 @@
       <!-- Tarjeta de Política de Seguridad Activa -->
       <div class="mt-2.5 p-2.5 bg-[#10131d] border border-zinc-800/80 rounded-lg text-[10px] font-mono space-y-1 text-zinc-300">
         <div class="flex items-center justify-between">
-          <span class="text-emerald-400 font-bold uppercase text-[9px]">🔒 Política de Seguridad OWASP ASVS Activa</span>
+          <span class="text-emerald-400 font-bold uppercase text-[9px]">Política de Seguridad OWASP ASVS Activa</span>
           <span class="text-zinc-400 text-[9px]">Rate Limit: 10 req/15m</span>
         </div>
         <p class="text-zinc-400 text-[9.5px] leading-relaxed">
-          Bloqueo temporal automático <strong class="text-zinc-200">HTTP 423 Locked (15 min)</strong> tras 5 intentos fallidos consecutivos y aislamiento de recintos por <strong class="text-zinc-200">ownerId (HTTP 404)</strong>.
+          Bloqueo temporal automático <strong class="text-zinc-200">HTTP 423 Locked (15 min)</strong>tras 5 intentos fallidos consecutivos y aislamiento de recintos por <strong class="text-zinc-200">ownerId (HTTP 404)</strong>.
         </p>
       </div>
     </div>
