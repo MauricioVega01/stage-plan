@@ -398,8 +398,8 @@
               </div>
             </div>
             <div class="text-[8.5px] font-mono text-zinc-400 bg-[#0b0d14] border border-zinc-800/80 rounded px-2 py-1 flex flex-wrap justify-between gap-1">
-              <span>Nominal estimada: <strong class="text-zinc-200">~{{ Math.round((powerSource.generatorSurgeWatts || 3500) * 0.8) }} W</strong></span>
-              <span>Segura audio (75%): <strong class="text-amber-300">~{{ Math.round((powerSource.generatorSurgeWatts || 3500) * 0.8 * 0.75) }} W</strong></span>
+              <span>Nominal estimada: <strong class="text-zinc-200">{{ powerSource.generatorSurgeWatts ? `~${Math.round(powerSource.generatorSurgeWatts * 0.8)} W` : '—' }}</strong></span>
+              <span>Segura audio (75%): <strong class="text-amber-300">{{ powerSource.generatorSurgeWatts ? `~${Math.round(powerSource.generatorSurgeWatts * 0.8 * 0.75)} W` : '—' }}</strong></span>
             </div>
           </div>
 

@@ -212,7 +212,7 @@ const djSetup = reactive({
 const powerSource = reactive({
   type: 'GENERATOR_WATTS' as 'GRID_220V' | 'GENERATOR_WATTS' | 'GENERATOR_KVA',
   circuitBreakerAmps: '16' as '10' | '16' | '20' | '25' | '32',
-  generatorSurgeWatts: 3500 as number | undefined,
+  generatorSurgeWatts: undefined as number | undefined,
   apparentPowerKva: undefined as number | undefined,
   powerFactor: 0.8,
   driveRegime: 'MAX_TECHNO_1_3' as VolumeDriveRegime,
