@@ -1,6 +1,6 @@
 <template>
-  <div class="h-full w-full p-2.5 sm:p-3 lg:p-4 flex flex-col justify-between overflow-hidden relative font-sans text-xs">
-    <!-- BARRA SUPERIOR FLOTANTE DEL LIENZO CAD (TOOLSET & ZOOM CONTROLS) -->
+  <div class="min-h-full lg:h-full w-full p-2.5 sm:p-3 lg:p-4 flex flex-col justify-between lg:overflow-hidden relative font-sans text-xs">
+    <!-- BARRA SUPERIOR FLOTANTE DEL LIENZO CAD -->
     <div class="flex-none bg-[#090b11]/95 border border-zinc-800/90 rounded-xl px-3 py-1.5 flex flex-wrap items-center justify-between gap-2 shadow-xl z-20 backdrop-blur-md">
       <!-- Identificador de la Vista y Dimensiones -->
       <div class="flex items-center gap-2">
@@ -10,104 +10,12 @@
           <InfoBadge
             title="Plano Espacial & Cobertura 2D"
             simpleExplanation="Muestra la ubicación de parlantes, cobertura SPL, líneas de fuerza SEC L1/L2, señal XLR, alargadores, zapatillas Z1..Z y cables de poder IEC."
-            goldenRule="Usa el botón Pantalla Completa para revisar el plano sin hacer zoom manual."
+            goldenRule="Usa Ctrl + rueda del mouse en PC o pellizco con dos dedos en celular para acercar el plano."
           />
         </span>
         <span class="text-zinc-500 text-[11px] font-mono hidden md:inline">
           · Recinto: {{ venue.widthMeters || 10 }}m × {{ venue.depthMeters || 16 }}m ({{ (venue.widthMeters || 10) * (venue.depthMeters || 16) }} m²)
         </span>
-      </div>
-
-      <!-- CONTROLES DE ZOOM Y PANORÁMICA 2D ERGONÓMICOS -->
-      <div class="flex items-center gap-1 bg-[#10131d] border border-zinc-700/70 rounded-lg p-0.5 shadow-inner">
-        <!-- Disminuir Zoom (-) -->
-        <button
-          type="button"
-          @click="decreaseZoom"
-          :disabled="zoomPercent <= 50"
-          class="w-6 h-6 rounded bg-zinc-900 hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed text-zinc-200 hover:text-white font-black text-xs flex items-center justify-center transition border border-zinc-800 cursor-pointer"
-          title="Alejar Zoom (-25%)"
-        >
-          −
-        </button>
-
-        <!-- Nivel de Zoom Actual (Clic para toggle 100%) -->
-        <button
-          type="button"
-          @click="resetZoom100"
-          class="px-2 h-6 rounded bg-zinc-900 hover:bg-zinc-800 text-amber-400 font-mono font-bold text-[10px] flex items-center gap-1 border border-zinc-800 transition cursor-pointer"
-          title="Restablecer a 100% Escala Real"
-        >
-          <span>🔍</span>
-          <span>{{ zoomMode === 'fit' ? 'Ajustado' : `${zoomPercent}%` }}</span>
-        </button>
-
-        <!-- Aumentar Zoom (+) -->
-        <button
-          type="button"
-          @click="increaseZoom"
-          :disabled="zoomPercent >= 200"
-          class="w-6 h-6 rounded bg-zinc-900 hover:bg-zinc-800 disabled:opacity-40 disabled:cursor-not-allowed text-zinc-200 hover:text-white font-black text-xs flex items-center justify-center transition border border-zinc-800 cursor-pointer"
-          title="Acercar Zoom (+25%)"
-        >
-          +
-        </button>
-
-        <!-- Presets de Zoom Rápido -->
-        <div class="hidden sm:flex items-center gap-1 ml-1 pl-1 border-l border-zinc-800">
-          <button
-            type="button"
-            @click="setZoomMode('fit')"
-            :class="[
-              'px-1.5 py-0.5 rounded text-[9px] font-bold uppercase transition cursor-pointer font-mono',
-              zoomMode === 'fit'
-                ? 'bg-blue-600 text-white border border-blue-400'
-                : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800'
-            ]"
-            title="Ajustar recinto completo a la ventana (Cero Scroll)"
-          >
-            Ajustar
-          </button>
-          <button
-            type="button"
-            @click="setZoomPercent(100)"
-            :class="[
-              'px-1.5 py-0.5 rounded text-[9px] font-bold uppercase transition cursor-pointer font-mono',
-              zoomMode === 'custom' && zoomPercent === 100
-                ? 'bg-blue-600 text-white border border-blue-400'
-                : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800'
-            ]"
-            title="Escala estándar 100%"
-          >
-            100%
-          </button>
-          <button
-            type="button"
-            @click="setZoomPercent(150)"
-            :class="[
-              'px-1.5 py-0.5 rounded text-[9px] font-bold uppercase transition cursor-pointer font-mono',
-              zoomMode === 'custom' && zoomPercent === 150
-                ? 'bg-blue-600 text-white border border-blue-400'
-                : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800'
-            ]"
-            title="Ampliación detallada 150%"
-          >
-            150%
-          </button>
-          <button
-            type="button"
-            @click="setZoomPercent(200)"
-            :class="[
-              'px-1.5 py-0.5 rounded text-[9px] font-bold uppercase transition cursor-pointer font-mono',
-              zoomMode === 'custom' && zoomPercent === 200
-                ? 'bg-blue-600 text-white border border-blue-400'
-                : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800'
-            ]"
-            title="Máxima inspección 200% (Scroll 2D libre)"
-          >
-            200%
-          </button>
-        </div>
       </div>
 
       <!-- Herramientas y Modales Flotantes -->
