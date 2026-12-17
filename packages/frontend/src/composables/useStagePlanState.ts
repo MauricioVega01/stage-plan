@@ -546,7 +546,10 @@ export function useStagePlanState() {
   function handleLogout() {
     operator.isLogged = false;
     operator.token = '';
+    operator.email = '';
+    operator.password = '';
     localStorage.removeItem('stageplan_token');
+    localStorage.removeItem('stageplan_operator');
     goToStep(0);
   }
 
