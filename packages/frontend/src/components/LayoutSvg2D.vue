@@ -1198,15 +1198,31 @@ const audioSignalPaths = computed(() => {
     });
   }
 
-  for (const sub of subPositions.value) {
-    const isPassive = sub.systemType === 'PASSIVE';
-    list.push({
-      id: `sig-sub-${sub.tag}`,
-      points: `${cx},${cy} ${sub.x},${sub.y - 14}`,
-      stroke: isPassive ? '#f59e0b' : '#22d3ee',
-      width: isPassive ? 2.0 : 1.4,
-      dash: isPassive ? 'none' : '3 3',
-    });
+  // Enlace en cadena XLR (Daisy-Chain) desde las 2 salidas Master L / Master R del Mixer
+  const subs = subPositions.value;
+  if (subs.length > 0) {
+    const mid = Math.ceil(subs.length / 2);
+    const leftSubs = subs.slice(0, mid);
+    const rightSubs = subs.slice(mid);
+
+    const pushChain = (chain: typeof subs, startX: number, side: string) => {
+      if (chain.length === 0) return;
+      const isPassive = chain[0].systemType === 'PASSIVE';
+      const pts: string[] = [`${startX},${cy}`];
+      for (const s of chain) {
+        pts.push(`${s.x},${s.y - 14}`);
+      }
+      list.push({
+        id: `sig-sub-chain-${side}`,
+        points: pts.join(' '),
+        stroke: isPassive ? '#f59e0b' : '#22d3ee',
+        width: isPassive ? 2.0 : 1.5,
+        dash: isPassive ? 'none' : '4 3',
+      });
+    };
+
+    pushChain(leftSubs, cx - 18, 'L');
+    pushChain(rightSubs, cx + 18, 'R');
   }
 
   return list;
