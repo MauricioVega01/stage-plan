@@ -47,15 +47,20 @@
       </div>
     </div>
 
-    <!-- Contenedor SVG reactivo con Aspect Ratio Dinámico -->
+    <!-- Contenedor SVG reactivo con Zoom Óptico (Rueda) y Panorámica (Arrastrar) -->
     <div
-      class="relative w-full bg-[#06070a] rounded-lg overflow-hidden border border-zinc-800/90 flex items-center justify-center p-1.5 sm:p-2 shadow-inner"
-      :class="isFullscreen ? 'flex-1 min-h-[70vh]' : 'max-h-[68vh]'"
-      :style="{ aspectRatio: `${viewBoxWidth} / ${viewBoxHeight}` }"
+      @wheel.prevent="onSvgWheel"
+      @mousedown="onSvgMouseDown"
+      @mousemove="onSvgMouseMove"
+      @mouseup="onSvgMouseUp"
+      @mouseleave="onSvgMouseUp"
+      @dblclick="resetSvgZoom"
+      class="relative w-full bg-[#06070a] rounded-lg overflow-hidden border border-zinc-800/90 flex items-center justify-center p-1 shadow-inner cursor-grab active:cursor-grabbing"
+      :class="isFullscreen ? 'flex-1 min-h-[76vh]' : 'h-[66vh] min-h-[420px]'"
     >
       <svg
         id="stageplan-cad-svg"
-        :viewBox="`0 0 ${viewBoxWidth} ${viewBoxHeight}`"
+        :viewBox="activeViewBox"
         class="w-full h-full select-none"
         preserveAspectRatio="xMidYMid meet"
       >
@@ -613,6 +618,57 @@ const props = withDefaults(
 
 const isFullscreen = ref(false);
 const activeLayer = ref<CadLayerId>(props.initialLayer || 'AUDIO_ARCH');
+
+// Zoom óptico vectorial (SVG viewBox) + Panorámica con mouse (estilo AutoCAD / Google Maps)
+const svgZoom = ref(1);
+const panX = ref(0);
+const panY = ref(0);
+const isDragging = ref(false);
+const dragStart = ref({ x: 0, y: 0, panX: 0, panY: 0 });
+
+const activeViewBox = computed(() => {
+  const w = viewBoxWidth / svgZoom.value;
+  const h = viewBoxHeight.value / svgZoom.value;
+  const x = (viewBoxWidth - w) / 2 + panX.value;
+  const y = (viewBoxHeight.value - h) / 2 + panY.value;
+  return `${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
+});
+
+function onSvgWheel(e: WheelEvent) {
+  const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+  const next = Math.min(4.5, Math.max(1, svgZoom.value * factor));
+  svgZoom.value = next;
+  if (next === 1) {
+    panX.value = 0;
+    panY.value = 0;
+  }
+}
+
+function onSvgMouseDown(e: MouseEvent) {
+  if (svgZoom.value <= 1) return;
+  isDragging.value = true;
+  dragStart.value = { x: e.clientX, y: e.clientY, panX: panX.value, panY: panY.value };
+}
+
+function onSvgMouseMove(e: MouseEvent) {
+  if (!isDragging.value) return;
+  const dx = (e.clientX - dragStart.value.x) / svgZoom.value;
+  const dy = (e.clientY - dragStart.value.y) / svgZoom.value;
+  const maxPanX = (viewBoxWidth * (svgZoom.value - 1)) / (2 * svgZoom.value);
+  const maxPanY = (viewBoxHeight.value * (svgZoom.value - 1)) / (2 * svgZoom.value);
+  panX.value = Math.max(-maxPanX, Math.min(maxPanX, dragStart.value.panX - dx));
+  panY.value = Math.max(-maxPanY, Math.min(maxPanY, dragStart.value.panY - dy));
+}
+
+function onSvgMouseUp() {
+  isDragging.value = false;
+}
+
+function resetSvgZoom() {
+  svgZoom.value = 1;
+  panX.value = 0;
+  panY.value = 0;
+}
 
 watch(
   () =>props.initialLayer,
