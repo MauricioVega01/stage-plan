@@ -27,8 +27,18 @@
         </button>
       </div>
 
-      <!-- Medidas del Recinto + Botón Pantalla Completa -->
-      <div class="flex items-center gap-2">
+      <!-- Ubicación Punto Eléctrico + Medidas del Recinto + Botón Pantalla Completa -->
+      <div class="flex flex-wrap items-center gap-2">
+        <select
+          v-model="powerCorner"
+          class="text-[10px] text-amber-300 font-mono bg-[#10131d] px-2 py-1 rounded border border-zinc-700 font-bold cursor-pointer focus:outline-none focus:border-amber-500"
+          title="Cambiar ubicación física del Generador / Tablero 220V"
+        >
+          <option value="TL">Energía: Frente Izq.</option>
+          <option value="TR">Energía: Frente Der.</option>
+          <option value="BL">Energía: Fondo Izq.</option>
+          <option value="BR">Energía: Fondo Der.</option>
+        </select>
         <div class="text-[10px] text-zinc-300 font-mono bg-[#10131d] px-2.5 py-1 rounded border border-zinc-800 font-bold">
            {{ venueWidth }}m × {{ venueDepth }}m
         </div>
@@ -772,7 +782,13 @@ const contentWidth = computed(() =>viewBoxWidth - margin * 2);
 const contentHeight = computed(() =>viewBoxHeight.value - margin * 2);
 
 // Puntos clave de referencia en el escenario
-const boardPoint = computed(() => ({ x: margin + 40, y: margin + 46 }));
+const powerCorner = ref<'TL' | 'TR' | 'BL' | 'BR'>('TL');
+const boardPoint = computed(() => {
+  if (powerCorner.value === 'TR') return { x: viewBoxWidth - margin - 44, y: margin + 46 };
+  if (powerCorner.value === 'BL') return { x: margin + 44, y: viewBoxHeight.value - margin - 34 };
+  if (powerCorner.value === 'BR') return { x: viewBoxWidth - margin - 44, y: viewBoxHeight.value - margin - 34 };
+  return { x: margin + 44, y: margin + 46 };
+});
 const boothPoint = computed(() => ({ x: contentWidth.value / 2 + margin, y: margin + 46 }));
 const subsBaseY = computed(() =>margin + 112);
 
