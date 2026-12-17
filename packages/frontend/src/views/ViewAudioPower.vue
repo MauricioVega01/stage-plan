@@ -588,7 +588,7 @@ const loadPercentage = computed(() => {
   if (powerSource.type === 'GRID_220V') {
     capacity = Number(powerSource.circuitBreakerAmps || 16) * 220 * 0.8;
   } else if (powerSource.type === 'GENERATOR_WATTS') {
-    capacity = (powerSource.generatorNominalWatts || 2800) * 0.765;
+    capacity = (powerSource.generatorSurgeWatts || 3500) * 0.8 * 0.75;
   } else {
     capacity = Math.round((powerSource.apparentPowerKva || 5) * 1000 * (powerSource.powerFactor || 0.8) * 0.8);
   }
