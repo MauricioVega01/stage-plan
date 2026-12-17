@@ -354,27 +354,33 @@
           </div>
 
           <!-- Parámetros Generador Watts -->
-          <div v-else-if="powerSource.type === 'GENERATOR_WATTS'" class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="cockpit-label">Capacidad Surge (W)</label>
-              <input
-                v-model.number="powerSource.generatorSurgeWatts"
-                @input="resetValidation"
-                type="number"
-                placeholder="3500"
-                class="w-full cockpit-input font-bold text-amber-300"
-              />
+          <div v-else-if="powerSource.type === 'GENERATOR_WATTS'" class="space-y-1.5">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="cockpit-label">Capacidad Surge (W)</label>
+                <input
+                  v-model.number="powerSource.generatorSurgeWatts"
+                  @input="resetValidation"
+                  type="number"
+                  placeholder="3500"
+                  class="w-full cockpit-input font-bold text-amber-300"
+                />
+              </div>
+              <div>
+                <label class="cockpit-label">Régimen Volumen</label>
+                <select
+                  v-model="powerSource.driveRegime"
+                  @change="resetValidation"
+                  class="w-full cockpit-input font-bold cursor-pointer"
+                >
+                  <option value="MAX_TECHNO_1_3">🔥 Techno / Drop Máximo</option>
+                  <option value="STANDARD_CLUB_1_5">🎵 Club Estándar</option>
+                </select>
+              </div>
             </div>
-            <div>
-              <label class="cockpit-label">Régimen Volumen</label>
-              <select
-                v-model="powerSource.driveRegime"
-                @change="resetValidation"
-                class="w-full cockpit-input font-bold cursor-pointer"
-              >
-                <option value="MAX_TECHNO_1_3">🔥 Techno / Drop Máximo</option>
-                <option value="STANDARD_CLUB_1_5">🎵 Club Estándar</option>
-              </select>
+            <div class="text-[8.5px] font-mono text-zinc-400 bg-[#0b0d14] border border-zinc-800/80 rounded px-2 py-1 flex flex-wrap justify-between gap-1">
+              <span>Nominal estimada: <strong class="text-zinc-200">~{{ Math.round((powerSource.generatorSurgeWatts || 3500) * 0.8) }} W</strong></span>
+              <span>Segura audio (75%): <strong class="text-amber-300">~{{ Math.round((powerSource.generatorSurgeWatts || 3500) * 0.8 * 0.75) }} W</strong></span>
             </div>
           </div>
 
@@ -447,6 +453,24 @@
           </div>
           <div class="text-[8.5px] text-zinc-400 border-t border-zinc-800/60 pt-1 leading-tight">
             Suma RMS Cajas: <strong class="text-zinc-200">{{ totalTopsRmsWatts + totalSubsRmsWatts }} W</strong> · Factor cresta musical + eficiencia Clase D + Rack Pasivo ({{ powerAmpSizing.totalAdditionalAcPowerWatts }} W) = <strong class="text-zinc-200">{{ powerFeasibility.totalSystemDemandWatts }} W AC</strong>.
+          </div>
+
+          <!-- Fila Compacta de Parámetros SEC a 220V (RIC 03 / RIC 10) -->
+          <div class="grid grid-cols-3 gap-1.5 pt-1.5 border-t border-zinc-800/80 text-[9px] font-mono">
+            <div class="bg-[#0b0d14] border border-zinc-800/80 rounded px-1.5 py-1">
+              <span class="text-zinc-500 block text-[7.5px] uppercase">Corriente 220V</span>
+              <strong class="text-cyan-300">{{ ((powerFeasibility.totalSystemDemandWatts || 0) / 220).toFixed(1) }} A</strong>
+              <span class="text-zinc-500"> / {{ ((powerFeasibility.transientPeakWatts || 0) / 220).toFixed(1) }} A pico</span>
+            </div>
+            <div class="bg-[#0b0d14] border border-zinc-800/80 rounded px-1.5 py-1">
+              <span class="text-zinc-500 block text-[7.5px] uppercase">Protección SEC</span>
+              <strong class="text-amber-300">{{ ((powerFeasibility.totalSystemDemandWatts || 0) / 220) > 12 ? '20A' : '16A' }} Curva C</strong>
+              <span class="text-zinc-500"> + Dif. 30mA</span>
+            </div>
+            <div class="bg-[#0b0d14] border border-zinc-800/80 rounded px-1.5 py-1">
+              <span class="text-zinc-500 block text-[7.5px] uppercase">Alargador Mín.</span>
+              <strong class="text-emerald-300">{{ ((powerFeasibility.totalSystemDemandWatts || 0) / 220) > 14 ? '3×4.0 mm²' : '3×2.5 mm²' }}</strong>
+            </div>
           </div>
         </div>
       </div>
