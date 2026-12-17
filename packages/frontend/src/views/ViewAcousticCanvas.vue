@@ -65,6 +65,7 @@
             :roster-nodes="hybridAnalysis.roster"
             :power-plan="powerDistributionPlan"
             :lighting-analysis="lightingDmxAnalysis"
+            :power-source-type="powerSource.type"
             initial-layer="ALL"
           />
         </div>
@@ -209,6 +210,7 @@ const {
   hybridAnalysis,
   powerDistributionPlan,
   lightingDmxAnalysis,
+  powerSource,
   activeContingencyScenario,
   contingencyPlan,
 } = useStagePlanState();

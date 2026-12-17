@@ -213,10 +213,12 @@
         </g>
 
         <!-- BANDA 1: TABLERO ELÉCTRICO SEC (ESQUINA SUPERIOR IZQUIERDA DESPEJADA) -->
-        <g :transform="`translate(${boardPoint.x - 32}, ${boardPoint.y - 14})`">
-          <rect width="64" height="28" fill="#450a0a" stroke="#dc2626" stroke-width="2" rx="4" />
-          <text x="32" y="11" fill="#fca5a5" font-size="7.5" font-weight="900" font-family="monospace" text-anchor="middle">220V SEC</text>
-          <text x="32" y="21" fill="#fde047" font-size="6" font-weight="900" font-family="monospace" text-anchor="middle">
+        <g :transform="`translate(${boardPoint.x - 36}, ${boardPoint.y - 14})`">
+          <rect width="72" height="28" fill="#450a0a" stroke="#dc2626" stroke-width="2" rx="4" />
+          <text x="36" y="11" fill="#fca5a5" font-size="7.2" font-weight="900" font-family="monospace" text-anchor="middle">
+            {{ powerSourceType === 'GRID_220V' ? 'TABLERO 220V' : 'GENERADOR' }}
+          </text>
+          <text x="36" y="21" fill="#fde047" font-size="5.8" font-weight="900" font-family="monospace" text-anchor="middle">
             L1 SUB / L2 TOP
           </text>
         </g>
@@ -507,6 +509,10 @@
     <!-- Leyenda de Capas de Cableado y Equipos -->
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2 pt-1 text-[11px] font-mono">
       <div class="flex items-center space-x-2 bg-[#141418] p-2 rounded-lg border border-zinc-800">
+        <span class="px-1 py-0.5 rounded bg-red-950 border border-red-500 text-[8px] text-red-300 font-black shrink-0">{{ powerSourceType === 'GRID_220V' ? '220V' : 'GEN' }}</span>
+        <span class="text-zinc-200 font-bold truncate">{{ powerSourceType === 'GRID_220V' ? 'Tablero 220V' : 'GENERADOR' }}</span>
+      </div>
+      <div class="flex items-center space-x-2 bg-[#141418] p-2 rounded-lg border border-zinc-800">
         <span class="w-4 h-4 rounded-full bg-red-600/90 border border-red-400 flex items-center justify-center text-[9px] text-white font-bold shrink-0">A</span>
         <span class="text-zinc-200 font-bold truncate">Cajas Top (A, B, C…)</span>
       </div>
@@ -550,7 +556,7 @@
          Guía Rápida de Montaje en Terreno (4 Pasos)
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-1.5 text-[10.5px]">
-        <div><span class="text-red-400 font-bold">1.</span>Ubica el <strong>Tablero / Generador ()</strong>y tira <strong>L1 (Rojo)</strong>directo a <strong>Sub Bajos</strong>.</div>
+        <div><span class="text-red-400 font-bold">1.</span> Ubica el <strong>{{ powerSourceType === 'GRID_220V' ? 'Tablero 220V' : 'GENERADOR' }}</strong> y tira <strong>L1 (Rojo)</strong> directo a <strong>Sub Bajos</strong>.</div>
         <div><span class="text-amber-400 font-bold">2.</span>Tira <strong>L2 (Amarillo)</strong>hacia <strong>Cajas Top y Cabina DJ</strong> (línea separada).</div>
         <div><span class="text-emerald-400 font-bold">3.</span>Usa <strong>Alargador Extensión</strong>para tramos largos, <strong>Zapatillas (Z1..Z)</strong>en el punto y <strong>Cables de Poder (IEC/PowerCON)</strong>a cada Sub Bajo y Caja Top.</div>
         <div><span class="text-cyan-400 font-bold">4.</span>Tira <strong>Audio XLR (Celeste)</strong>separado de la fuerza para evitar zumbido (hum).</div>
@@ -587,6 +593,7 @@ const props = withDefaults(
     rosterNodes?: MapRosterNode[];
     powerPlan?: PowerDistributionPlan | null;
     lightingAnalysis?: LightingAndDmxAnalysis | null;
+    powerSourceType?: string;
     initialLayer?: CadLayerId;
   }>(),
   {
