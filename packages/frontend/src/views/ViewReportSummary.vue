@@ -253,6 +253,12 @@
 
           <!-- Listado de Equipamiento a Llevar (Solo Lectura) -->
           <div class="space-y-1">
+            <div class="p-1.5 rounded bg-[#10131d] border border-cyan-800/60 flex items-start gap-1.5 text-[9.5px] font-mono">
+              <span class="text-cyan-400 font-bold">•</span>
+              <span class="text-zinc-200 leading-snug break-words flex-1">
+                Cargar <strong class="text-cyan-300">{{ Math.max(2, totalTopsCount + totalSubsCount) }} cables de audio XLR balanceados</strong> (+ 2 XLR de repuesto y 2 RCA/TRS para cabina DJ).
+              </span>
+            </div>
             <div
               v-for="task in loadLogistics.checklist.slice(0, 4)"
               :key="task.id"
