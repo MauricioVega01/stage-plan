@@ -66,7 +66,7 @@
             :power-plan="powerDistributionPlan"
             :lighting-analysis="lightingDmxAnalysis"
             :power-source-type="powerSource.type"
-            initial-layer="ALL"
+            initial-layer="AUDIO_ARCH"
           />
         </div>
       </div>
