@@ -49,7 +49,7 @@
 
     <!-- Contenedor SVG reactivo con Zoom Óptico (Rueda) y Panorámica (Arrastrar) -->
     <div
-      @wheel.prevent="onSvgWheel"
+      ref="svgStageRef"
       @mousedown="onSvgMouseDown"
       @mousemove="onSvgMouseMove"
       @mouseup="onSvgMouseUp"
@@ -58,6 +58,38 @@
       class="relative w-full bg-[#06070a] rounded-lg overflow-hidden border border-zinc-800/90 flex items-center justify-center p-1 shadow-inner cursor-grab active:cursor-grabbing"
       :class="isFullscreen ? 'flex-1 min-h-[76vh]' : 'h-[66vh] min-h-[420px]'"
     >
+      <!-- Controles ópticos flotantes discretos sobre el mapa (estilo Google Maps) -->
+      <div
+        class="absolute bottom-3 right-3 z-20 flex items-center gap-1 bg-[#0b0d14]/90 backdrop-blur-md border border-zinc-700/80 rounded-lg p-1 shadow-xl font-mono text-[11px]"
+        @mousedown.stop
+      >
+        <button
+          type="button"
+          @click="zoomOutSvg"
+          :disabled="svgZoom <= 1"
+          class="w-7 h-7 rounded bg-zinc-900 hover:bg-zinc-800 disabled:opacity-40 text-white font-black flex items-center justify-center border border-zinc-700 cursor-pointer"
+          title="Alejar"
+        >
+          −
+        </button>
+        <button
+          type="button"
+          @click="resetSvgZoom"
+          class="px-2 h-7 rounded bg-zinc-900 hover:bg-zinc-800 text-amber-300 font-bold border border-zinc-700 cursor-pointer"
+          title="Restablecer vista (doble clic)"
+        >
+          {{ Math.round(svgZoom * 100) }}%
+        </button>
+        <button
+          type="button"
+          @click="zoomInSvg"
+          :disabled="svgZoom >= 4.5"
+          class="w-7 h-7 rounded bg-zinc-900 hover:bg-zinc-800 disabled:opacity-40 text-white font-black flex items-center justify-center border border-zinc-700 cursor-pointer"
+          title="Acercar"
+        >
+          +
+        </button>
+      </div>
       <svg
         id="stageplan-cad-svg"
         :viewBox="activeViewBox"
@@ -571,7 +603,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue';
+import { computed, onMounted, onUnmounted, ref, watch } from 'vue';
 import type { PowerDistributionPlan, LightingAndDmxAnalysis } from '@stageplan/shared';
 
 export interface MapRosterNode {
@@ -620,6 +652,7 @@ const isFullscreen = ref(false);
 const activeLayer = ref<CadLayerId>(props.initialLayer || 'AUDIO_ARCH');
 
 // Zoom óptico vectorial (SVG viewBox) + Panorámica con mouse (estilo AutoCAD / Google Maps)
+const svgStageRef = ref<HTMLElement | null>(null);
 const svgZoom = ref(1);
 const panX = ref(0);
 const panY = ref(0);
@@ -634,15 +667,37 @@ const activeViewBox = computed(() => {
   return `${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`;
 });
 
-function onSvgWheel(e: WheelEvent) {
-  const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
-  const next = Math.min(4.5, Math.max(1, svgZoom.value * factor));
-  svgZoom.value = next;
-  if (next === 1) {
+function setSvgZoom(nextZoom: number) {
+  const clamped = Math.min(4.5, Math.max(1, Number(nextZoom.toFixed(2))));
+  svgZoom.value = clamped;
+  if (clamped <= 1) {
     panX.value = 0;
     panY.value = 0;
   }
 }
+
+function zoomInSvg() {
+  setSvgZoom(svgZoom.value * 1.35);
+}
+
+function zoomOutSvg() {
+  setSvgZoom(svgZoom.value / 1.35);
+}
+
+function onSvgWheel(e: WheelEvent) {
+  e.preventDefault();
+  e.stopPropagation();
+  const factor = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+  setSvgZoom(svgZoom.value * factor);
+}
+
+onMounted(() => {
+  svgStageRef.value?.addEventListener('wheel', onSvgWheel, { passive: false });
+});
+
+onUnmounted(() => {
+  svgStageRef.value?.removeEventListener('wheel', onSvgWheel);
+});
 
 function onSvgMouseDown(e: MouseEvent) {
   if (svgZoom.value <= 1) return;
