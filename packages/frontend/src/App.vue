@@ -1,10 +1,10 @@
 <template>
-  <div class="h-screen h-[100dvh] w-full overflow-hidden flex flex-col bg-[#08080c] text-white selection:bg-red-600 selection:text-white font-sans select-none">
+  <div class="fixed inset-0 w-full overflow-hidden flex flex-col bg-[#08080c] text-white selection:bg-red-600 selection:text-white font-sans select-none">
     <!-- BARRA SUPERIOR FIJA (STUDIO HEADER · 56px) -->
     <StudioHeader />
 
-    <!-- ÁREA DE TRABAJO DINÁMICA (100% ALTURA DISPONIBLE · CERO SCROLL GLOBAL) -->
-    <main class="flex-1 min-h-0 overflow-hidden relative">
+    <!-- ÁREA DE TRABAJO DINÁMICA (100% ALTURA DISPONIBLE) -->
+    <main class="flex-1 min-h-0 overflow-y-auto relative">
       <router-view v-slot="{ Component }">
         <transition name="fade" mode="out-in">
           <component :is="Component" />
