@@ -1196,50 +1196,61 @@ const powerCablePaths = computed(() => {
 });
 
 // -------------------------------------------------------------
-// TRAZADOS DE SEÑAL DE AUDIO (XLR CIAN / SPEAKON ÁMBAR)
+// TRAZADOS DE SEÑAL DE AUDIO: SOLO 2 SALIDAS MASTER XLR (L / R) EN CADENA (LINK IN/OUT)
 // -------------------------------------------------------------
 const audioSignalPaths = computed(() => {
   const cx = boothPoint.value.x;
   const cy = boothPoint.value.y + 14;
   const list: Array<{ id: string; points: string; stroke: string; width: number; dash: string }> = [];
 
-  for (const top of topPositions.value) {
-    const isPassive = top.systemType === 'PASSIVE';
-    list.push({
-      id: `sig-top-${top.tag}`,
-      points: `${cx},${cy} ${top.x},${cy + 18} ${top.x},${top.y - 15}`,
-      stroke: isPassive ? '#f59e0b' : '#22d3ee',
-      width: isPassive ? 2.2 : 1.5,
-      dash: isPassive ? 'none' : '4 3',
-    });
-  }
+  const leftTops = topPositions.value.filter((t) => t.x < cx).sort((a, b) => a.y - b.y);
+  const rightTops = topPositions.value.filter((t) => t.x >= cx).sort((a, b) => a.y - b.y);
 
-  // Enlace en cadena XLR (Daisy-Chain) desde las 2 salidas Master L / Master R del Mixer
   const subs = subPositions.value;
-  if (subs.length > 0) {
-    const mid = Math.ceil(subs.length / 2);
-    const leftSubs = subs.slice(0, mid);
-    const rightSubs = subs.slice(mid);
+  const mid = Math.ceil(subs.length / 2);
+  // Ordenar desde el centro hacia afuera para que el cableado L y R no se cruce nunca
+  const leftSubs = subs.slice(0, mid).reverse();
+  const rightSubs = subs.slice(mid);
 
-    const pushChain = (chain: typeof subs, startX: number, side: string) => {
-      if (chain.length === 0) return;
-      const isPassive = chain[0].systemType === 'PASSIVE';
-      const pts: string[] = [`${startX},${cy}`];
-      for (const s of chain) {
-        pts.push(`${s.x},${s.y - 14}`);
+  const buildMasterChain = (
+    side: 'L' | 'R',
+    startX: number,
+    sideSubs: typeof subs,
+    sideTops: typeof leftTops
+  ) => {
+    const pts: string[] = [`${startX},${cy}`];
+    let hasPassive = false;
+
+    for (const s of sideSubs) {
+      if (s.systemType === 'PASSIVE') hasPassive = true;
+      pts.push(`${s.x},${s.y - 14}`);
+    }
+
+    for (let i = 0; i < sideTops.length; i++) {
+      const t = sideTops[i];
+      if (t.systemType === 'PASSIVE') hasPassive = true;
+      if (i === 0 && sideSubs.length > 0) {
+        // Desde el LINK OUT del último sub del lado hacia el Top principal (A o B)
+        pts.push(`${t.x},${sideSubs[sideSubs.length - 1].y - 14}`);
+      } else if (i === 0) {
+        pts.push(`${t.x},${cy + 14}`);
       }
-      list.push({
-        id: `sig-sub-chain-${side}`,
-        points: pts.join(' '),
-        stroke: isPassive ? '#f59e0b' : '#22d3ee',
-        width: isPassive ? 2.0 : 1.5,
-        dash: isPassive ? 'none' : '4 3',
-      });
-    };
+      pts.push(`${t.x},${t.y - 15}`);
+    }
 
-    pushChain(leftSubs, cx - 18, 'L');
-    pushChain(rightSubs, cx + 18, 'R');
-  }
+    if (pts.length > 1) {
+      list.push({
+        id: `sig-master-chain-${side}`,
+        points: pts.join(' '),
+        stroke: hasPassive ? '#f59e0b' : '#22d3ee',
+        width: hasPassive ? 2.0 : 1.6,
+        dash: hasPassive ? 'none' : '4 3',
+      });
+    }
+  };
+
+  buildMasterChain('L', cx - 22, leftSubs, leftTops);
+  buildMasterChain('R', cx + 22, rightSubs, rightTops);
 
   return list;
 });
