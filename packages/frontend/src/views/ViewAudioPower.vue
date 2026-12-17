@@ -400,7 +400,7 @@
                   v-model.number="powerSource.generatorSurgeWatts"
                   @input="resetValidation"
                   type="number"
-                  placeholder="3500"
+                  placeholder="Ej. 3500"
                   class="w-full cockpit-input font-bold text-amber-300"
                 />
               </div>
@@ -449,7 +449,16 @@
         </div>
 
         <!-- Tacómetro de Carga y Barra de Estado (HUD Iluminado) -->
-        <div class="bg-[#10131d] border border-zinc-800/80 rounded-lg p-3 space-y-2.5">
+        <div
+          v-if="powerSource.type === 'GENERATOR_WATTS' && !powerSource.generatorSurgeWatts"
+          class="bg-[#10131d] border border-zinc-800/80 rounded-lg p-4 text-center space-y-1.5"
+        >
+          <span class="text-zinc-400 font-bold uppercase text-[10px] block">Carga Eléctrica Estimada</span>
+          <p class="text-zinc-500 text-[10px]">
+            Ingresa la <strong class="text-zinc-300">Capacidad Surge (W)</strong> del generador para calcular la carga segura, corriente 220V y protección SEC.
+          </p>
+        </div>
+        <div v-else class="bg-[#10131d] border border-zinc-800/80 rounded-lg p-3 space-y-2.5">
           <div class="flex items-center justify-between text-xs">
             <span class="text-zinc-300 font-bold uppercase text-[10px]">Carga Eléctrica Estimada:</span>
             <span
@@ -514,7 +523,10 @@
       </div>
 
       <!-- Resumen Diagnóstico SEC -->
-      <div class="p-2.5 rounded-lg bg-[#10131d] border border-zinc-800/80 space-y-1 text-[10px] mt-2">
+      <div
+        v-if="!(powerSource.type === 'GENERATOR_WATTS' && !powerSource.generatorSurgeWatts)"
+        class="p-2.5 rounded-lg bg-[#10131d] border border-zinc-800/80 space-y-1 text-[10px] mt-2"
+      >
         <div class="flex items-center gap-1.5 text-zinc-300 font-bold">
           <span></span>
           <span>Diagnóstico Eléctrico SEC:</span>
