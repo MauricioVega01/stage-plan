@@ -8,7 +8,7 @@ import ViewReportSummary from '../views/ViewReportSummary.vue';
 const routes: RouteRecordRaw[] = [
   {
     path: '/',
-    redirect: '/recinto',
+    redirect: '/auth',
   },
   {
     path: '/auth',
