@@ -601,10 +601,10 @@ export function useStagePlanState() {
       category: 'top_box',
       systemType: 'ACTIVE',
       quantity: 1,
-      modelLabel: 'Caja Pasiva 12" Refuerzo',
-      coneSizeInches: 12,
-      rmsWatts: 350,
-      peakWatts: 700,
+      modelLabel: 'Caja Activa 15" Estándar',
+      coneSizeInches: 15,
+      rmsWatts: 500,
+      peakWatts: 1000,
       impedanceOhms: 8,
     });
     resetValidation();
@@ -623,10 +623,10 @@ export function useStagePlanState() {
       category: 'sub_bass',
       systemType: 'ACTIVE',
       quantity: 1,
-      modelLabel: 'Sub Pasivo 18"',
+      modelLabel: 'Sub Activo 18" Estándar',
       coneSizeInches: 18,
-      rmsWatts: 600,
-      peakWatts: 1200,
+      rmsWatts: 800,
+      peakWatts: 1600,
       impedanceOhms: 8,
     });
     resetValidation();
