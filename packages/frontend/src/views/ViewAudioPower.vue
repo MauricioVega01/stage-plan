@@ -59,8 +59,17 @@
               </select>
             </div>
 
-            <!-- Modelo / Cono -->
-            <div class="col-span-6 sm:col-span-4">
+            <!-- Modelo / Cono + Preset Rápido -->
+            <div class="col-span-6 sm:col-span-4 space-y-1">
+              <select
+                @change="(e) => applySpeakerPreset(batch, (e.target as HTMLSelectElement).value, 'top', e.target as HTMLSelectElement)"
+                class="w-full bg-zinc-950 border border-blue-900/50 rounded px-1.5 h-5 text-[9px] text-blue-300 font-bold cursor-pointer focus:outline-none focus:border-blue-500"
+              >
+                <option value="">⚡ Plantilla rápida Top…</option>
+                <option value="top12_500">Top 12" · 500W RMS / 1000W Peak</option>
+                <option value="top15_800">Top 15" · 800W RMS / 1600W Peak</option>
+                <option value="line_array_1000">Line Array · 1000W RMS / 2000W Peak</option>
+              </select>
               <input
                 v-model="batch.modelLabel"
                 type="text"
@@ -172,8 +181,18 @@
               </select>
             </div>
 
-            <!-- Modelo / Cono -->
-            <div class="col-span-7 sm:col-span-5">
+            <!-- Modelo / Cono + Preset Rápido -->
+            <div class="col-span-7 sm:col-span-5 space-y-1">
+              <select
+                @change="(e) => applySpeakerPreset(batch, (e.target as HTMLSelectElement).value, 'sub', e.target as HTMLSelectElement)"
+                class="w-full bg-zinc-950 border border-amber-900/50 rounded px-1.5 h-5 text-[9px] text-amber-300 font-bold cursor-pointer focus:outline-none focus:border-amber-500"
+              >
+                <option value="">⚡ Plantilla rápida Sub…</option>
+                <option value="sub15_600">Sub 15" · 600W RMS / 1200W Peak</option>
+                <option value="sub18_800">Sub 18" · 800W RMS / 1600W Peak</option>
+                <option value="sub18_1000">Sub 18" Pro · 1000W RMS / 2000W Peak</option>
+                <option value="sub2x18_1600">Doble 18" · 1600W RMS / 3200W Peak</option>
+              </select>
               <input
                 v-model="batch.modelLabel"
                 type="text"
@@ -515,6 +534,27 @@ const {
   passiveWiringMode,
   resetValidation,
 } = useStagePlanState();
+
+const SPEAKER_PRESETS: Record<string, { label: string; cone: number; rms: number; peak: number }> = {
+  top12_500: { label: 'Caja Activa 12" (500W)', cone: 12, rms: 500, peak: 1000 },
+  top15_800: { label: 'Caja Activa 15" Pro (800W)', cone: 15, rms: 800, peak: 1600 },
+  line_array_1000: { label: 'Line Array Activo (1000W)', cone: 12, rms: 1000, peak: 2000 },
+  sub15_600: { label: 'Sub Activo 15" (600W)', cone: 15, rms: 600, peak: 1200 },
+  sub18_800: { label: 'Sub Activo 18" Estándar (800W)', cone: 18, rms: 800, peak: 1600 },
+  sub18_1000: { label: 'Sub Activo 18" Pro (1000W)', cone: 18, rms: 1000, peak: 2000 },
+  sub2x18_1600: { label: 'Sub Doble 18" Touring (1600W)', cone: 18, rms: 1600, peak: 3200 },
+};
+
+function applySpeakerPreset(batch: any, key: string, _kind: 'top' | 'sub', selectEl?: HTMLSelectElement) {
+  const preset = SPEAKER_PRESETS[key];
+  if (!preset) return;
+  batch.modelLabel = preset.label;
+  batch.coneSizeInches = preset.cone;
+  batch.rmsWatts = preset.rms;
+  batch.peakWatts = preset.peak;
+  onBatchRmsChange(batch);
+  if (selectEl) selectEl.value = '';
+}
 
 const hasPassiveSpeakers = computed(() =>
   [...topBatches.value, ...subBatches.value].some((b) => b.systemType === 'PASSIVE')
