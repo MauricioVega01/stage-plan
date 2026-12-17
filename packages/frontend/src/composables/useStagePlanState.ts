@@ -635,7 +635,7 @@ export function useStagePlanState() {
   }
 
   function removeSubBatch(index: number) {
-    if (subBatches.value.length > 1) {
+    if (subBatches.value.length > 0) {
       subBatches.value.splice(index, 1);
       resetValidation();
     }

@@ -12,13 +12,23 @@
               Cajas Acústicas Medios/Agudos (Tops)
             </h3>
           </div>
-          <button
-            type="button"
-            @click="addTopBatch"
-            class="px-2 py-0.5 rounded bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 font-mono text-[10px] font-bold transition flex items-center gap-1 cursor-pointer"
-          >
-            <span>+</span>Agregar Lote
-          </button>
+          <div class="flex items-center gap-1.5">
+            <button
+              v-if="topBatches.length > 1"
+              type="button"
+              @click="removeTopBatch(topBatches.length - 1)"
+              class="px-2 py-0.5 rounded bg-red-600/20 hover:bg-red-600/30 border border-red-500/40 text-red-300 font-mono text-[10px] font-bold transition flex items-center gap-1 cursor-pointer"
+            >
+              <span>−</span> Quitar Lote
+            </button>
+            <button
+              type="button"
+              @click="addTopBatch"
+              class="px-2 py-0.5 rounded bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/40 text-blue-300 font-mono text-[10px] font-bold transition flex items-center gap-1 cursor-pointer"
+            >
+              <span>+</span> Agregar Lote
+            </button>
+          </div>
         </div>
 
         <!-- Lista de Lotes de Tops -->
@@ -134,13 +144,23 @@
               Subwoofers / Graves (Subs)
             </h3>
           </div>
-          <button
-            type="button"
-            @click="addSubBatch"
-            class="px-2 py-0.5 rounded bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-300 font-mono text-[10px] font-bold transition flex items-center gap-1 cursor-pointer"
-          >
-            <span>+</span>Agregar Lote
-          </button>
+          <div class="flex items-center gap-1.5">
+            <button
+              v-if="subBatches.length > 0"
+              type="button"
+              @click="removeSubBatch(subBatches.length - 1)"
+              class="px-2 py-0.5 rounded bg-red-600/20 hover:bg-red-600/30 border border-red-500/40 text-red-300 font-mono text-[10px] font-bold transition flex items-center gap-1 cursor-pointer"
+            >
+              <span>−</span> Quitar Lote
+            </button>
+            <button
+              type="button"
+              @click="addSubBatch"
+              class="px-2 py-0.5 rounded bg-amber-600/20 hover:bg-amber-600/30 border border-amber-500/40 text-amber-300 font-mono text-[10px] font-bold transition flex items-center gap-1 cursor-pointer"
+            >
+              <span>+</span> Agregar Lote
+            </button>
+          </div>
         </div>
 
         <!-- Lista de Lotes de Subs -->
@@ -228,7 +248,6 @@
             <!-- Eliminar Lote -->
             <div class="col-span-1 text-right">
               <button
-                v-if="subBatches.length >1"
                 type="button"
                 @click="removeSubBatch(idx)"
                 class="text-zinc-500 hover:text-red-400 font-bold px-1 text-xs cursor-pointer"
