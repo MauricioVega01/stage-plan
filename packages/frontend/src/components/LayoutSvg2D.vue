@@ -505,7 +505,15 @@
     </div>
 
     <!-- Leyenda de Capas de Cableado y Equipos -->
-    <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 pt-1 text-[11px] font-mono">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-9 gap-2 pt-1 text-[11px] font-mono">
+      <div class="flex items-center space-x-2 bg-[#141418] p-2 rounded-lg border border-zinc-800">
+        <span class="w-4 h-4 rounded-full bg-red-600/90 border border-red-400 flex items-center justify-center text-[9px] text-white font-bold shrink-0">A</span>
+        <span class="text-zinc-200 font-bold truncate">Cajas Top (A, B, C…)</span>
+      </div>
+      <div class="flex items-center space-x-2 bg-[#141418] p-2 rounded-lg border border-zinc-800">
+        <span class="w-4 h-4 rounded bg-purple-700/90 border border-purple-400 flex items-center justify-center text-[8px] text-white font-bold shrink-0">S1</span>
+        <span class="text-zinc-200 font-bold truncate">Sub Bajos (S1, S2…)</span>
+      </div>
       <div class="flex items-center space-x-2 bg-[#141418] p-2 rounded-lg border border-zinc-800">
         <span class="w-4 h-1.5 bg-red-500 rounded shrink-0"></span>
         <span class="text-zinc-200 font-bold">L1 Sub Bajos</span>
