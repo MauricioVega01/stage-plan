@@ -756,8 +756,8 @@ const showCornerGuides = computed(() =>activeLayer.value === 'POWER_SEC' || acti
 // -------------------------------------------------------------
 // RELACIÓN DE ASPECTO Y ESCALA PROPORCIONAL AL RECINTO REAL
 // -------------------------------------------------------------
-const viewBoxWidth = 560;
-const margin = 20;
+const viewBoxWidth = 760;
+const margin = 26;
 
 const viewBoxHeight = computed(() => {
   const w = Math.max(6, props.venueWidth || 10);
@@ -793,7 +793,7 @@ const subPositions = computed(() => {
   const positions = [];
   const y = subsBaseY.value;
   const centerX = contentWidth.value / 2 + margin;
-  const stepX = 36;
+  const stepX = Math.min(38, Math.max(24, (contentWidth.value - 240) / Math.max(1, count)));
   const startX = centerX - ((count - 1) * stepX) / 2;
 
   for (let i = 0; i < count; i++) {
